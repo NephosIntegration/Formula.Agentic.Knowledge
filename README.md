@@ -1,41 +1,43 @@
 # Formula.Agentic.Knowledge
 
-A domain-neutral, service-optional framework for organizing, governing, discovering, managing and consuming knowledge in human and agentic environments.
+A domain-neutral, service-optional knowledge management framework for human and AI agent collaboration.
 
-**Status:** Foundational discovery and proposed architecture, draft 0.1 — December 20, 2026. No implementation or final interchange schema is included.
+Formula.Agentic.Knowledge is designed to help people organize, curate, discover and selectively apply knowledge across independently maintained collections. It provides a common architectural foundation for focusing agentic assistance on specific objectives without requiring a particular model, agent platform or centralized knowledge service.
 
-## Why this exists
+## Why Formula.Agentic.Knowledge?
 
-AI can help people think, investigate and implement ideas at unprecedented speed. Its breadth also makes intentional focus important. Durable, curated knowledge gives humans and agents a shared context through which to pursue specific objectives, without outsourcing human judgment.
+AI can help us develop ideas, solve problems and accelerate implementation. Its breadth of information also creates a need for intentional focus. Instead of simply providing AI with more information, we need ways to capture human understanding, preserve its context and direct assistance toward the knowledge that matters to a particular goal.
 
-Formula.Agentic.Knowledge explores a simple, portable way to maintain independently managed knowledge bases, discover relevant assets, preserve their context and provenance, and improve them through intentional human-agent collaboration.
+This project approaches knowledge management as a means of empowering human intellectual engagement, not replacing it.
 
-## Design direction
+## Planned capabilities
 
-- Domain-neutral; human and agent consumption are both first-class.
-- Individual-first, collaboration-ready.
-- Independent knowledge bases; optional registries for goal-oriented federation.
-- Stable logical identities distinct from physical storage and organizational boundaries.
-- One canonical asset may be referenced by multiple bases.
-- Declarative contracts, portable workflow guidance and deterministic validation.
-- Service optional; no required database, API, daemon or centralized installation.
+- Maintain standalone knowledge bases using portable, human-readable artifacts.
+- Discover relevant knowledge across multiple bases through optional registries and goal-oriented scoping.
+- Reference shared canonical knowledge without maintaining competing copies.
+- Preserve knowledge identity, provenance and interpretive context as collections evolve.
+- Support intentional ingestion, curation, consumption and feedback.
+- Validate knowledge contracts deterministically.
 
-We follow the **Progressive Extensibility Principle (PEP)** and the **Principle of Intellectual Elevation (PIE)**.
+These are the architectural objectives, not a claim that the capabilities are implemented. The project is currently in architectural design; no executable framework or finalized interchange schema is available yet.
+
+## Getting started
+
+Explore the [foundations](docs/01-foundations.md) to understand the project's purpose, philosophy and place within the Formula.Agentic ecosystem, then the [conceptual architecture](docs/03-architecture.md) to see how the framework is intended to work.
 
 ## Documentation
 
-Start with [foundations](docs/01-foundations.md), then review the [conceptual architecture](docs/03-architecture.md).
-
-| Document | Purpose |
+| Resource | Description |
 |---|---|
-| [01 — Foundations](docs/01-foundations.md) | Vision, ecosystem, founder's reflections and principles |
-| [02 — Discovery and decisions](docs/02-discovery-and-decisions.md) | Reviewed conversation, decision register, alternatives and rationale |
-| [03 — Architecture](docs/03-architecture.md) | Proposed conceptual/logical model, responsibilities and boundaries |
-| [04 — MVP requirements and scenarios](docs/04-mvp-requirements.md) | Candidate behavioral specifications and acceptance scenarios |
-| [05 — Roadmap and open decisions](docs/05-roadmap.md) | Next steps, unresolved design issues, risks and deferred capabilities |
+| [Foundations](docs/01-foundations.md) | Vision, philosophy and architectural principles, including PEP and PIE. |
+| [Architecture](docs/03-architecture.md) | Conceptual model, responsibilities, lifecycle and boundaries. |
+| [Requirements](docs/04-mvp-requirements.md) | Candidate MVP capabilities and acceptance scenarios. |
+| [Decisions](docs/02-discovery-and-decisions.md) | Architectural rationale, alternatives and discovery baseline. |
+| [Roadmap](docs/05-roadmap.md) | Planned development, open decisions and deferred possibilities. |
+| [Engineering conventions](docs/engineering/README.md) | Shared architecture, documentation and specification practices. |
 
-## Current phase
+## Contributing
 
-This is an architectural baseline for discussion, not a release or a claim of conformance. The next step is architecture review and a small set of contract feasibility exercises, followed by OpenSpec proposals and incremental implementation. Nothing here requires a particular agent host, programming language, storage vendor or distribution tool.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for collaboration and review practices, and [AGENTS.md](AGENTS.md) for repository-aware AI assistance. Use the existing repository review process to propose changes or seek clarification.
 
-The intended project home is the independently maintained Nephos Integration repository named `Formula.Agentic.Knowledge`. This package contains no proprietary business or organization implementation or credentials; it is a synthesis of the independent Formula discovery discussion.
+Formula.Agentic.Knowledge is part of the independently maintained Formula.Agentic ecosystem from Nephos Integration.

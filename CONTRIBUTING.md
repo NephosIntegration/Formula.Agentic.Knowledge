@@ -1,0 +1,40 @@
+# Contributing
+
+Formula.Agentic.Knowledge is currently an architecture-first project. Contributions may be documentation, research, feasibility exercises, specifications, tests or implementation, according to the project's current phase.
+
+Read the [engineering conventions](docs/engineering/README.md) and [current roadmap](docs/05-roadmap.md) before proposing changes. The existing [discovery decisions](docs/02-discovery-and-decisions.md) are the baseline; don't reopen them without a concrete reason.
+
+## Change workflow
+
+1. Establish the objective and inspect relevant current artifacts. Identify affected requirement, decision and specification IDs; do not treat research as an approved design.
+2. Determine the smallest useful change under PEP. Document options and trade-offs for consequential decisions; routine editorial changes do not require an ADR.
+3. Create a focused branch from the intended base (normally `main`), for example `docs/engineering-conventions` or `feat/knowledge-validation`. Keep unrelated changes separate and preserve existing contributor work.
+4. For a behavioral change, use the project's OpenSpec workflow once initialized. Before then, document proposed behavior and review it against the candidate MVP requirements. Do not manufacture implementation or initialize tooling as a side effect of a documentation-only task.
+5. Update affected authoritative artifacts and links together; include source diagrams when diagrams change. Record actual validation performed and any limitations.
+6. Commit with a concise, descriptive message and open a pull request for review. Prefer small coherent commits. Describe purpose, scope, decisions, validation and unresolved risks. Do not merge without maintainer approval.
+
+## Documentation review checklist
+
+- [ ] Objective, scope and non-goals are clear; changes honor PEP and PIE.
+- [ ] Current architecture, decisions and proposed/maintained specifications agree or explicitly identify differences.
+- [ ] New durable requirements and significant decisions have stable references.
+- [ ] Research claims link to their sources; uncertainty and evidence limitations are visible.
+- [ ] Diagram sources, captions, links and paths are consistent; inspect rendered diagrams where possible.
+- [ ] README changes introduce or orient readers; development progress remains in the roadmap, issue tracking or Git history.
+- [ ] No redundant canonical descriptions, secrets, proprietary third-party material, or unrelated edits.
+- [ ] Validation results are reported accurately, including anything not exercised.
+
+Approval of a proposed document is not proof of implementation. Report structural checks, behavioral evaluations and human review separately. Existing repository and host permissions apply; guidance does not grant additional permissions.
+
+## Organization and naming
+
+Use descriptive lowercase kebab-case file names for new prose documents; preserve established filenames and stable IDs for existing artifacts. Place new artifacts according to the [documentation ownership rules](docs/engineering/README.md#documentation-ownership-and-organization). Create directories only when useful. Reorganizing existing documents is a separate justified change, not a requirement of this initial convention.
+
+## Templates
+
+- [Project README](docs/engineering/templates/readme.md)
+- [Architecture document](docs/engineering/templates/architecture.md)
+- [Architectural decision](docs/engineering/templates/adr.md)
+- [Requirement and behavioral specification](docs/engineering/templates/requirement-spec.md)
+- [C4 context diagram source](docs/engineering/templates/c4-context.dot)
+- [C4 container diagram source](docs/engineering/templates/c4-container.dot)
