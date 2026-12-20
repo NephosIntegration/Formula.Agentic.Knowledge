@@ -1,0 +1,17 @@
+// Illustrative C4 Level 2 - Containers. Only use for real runtime/data boundaries.
+digraph Containers {
+    graph [label="Container View — Example system (illustrative)", labelloc=t, rankdir=LR, fontname="Arial", pad=0.3];
+    node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11, margin="0.2,0.12"];
+    edge [fontname="Arial", fontsize=10, color="#475569"];
+    person [label="Maintainer\n[Person]", fillcolor="#dbeafe"];
+    subgraph cluster_system {
+        label="System of interest [Software System]";
+        style=dashed;
+        tool [label="Local application\n[Container: technology TBD]\nPerforms a responsibility", fillcolor="#bfdbfe"];
+        store [label="Data store\n[Container: technology TBD]\nMaintains records", shape=cylinder, fillcolor="#bfdbfe"];
+        tool -> store [label="Reads/writes (interface TBD)"];
+    }
+    external [label="External system\n[Software System: External]", fillcolor="#e5e7eb"];
+    person -> tool [label="Invokes"];
+    tool -> external [label="Retrieves (interface TBD)"];
+}

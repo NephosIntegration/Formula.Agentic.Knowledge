@@ -1,0 +1,11 @@
+// Illustrative C4 Level 1 - System Context. Replace placeholders.
+digraph Context {
+    graph [label="System Context — Example system (illustrative)", labelloc=t, rankdir=LR, fontname="Arial", pad=0.3];
+    node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11, margin="0.2,0.12"];
+    edge [fontname="Arial", fontsize=10, color="#475569"];
+    person [label="Maintainer\n[Person]\nManages information", fillcolor="#dbeafe"];
+    system [label="System of interest\n[Software System]\nProvides the intended capability", fillcolor="#bfdbfe"];
+    external [label="External system\n[Software System: External]\nProvides source information", fillcolor="#e5e7eb"];
+    person -> system [label="Uses"];
+    system -> external [label="Reads source information"];
+}

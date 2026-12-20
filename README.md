@@ -34,6 +34,10 @@ Start with [foundations](docs/01-foundations.md), then review the [conceptual ar
 | [04 — MVP requirements and scenarios](docs/04-mvp-requirements.md) | Candidate behavioral specifications and acceptance scenarios |
 | [05 — Roadmap and open decisions](docs/05-roadmap.md) | Next steps, unresolved design issues, risks and deferred capabilities |
 
+## Engineering and contribution conventions
+
+This repository is the initial adopter of the proposed Formula.Agentic-wide [engineering conventions](docs/engineering/README.md). See [CONTRIBUTING.md](CONTRIBUTING.md) for maintenance and review practices and [AGENTS.md](AGENTS.md) for repository-aware agent guidance.
+
 ## Current phase
 
 This is an architectural baseline for discussion, not a release or a claim of conformance. The next step is architecture review and a small set of contract feasibility exercises, followed by OpenSpec proposals and incremental implementation. Nothing here requires a particular agent host, programming language, storage vendor or distribution tool.
