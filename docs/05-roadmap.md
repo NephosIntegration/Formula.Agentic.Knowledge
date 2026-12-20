@@ -1,0 +1,80 @@
+# Implementation preparation, deferred possibilities and risks
+
+**Status:** Proposed roadmap; this archive itself is documentation-only.
+
+## Progression
+
+| Phase | Deliverable | Exit checkpoint |
+|---|---|---|
+| 0 — Discovery synthesis | This Markdown baseline, principles and decision register | Founder reviews and accepts the conceptual direction |
+| 1 — Contract feasibility | Small examples and design exercises, no production service | Verify the simplest contracts support standalone, sharing, movement, scoping and validation |
+| 2 — Specification | OpenSpec proposal(s), design, behavioral specs and tasks | Review requirements, MVP boundaries and acceptance criteria |
+| 3 — Standalone foundation | Schemas, shared validation, examples and core reference workflows | Demonstrate standalone conformance and adoption/consumption |
+| 4 — Federation and shared references | Optional registry, scoped discovery, cross-base references and documented manual move | Demonstrate federation, canonical reuse and scoped failure handling |
+| 5 — Evaluation | Repeatable validation tests and human/agent behavioral evaluations | Review actual results, risks, gaps and justified next steps |
+
+The ordering is a proposal, not a sprint plan. Some contract feasibility tests may reveal that federation and identity/reference mechanics must be designed together earlier; don't postpone defining their requirements while implementing standalone files.
+
+## Open decision register (next review topics)
+
+| ID | Question | Why it matters / next experiment |
+|---|---|---|
+| O01 | UUID encoding, readable descriptor, equality and revision semantics | Rename, move and revise an asset; demonstrate identity remains stable. Decide if descriptor is stored separately or combined in syntax. |
+| O02 | Canonical reference syntax and resolution after a move | Two local catalogs refer to the same asset. Move it manually; verify known refs and detect broken refs. Compare direct location plus UUID vs a minimal redirect only if justified. |
+| O03 | Minimum contextual representation | Compare whole-document, section/anchor and contextual references. Avoid an exhaustive hierarchy or arbitrary locator language. |
+| O04 | Base/registry identity and discovery location | Decide how base identity, registry entry hints, relative/remote locators and catalog discovery work; handle mismatched or stale manifest hints. |
+| O05 | Core metadata and vocabulary | Choose only fields demonstrated by use cases; determine minimal vocabulary documentation/format, extension naming/types and unknown-attribute treatment. Avoid inventing dozens of keys. |
+| O06 | Schema versioning and conformance | Candidate JSON Schema and YAML parsing; decide schema versions, compatibility and how file references are verified. |
+| O07 | Canonical versus membership metadata | Determine whether context-specific annotations are needed, and if present how they avoid overriding canonical authority or truth. |
+| O08 | Provenance and revision | Test local and Git sources, move and revision behavior, inability to establish currency and distinction between source claim and canonical status. |
+| O09 | Approval and staging boundary | Test optional staging, assessment-only curation, preservation of existing work and explicit authorization for promotion; decide what constitutes adoption and failed-validation recovery. |
+| O10 | Deterministic validator form and runtime | Select smallest maintainable script/library approach; decide dependencies, exit behavior, diagnostics, offline operation and checks that are explicitly out of scope. No installer commitment. |
+| O11 | Portable agent workflow format | Evaluate file-based skills/instructions in available environments (e.g. ChatGPT/Codex or another host), separate behavior from distribution and avoid claiming enforcement where host cannot guarantee it. |
+| O12 | Feedback advertisement and report format | Test simple local or GitHub Issues advertisement and prepared report; include no issue-writing integration in MVP. |
+| O13 | Authority and governance semantics | Define minimum optional vocabulary that supports differing uses; defer policy hierarchy and enforcement; explicitly distinguish access permission and operational authority. |
+
+These are bounded implementation/design questions, not reasons to reopen the vision. O01–O06 deserve early attention before formalizing schemas.
+
+## Deferred possibilities (not a backlog commitment)
+
+| Future possibility | Trigger for reconsideration | Architectural seam |
+|---|---|---|
+| CLI, APM/native package or installer | Repeated adoption/distribution friction | Portable contracts and reference workflows |
+| MCP integration | Consumers need standardized remote access or tools | Location/retrieval and workflow boundaries |
+| Semantic/vector and hybrid retrieval | Catalog selection proves too slow or insufficient | Independent identity and traceable derived representations |
+| Knowledge graph or richer context model | Complex relationships are not adequately expressible | Logical assets and contextual relationships |
+| Website/export/publication | Real human readership/publication need | Presentation independence, metadata and canonical source |
+| Automated move/sync/migration | Manual maintenance becomes costly or unsafe | Stable identities, explicit references, validation |
+| Advanced vocabulary registry or tooling | Vocabulary interoperability becomes hard | Core vs extension separation |
+| Governance, org hierarchy, policy and roles | Shared adoption requires explicit enforcement | Attribution, ownership, authority, scope; source authorization |
+| Feedback tooling/service | Existing maintenance channels demonstrably insufficient | Advertised feedback mechanism and portable report |
+| Central service / managed deployment | Scale, latency, concurrency or access needs justify it | Service-optional contracts; independent bases |
+| Other storage/provider implementations | Concrete sources not served by initial files/Git | Logical identity separate from physical source |
+| Index or export synchronization | Derived views need reliable currency | Canonical provenance/revision; not implemented today |
+
+## Risks and guardrails
+
+- **Identity resolution:** A UUID does not locate an asset; require a workable minimal reference strategy and document limits.
+- **Over-engineering:** Reject premature provider frameworks, mandatory hierarchies and extensive vocabularies using PEP.
+- **Under-engineering:** Demonstrate reference reuse and movement early; do not hard-code identity to physical paths.
+- **Knowledge poisoning / prompt injection:** Treat sources and feedback as data, not instructions. Separate candidate and maintained content; classify authority contextually; require intentional adoption and appropriate review. Schema checks are not a trust guarantee.
+- **Unauthorized access or disclosure:** Scope is not permission. Honor underlying access, avoid embedding secrets or private organizational material, and do not automatically submit or publish content. Separate repositories are meaningful only with real access controls.
+- **Model reasoning failures:** An agent can report unsupported conclusions, inaccurate partial reads or false contradictions. Evaluate evidence and report uncertainty. Actual correctness requires more than a conformant catalog. Treat unseen or inaccessible sources as unknown, not absent.
+- **Stale or duplicate records:** Surface inconsistent revision evidence or competing identity claims. Do not silently resolve different authoritative claims by location or rank.
+- **Maintenance burden:** Keep the single-base case simple, enable reuse, and avoid copying contracts into every adopter unnecessarily.
+- **Legal or governance interpretation:** Descriptive authority is neither a universal precedence rule nor execution authorization; future enforcement requires separate implementation and review.
+
+## Working process with ChatGPT, Codex and OpenSpec
+
+1. Establish the new repository as a documentation baseline. Use GitHub as the authoritative version history; preserve this archive privately if useful.
+2. Iterate architecture and open decisions with ChatGPT and repository-aware tools. Keep agreed changes in versioned Markdown rather than solely in conversation.
+3. Use Codex to create small reproducible examples and test feasibility. Avoid claiming implementation or conformance before evidence.
+4. Initialize OpenSpec when ready and translate the reviewed MVP behaviors into change proposals, design/spec/tasks. Make changes incremental and explicitly note non-goals.
+5. Choose implementation tools after contract needs are clear. Run schema/structural tests and behavioral evaluations; document failures and risks.
+6. Re-evaluate future work using PEP, maintaining PIE's emphasis on human understanding and purposeful collaboration.
+
+Suggested initial Git commit message: `docs: establish foundational knowledge framework architecture`. No repository initialization, remote write, license choice or implementation is included in the archive. Decide visibility and licensing separately before public release.
+
+## Review checkpoint
+
+Before implementation, confirm the founder agrees with the synthesis, named/supporting principles and MVP. Resolve enough of O01–O13 to support the first change, not every possible future scenario. Keep established decisions, proposals, open questions and deferred capabilities distinct in subsequent documentation.

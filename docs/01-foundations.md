@@ -1,0 +1,82 @@
+# Foundations: vision, philosophy and design principles
+
+**Status:** Discovery baseline; terminology and wording may be refined through review.
+
+## Vision
+
+Formula.Agentic.Knowledge is a domain-neutral framework for organizing, governing, discovering, managing and consuming knowledge in human and agentic environments. Here "governing" means providing conventions and information that support governance; it does not imply a mandatory governance engine or centralized authority.
+
+Engineering is the founder's primary initial application. As Joshua Williams put it during discovery, "I am an engineer and I engineer my way through the world." The project applies engineering discipline to agentic assistance rather than restricting the knowledge itself to engineering.
+
+Knowledge should remain intelligible and useful to both humans and agents, independent of how it is physically maintained or presented. A future website, publication, MCP endpoint or semantic index can present or retrieve the same knowledge without defining what that knowledge is.
+
+## Broader ecosystem
+
+The Formula brand belongs to the founder's personal Nephos Integration work (with Formula.SimpleRepo as an existing example). The Formula.Agentic.* namespace is for the independent agentic ecosystem, not a fork of an employer's implementation.
+
+Potential ecosystem boundaries (illustrative, not commitments to create repositories):
+
+| Component | Role |
+|---|---|
+| Formula.Agentic | Umbrella initiative and shared architectural philosophy |
+| Formula.Agentic.Knowledge | Knowledge framework, contracts, reference workflows and validation |
+| Formula.Agentic.CLI.EngAI | Potential engineering environment and developer tooling; a consumer or integrator |
+| Formula.Agentic.Knowledge.MCP or Formula.Agentic.MCP.Knowledge | Potential MCP exposure; naming and architecture deferred |
+| Formula.Agentic.* | Other future skills, agents, tooling, runtime or experiments as justified |
+
+Knowledge is independently useful; adoption must not require EngAI, a particular agent platform, APM, MCP or other Formula components. Existing systems and future third-party tools may participate. The independent initiative shares general engineering lessons with other work, not private code, knowledge, credentials or policies.
+
+## Founder's reflection — AI and intellectual engagement
+
+The following is a faithful editorial synthesis of Joshua Williams's original reflection in the discovery conversation, not a claim of world-first invention or a verbatim quotation.
+
+As AI becomes increasingly capable, some people are tempted to stop thinking and become subservient to technology, delegating their intellectual engagement along with their implementation work. The better opportunity is to elevate our own thinking: to concentrate on creativity, problem-solving, establishing goals, developing and organizing understanding, and directing intelligent assistance.
+
+The very breadth of AI's intelligence and available information creates a need for focus. We need disciplined ways to capture what we have learned, clarify what matters for a particular objective, and bring the relevant context back into the collaborative process. AI can be a partner in exploration and focused rubber-ducking, helping us articulate ideas, question assumptions, refine our reasoning and accelerate implementation. It should not remove the human from that work.
+
+A knowledge framework makes this collaboration durable beyond a single conversation. It lets individuals develop knowledge and share it with other individuals, teams, organizations and agents. Organizing knowledge is itself a form of intellectual work.
+
+Perhaps paradoxically, the extraordinary breadth of intelligence and information available through AI creates a greater need for specificity. As we pursue particular goals, we need intentional mechanisms for capturing, organizing and selectively introducing relevant knowledge, narrowing the context of AI's vast capabilities toward the details that matter to our objectives. The opportunity is not simply to give AI access to more knowledge, but to thoughtfully direct its intelligence through focused, curated knowledge.
+
+This need for intellectual focus is a fundamental motivation for Formula.Agentic.Knowledge and extends across disciplines wherever humans seek to accomplish meaningful objectives through partnership with AI.
+
+One technical clarification: focusing or grounding an agent through retrieved context is distinct from retraining model weights. The framework does not require model training.
+
+## Two named foundational principles
+
+### PEP — Progressive Extensibility Principle
+
+> Understand broader architectural possibilities, establish boundaries that permit evolution, and implement only the complexity justified by current requirements.
+
+Anticipate possibilities, not implementations. Protect useful architectural boundaries, prefer simple and reversible decisions, and introduce complexity in response to evidence. The future possibility of a vector store, website or service is not a requirement to build one today. Equally, a simplistic implementation that makes identity dependent on storage or prevents reorganization would fail the spirit of PEP.
+
+When evaluating a new abstraction, ask: what present problem does it solve; what future constraint does it avoid; what is the simplest useful implementation; what is the cost of adding it later; what maintenance burden would it introduce; and can we defer it safely?
+
+### PIE — Principle of Intellectual Elevation
+
+> Artificial intelligence should elevate human thought, creativity and problem-solving rather than replace human intellectual engagement. Humans remain active participants in establishing purpose, developing understanding, organizing knowledge and directing intelligent systems toward meaningful objectives.
+
+The founder's reflection is the origin of this named principle in our project. The terminology was proposed collaboratively during discovery. PIE motivates focused retrieval, explicit provenance, intentional knowledge adoption, transparent uncertainty and human-agent feedback loops.
+
+## Supporting principles and design maxims
+
+These arise from the discussion; unlike PEP, they were not all explicitly adopted as formal named principles. Names and concise formulations below are synthesis proposals reflecting agreed architectural directions.
+
+| Principle | Meaning |
+|---|---|
+| Contextual Integrity | Knowledge may be independently discoverable without being independently interpretable. Preserve its meaningful surrounding context. |
+| Strategic Knowledge Boundaries | Partition knowledge intentionally for focus, ownership, maintenance or reuse; prescribe no universal partitioning strategy. |
+| Knowledge Mobility | Allow reorganizing, relocating and reclassifying knowledge without losing stable identity, provenance or meaningful relationships. |
+| Goal-Oriented Focus | Scope discovery to the knowledge bases relevant to an objective; progressively narrow from base metadata to catalog to actual knowledge. |
+| Descriptive Metadata, Contextual Interpretation | Make characteristics and vocabulary available without universally prescribing decision policy; authority is contextual, not execution permission. |
+| Canonical Integrity | Reference one maintained logical asset from multiple contexts instead of maintaining competing copies of its authoritative content. |
+| Intentional Adoption | Creation, discovery or feedback is not automatic admission into maintained knowledge; curation and validation precede adoption. |
+| Presentation and Storage Independence | Knowledge identity and interpretation should survive changes in representation, storage, retrieval and publication media. |
+| Deterministic Conformance | Reuse executable structural validation rather than trusting the LLM to invent or consistently apply checks. |
+| Individual-first, Collaboration-ready | Individuals are fundamental contributors; design to accommodate collaboration through existing tools before adding organizational infrastructure. |
+
+These reinforce other working design values: simplicity, human readability, provider independence, independent evolution, portability, evidence-driven development and progressive complexity.
+
+## Explicit non-claims
+
+The framework does not make knowledge necessarily correct or complete; does not confer authority, credentials or access; does not guarantee an LLM will obey instructions; does not imply that every fact requires cataloging; and does not solve every possible domain's knowledge modeling needs in its first release.

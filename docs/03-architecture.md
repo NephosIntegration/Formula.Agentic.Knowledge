@@ -1,0 +1,158 @@
+# Foundational conceptual and logical architecture
+
+**Status:** Proposed architecture based on D001–D011. Not an API specification or final serialization contract.
+
+## Architectural forces
+
+Balance low operational burden, human readability, focused discovery, portability, stable references, independent knowledge management and collaboration. Preserve room for heterogeneous sources and future automated governance without building their infrastructure. A useful implementation must be possible on an ordinary workstation with static artifacts, reference agent skills and reusable scripts.
+
+## System context
+
+```mermaid
+flowchart TD
+    U["Humans / agents / applications"] --> F["Formula.Agentic.Knowledge framework"]
+    F -. "contracts, workflows, validation" .-> C["Working context"]
+    C -->|"direct access"| B1["Standalone knowledge base"]
+    C -->|"optional"| R["Knowledge registry"]
+    R --> B2["Knowledge base A"]
+    R --> B3["Knowledge base B"]
+    B1 --> S["Canonical knowledge sources"]
+    B2 --> S
+    B3 --> S
+    S -. "possible derived representations" .-> I["Future search indexes / publication"]
+```
+
+The framework is not a box that must be deployed or called at runtime. It consists initially of contracts, conventions, reference guidance and validation mechanisms that participating environments can adopt. The arrows describe logical dependencies and operations, not network calls.
+
+The initial reference implementation should support Git/local-file scenarios. Other providers, MCP APIs, vector indexes, relational stores, wikis and knowledge graphs are possible later, not required providers in MVP. A canonical source can be external to a base; a derived index can trace to that canonical source and revision. A database may itself be authoritative if so designated; technology alone does not determine authority.
+
+## Conceptual model
+
+| Concept | Responsibility | Important boundary |
+|---|---|---|
+| Framework | Defines interoperable concepts, contracts, workflows and validation | Not the owner of adopters' knowledge |
+| Knowledge environment | Working context in which one or several bases are available | Concept only; no mandatory separate profile artifact in MVP |
+| Registry | Lightweight discovery information about bases and their locations | Not a universal catalog, permission system or asset index |
+| Knowledge base | Strategically bounded collection of maintained knowledge | Independent identity and organization; no mandatory per-domain/repository partition |
+| Base manifest | Identifies/describes base and locates its catalog; may advertise feedback | Does not itself grant access |
+| Catalog | Discoverable records for knowledge assets and references | Not necessarily the canonical content store |
+| Knowledge asset | Meaningful independently identified unit, potentially nested in larger context | Distinct from file, path, membership and revision |
+| Canonical representation | Designated maintained source of an asset's content | Not automatically true or mandatory |
+| Asset reference | Identifies/locates an asset maintained elsewhere | Does not create a new competing canonical asset or grant access |
+| Contextual relationship | Makes surrounding or related knowledge locatable | No mandatory graph or exhaustive hierarchy |
+| Metadata vocabulary | Defines attribute meanings and, where relevant, allowed values | Not a universal policy engine |
+| Knowledge source / provider | Location/system and mechanism by which material is accessed | Separate from logical asset identity; no mandatory provider SDK |
+| Feedback mechanism | External or local process advertised by maintainer for unreviewed reports | Not part of maintained grounding by default |
+
+```mermaid
+flowchart LR
+    R["Registry (optional)"] -->|"describes / locates"| B["Knowledge base"]
+    B --> M["Manifest"]
+    M -->|"locates"| C["Catalog"]
+    C -->|"describes or references"| A["Logical knowledge asset (UUID)"]
+    C2["Another base's catalog"] -->|"references same identity"| A
+    A -->|"represented by"| S["Canonical source and revision"]
+    A -->|"context / related material"| P["Broader or related knowledge"]
+    V["Metadata vocabulary"] -. "defines attributes" .-> C
+    M -. "advertises" .-> F["Feedback mechanism"]
+```
+
+### Identity, context and mobility
+
+Use an independently generated immutable UUID as the logical equality key. A readable descriptor accompanies it (illustrative syntax: principle-of-intellectual-elevation.550e8400-e29b-41d4-a716-446655440000). The complete syntax is open. Renaming should not change equality; moving or revising an asset does not inherently create a new identity. A substantively distinct knowledge asset may need a new identifier, with relationships or supersession where appropriate; the exact criteria are open.
+
+A quotation may be part of a paragraph, chapter, book and collection. The surrounding text may be needed for correct interpretation. Do not require a separate entry for every nested unit: catalog those meaningful to the intended use. For MVP, a full document and a minimal way to locate context are candidates; section selection, multiple source composition and relationship vocabularies are not yet designed.
+
+A move must update or preserve resolvable references. UUID alone is insufficient. Possible minimal solutions to evaluate: manually update known references with validation; use a stable external source location; use a small redirection record only if needed. No promised universal resolver or migration utility. A move with unknown/unreachable referencing bases cannot guarantee all external references have been repaired.
+
+### Shared references
+
+For instance, an asset describing PIE could be canonically maintained in one personal collection while software engineering and AI research catalogs reference it. Do not copy the canonical text into independent maintained versions just to represent membership. Legitimate derived caches/publications may exist later if traceable.
+
+A reference should resolve to the intended canonical logical asset; avoid ambiguous or circular resolution. Canonical metadata and location remain owned by the maintainer. Whether membership-specific metadata is needed and how it composes with canonical metadata is open. Conflicting claims to canonical identity must be reported rather than silently merged.
+
+## Proposed artifact boundaries
+
+The following is deliberately illustrative. The names and field shapes are not schemas.
+
+```text
+IndependentKnowledgeBase/
+  knowledge.yml
+  catalog/
+    some-entry.yml
+  docs/                 # optional; sources may be external
+  _staging/             # optional candidate work area, excluded from maintained discovery
+
+WorkingEnvironment/
+  registry.yml          # optional; alternatively access a single base directly
+```
+
+Framework repository: specification documentation, versioned schemas, reference skills, examples, validation scripts/tests and OpenSpec artifacts when implemented. It need not contain production knowledge. A base need not duplicate these framework artifacts.
+
+### Minimal contract questions
+
+Design the following separately, keeping fields minimal:
+
+- **Registry entry:** base identifier, human-readable descriptor, location/access method, enough description or grouping metadata for preliminary relevance.
+- **Manifest:** identity, name/description, catalog location; optional ownership/attribution and feedback advertisement where useful.
+- **Catalog record:** stable logical asset identity, readable title/descriptor, relevant discovery description, canonical source or reference target, sufficient context/provenance to identify the intended knowledge.
+- **Attributes:** extensible named values; distinguish core schema fields from optional vocabulary. Define meaning and allowable types/values where appropriate. Unknown or unsupported attributes must not silently acquire authority.
+- **Source/context:** sufficient reference information to retrieve an intended representation and assess revision when available.
+
+Exact required fields, namespaces, extension handling, schema version compatibility, source selectors and data serialization remain open. YAML/Markdown and JSON Schema are candidate initial technologies, not mandatory universal storage formats.
+
+## Discovery and consumption
+
+```mermaid
+flowchart TD
+    G["Objective and explicit scope"] --> R{"Registry needed?"}
+    R -->|"yes"| S["Inspect registry metadata; select relevant bases"]
+    R -->|"no"| B["Use designated base(s)"]
+    S --> B
+    B --> C["Inspect catalogs; select candidate assets"]
+    C --> A["Retrieve permitted canonical sources and context"]
+    A --> E["Evaluate relevance, provenance, revision and applicability"]
+    E --> O["Ground response / action proposal; report uncertainty"]
+    E -. "potential gap" .-> F["Prepare feedback"]
+```
+
+Scoping is deliberately goal-oriented. Registry selection is relevance, not authorization. Treat explicitly excluded sources and inaccessible records distinctly; do not silently expand scope. Registry hints may be insufficient; ask for or recommend expansion if an objective cannot be satisfied within it. Cite/refer to obtained evidence and disclose if only a catalog, excerpt, stale representation or inaccessible source was observed. Missing records, incomplete discovery, inaccessible content, uncertain currency and evidenced contradictions are distinct outcomes, not proof that no knowledge exists.
+
+## Lifecycle and control boundaries
+
+```mermaid
+flowchart TD
+    C["Creation / acquisition"] --> S["Optional candidate staging"]
+    C --> I["Ingestion"]
+    S --> I
+    I --> Q["Curation / reconciliation"]
+    Q --> V["Deterministic applicable validation"]
+    V -->|"passes + intentional adoption"| K["Maintained knowledge"]
+    V -->|"fails"| Q
+    K --> X["Consumption"]
+    K --> Q
+    X -. "gap or inconsistency" .-> F["Unreviewed feedback"]
+    F -. "separately selected for evaluation" .-> I
+```
+
+Ingestion discovers, understands and prepares candidate knowledge and relevant metadata. Curation evaluates scope, duplication, relationships, applicability and provenance, then recommends/undertakes explicitly authorized changes. Consumption discovers and interprets maintained knowledge and may prepare feedback. These are separate capabilities that can cooperate in one objective; curation is also independently useful. Staging is optional, local or existing infrastructure; it is not a security boundary, authoritative store or ordinary consumption source.
+
+Recommended MVP safety baseline (review as part of implementation): default to read-only discovery; treat sources/metadata/feedback as data rather than agent instructions; explicitly authorize promotion or edits to maintained records; validate before adoption and recheck resulting changes; do not automatically commit, push, publish, submit issues or send data elsewhere. Execution authority is separate from knowledge authority. Real host permissions and human review are still necessary.
+
+### Feedback
+
+Optional manifest advertisement: a location/channel and plain-language submission guidance (e.g., existing repository issues, email, local notes). Recommended report contains objective, base and asset IDs if known, category of concern, evidence, revision/access limitations and suggested improvement if supported. Reporting is not remediation or truth establishment. No feedback item enters maintained discovery solely because it is associated with a base. Existing feedback mechanisms are preferable to building a service.
+
+## Validation
+
+Supply shared runnable checks with documented usage and deterministic pass/fail or explicit unable-to-check outcomes. Candidate layers: syntax and JSON Schema conformance; required metadata and vocabulary constraints; unique canonical IDs within inspected scope; reference integrity where locally resolvable; and clear handling of unsupported, unresolved or inaccessible references. Validate referenced membership differently from duplicate canonical declarations. Cross-base validation is scoped, not a global completeness guarantee.
+
+Validation does not establish factual accuracy, correct authority, trustworthiness, permissions or semantic coherence. A conforming record may still be false or malicious. Human/agent curation plus actual access controls are essential. Runtime integrations, hooks and CI are optional future consumers of the validation mechanism.
+
+## Deployment and independence
+
+A single-base repository plus local tools is a valid deployment. Multiple separately maintained bases can be discovered through optional registry metadata. Separate repositories or deployments can provide stronger operational isolation when their actual access settings enforce it. Metadata labels, scoped discovery and gitignored staging are not isolation guarantees. Tool providers use existing credentials and permissions; no required identity service, network service, packaged agent distribution or infrastructure component is introduced.
+
+## Future extension seams
+
+Stable identity, source references, schema versioning, metadata vocabulary, contextual relationships and provider-neutral workflows leave room for richer indexing, publication, MCP, storage adapters, collaboration and governance. Do not design unused exhaustive fields, interfaces or abstract factories now. See [roadmap](05-roadmap.md) for triggers and open decisions.

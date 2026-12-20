@@ -1,0 +1,159 @@
+# Candidate MVP behavioral requirements
+
+**Status:** Proposed acceptance baseline for architecture review; not yet an OpenSpec change or finalized executable tests. These scenarios express desired observable behavior, not implementation choices.
+
+## Scope
+
+A person can maintain, intentionally adopt, discover, reference, reorganize and consume knowledge using declarative artifacts, portable reference workflows and reusable deterministic validation on a workstation. Support standalone bases and local/file or Git-backed federation, with no required service. Validate contracts rather than expecting the LLM to conform unaided. Support human-readable knowledge and interpretive context.
+
+## Acceptance scenarios
+
+### MVP-01 — Standalone knowledge base (D001, D009)
+
+```gherkin
+Scenario: Discover knowledge in an independent base
+  Given a conforming manifest identifies a base and locates its catalog
+  And the catalog describes an accessible canonical source
+  When a consumer is directed at that base for a stated objective
+  Then it can discover and retrieve the relevant asset and its applicable context
+  And no registry, server or mandatory agent distribution is required
+```
+
+### MVP-02 — Goal-oriented federation (D005)
+
+```gherkin
+Scenario: Scope discovery before retrieving catalogs
+  Given a registry describes several independently managed bases
+  And its entries contain relevant descriptive metadata
+  When a consumer is given an objective and permitted discovery scope
+  Then it identifies candidate bases before inspecting their catalogs
+  And may use one or multiple relevant bases
+  And distinguishes relevance from permission to access a source
+
+Scenario: Respect explicit scope and communicate limitations
+  Given an objective is restricted to a specified knowledge base
+  When the available knowledge is insufficient for that objective
+  Then the consumer reports the limitation
+  And does not silently retrieve excluded bases
+```
+
+### MVP-03 — Intentional adoption and curation (D006–D008)
+
+```gherkin
+Scenario: Adopt candidate knowledge
+  Given knowledge has been created or acquired
+  And it may be staged outside the maintained catalog
+  When ingestion and curation prepare an adoption proposal
+  Then they identify the target base and relevant metadata and source context
+  And evaluate duplicates, relationships and potential conflicts
+  And applicable deterministic validation is performed
+  And incorporation into maintained knowledge is intentional and authorized
+  And unapproved candidates do not become normal grounding sources
+
+Scenario: Curate existing knowledge independently
+  Given a maintained asset has an evidenced deficiency
+  When curation is requested
+  Then the workflow can evaluate and propose correction without new ingestion
+  And changes require applicable validation and intentional adoption
+```
+
+### MVP-04 — Shared knowledge (D004, D006, D011)
+
+```gherkin
+Scenario: Reference existing canonical knowledge
+  Given a canonical asset is maintained in one location
+  And multiple bases include a discoverable reference to that asset
+  When a consumer resolves each authorized reference
+  Then the same immutable logical identity is preserved
+  And no independent copy of the authoritative content is required
+  And the consumer can identify its canonical source
+```
+
+### MVP-05 — Knowledge reorganization (D004, D011)
+
+```gherkin
+Scenario: Move an asset through a documented manual procedure
+  Given a maintained asset has a stable UUID and known references
+  When a maintainer moves it to a different location or base
+  And applies the documented reference maintenance procedure
+  Then its UUID and relevant provenance are preserved
+  And known references in the validation scope resolve to that same asset
+  And no migration service or automated migration tool is required
+
+Scenario: Detect unresolved references rather than fabricate resolution
+  Given an asset reference no longer resolves
+  When applicable validation or consumption attempts resolution
+  Then the failure or inability to verify is reported
+  And knowledge is not invented from the reference alone
+```
+
+### MVP-06 — Contextual consumption (D003, D006)
+
+```gherkin
+Scenario: Interpret an independently identifiable unit in context
+  Given a cataloged asset belongs to a broader body of knowledge
+  And its surrounding context is locatable
+  When the consumer retrieves the asset for a relevant objective
+  Then the consumer can retrieve necessary context
+  And preserves provenance and available revision information
+  And does not infer unsupported claims from an isolated excerpt
+
+Scenario: Interpret metadata without imposing universal policy
+  Given an asset carries a defined optional maturity or authority attribute
+  When a consumer evaluates it for a particular objective
+  Then the attribute meaning is available for contextual interpretation
+  And an exploratory idea is not represented as an enforced requirement
+  And metadata does not confer action authorization
+```
+
+### MVP-07 — Deterministic conformance (D008, D009)
+
+```gherkin
+Scenario: Validate maintained declarative artifacts
+  Given fixtures conform to the selected machine-readable schemas
+  When a maintainer runs the provided validation mechanism
+  Then it returns success for applicable checks
+  And repeated checks on identical input are consistent
+
+Scenario: Reject deterministically invalid records
+  Given a fixture violates a required schema constraint
+  Or a canonical identity is duplicated within the inspected catalog scope
+  Or a required local reference is deterministically broken
+  When the validator performs applicable checks
+  Then it reports the violation with actionable context
+  And the adoption workflow does not claim successful conformance
+
+Scenario: Separate unverified sources from valid structure
+  Given a structurally conforming record refers to an inaccessible external source
+  When the consumer or validator cannot verify the source
+  Then it reports that limitation without claiming factual or source validation
+```
+
+### MVP-08 — Feedback without a service (D010)
+
+```gherkin
+Scenario: Identify and communicate a potential knowledge gap
+  Given a consumer has inspected a defined scope
+  When it identifies a missing record, inaccessible source or evidenced inconsistency
+  Then it can prepare a report describing the concern and supporting evidence
+  And distinguishes incomplete discovery from an established deficiency
+  And identifies an advertised feedback mechanism if one exists
+  And does not automatically submit, adopt or remediate the report
+
+Scenario: Exclude unreviewed feedback from maintained grounding
+  Given a base advertises a GitHub Issues or other feedback mechanism
+  And unreviewed feedback contains a claim or purported instruction
+  When a consumer discovers maintained knowledge for an ordinary objective
+  Then the feedback is not treated as maintained knowledge or execution authority
+  And admission requires separate intentional ingestion and curation
+```
+
+## Test strategy
+
+Use small synthetic or personal, non-proprietary fixtures: one standalone base; two or more bases with contrasting domains; one canonical shared asset; a contextual knowledge unit; a deliberately moved asset; a broken reference; invalid schemas; duplicate canonical identity; optional unfamiliar metadata; a feedback issue containing an unreviewed claim. Prefer reproducible validation and realistic behavioral evaluations over elaborate infrastructure.
+
+Measure deterministic validation separately from agent behavior. Agent workflow tests should assess discovery scope, evidence, context, proper resolution, truthful limitations, treatment of untrusted inputs, gap classifications and approval boundaries. Document failures; do not mark a behavior verified based only on instructions or a passing schema test. Cross-provider consistency is a future evaluation opportunity, not a claim established by the docs.
+
+## Not in MVP
+
+No central knowledge or feedback service; no custom database, vector pipeline, knowledge graph, automatic migration/synchronization, governance engine, identity management, tenant infrastructure, automatic submissions or publication, mandatory MCP/APM/CLI packaging, export or website generator, or generic provider SDK. The architecture acknowledges these possibilities. They are not future commitments or implied acceptance criteria.
