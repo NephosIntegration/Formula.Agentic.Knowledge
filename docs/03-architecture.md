@@ -1,6 +1,6 @@
 # Foundational conceptual and logical architecture
 
-**Status:** Proposed architecture based on D001–D011. Not an API specification or final serialization contract.
+**Status:** Proposed architecture based on D001–D011, refined by [D012](decisions/d012-okf-adoption.md) and [D013](decisions/d013-catalog-centered-knowledge-base.md). Not an API specification or final serialization contract.
 
 ## Architectural forces
 
@@ -33,9 +33,10 @@ The initial reference implementation should support Git/local-file scenarios. Ot
 | Framework | Defines interoperable concepts, contracts, workflows and validation | Not the owner of adopters' knowledge |
 | Knowledge environment | Working context in which one or several bases are available | Concept only; no mandatory separate profile artifact in MVP |
 | Registry | Lightweight discovery information about bases and their locations | Not a universal catalog, permission system or asset index |
-| Knowledge base | Strategically bounded collection of maintained knowledge | Independent identity and organization; no mandatory per-domain/repository partition |
+| Knowledge base | Strategically bounded, catalog-centered collection of maintained knowledge | Independent identity and organization; neither a content store nor an OKF bundle is required |
 | Base manifest | Identifies/describes base and locates its catalog; may advertise feedback | Does not itself grant access |
-| Catalog | Discoverable records for knowledge assets and references | Not necessarily the canonical content store |
+| Catalog | Discoverable records for embedded and external knowledge assets and references | Defines collection membership; not necessarily the canonical content store |
+| OKF bundle | Optional representation of embedded knowledge documents | Neither the base nor its authoritative Formula catalog |
 | Knowledge asset | Meaningful independently identified unit, potentially nested in larger context | Distinct from file, path, membership and revision |
 | Canonical representation | Designated maintained source of an asset's content | Not automatically true or mandatory |
 | Asset reference | Identifies/locates an asset maintained elsewhere | Does not create a new competing canonical asset or grant access |
@@ -56,6 +57,10 @@ flowchart LR
     V["Metadata vocabulary"] -. "defines attributes" .-> C
     M -. "advertises" .-> F["Feedback mechanism"]
 ```
+
+### Catalog-centered collection
+
+See [D013](decisions/d013-catalog-centered-knowledge-base.md) for the rationale. A base retains its identity, manifest and catalog even when all canonical content is external. A base with embedded content uses OKF and includes catalog records or references for its maintained assets. Internal and external sources participate through the same logical discovery contract. An optional cataloged OKF home document may describe the collection for human and agent readers; it does not replace the manifest or catalog. No bundle is necessary for a catalog-only base. The exact bundle location, index integration and serialization remain open.
 
 ### Identity, context and mobility
 
@@ -80,7 +85,7 @@ IndependentKnowledgeBase/
   knowledge.yml
   catalog/
     some-entry.yml
-  docs/                 # optional; sources may be external
+  docs/                 # optional embedded OKF knowledge; sources may be external
   _staging/             # optional candidate work area, excluded from maintained discovery
 
 WorkingEnvironment/

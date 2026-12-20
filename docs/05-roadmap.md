@@ -17,12 +17,12 @@ The ordering is a proposal, not a sprint plan. Some contract feasibility tests m
 
 ## Next architectural increment — OKF adoption and knowledge interoperability
 
-The architectural direction is recorded in [D012](decisions/d012-okf-adoption.md). This increment refines the existing baseline; it does not restart discovery or authorize all proposed designs.
+The architectural direction is recorded in [D012](decisions/d012-okf-adoption.md) and [D013](decisions/d013-catalog-centered-knowledge-base.md). This increment refines the existing baseline; it does not restart discovery or authorize all proposed designs.
 
 | Step | Deliverable | Review boundary |
 |---|---|---|
 | Representation scope | D012: internal OKF representation, external references retained, incremental dogfooding | Confirm boundaries and reuse strategy |
-| Bundle and discovery model | Map OKF bundles, concepts and indexes to Formula knowledge bases, manifests, catalogs and registries | Avoid competing authoritative metadata; keep standalone use simple |
+| Bundle and discovery model | D013: catalog-centered base; optional embedded OKF and home document; all maintained assets cataloged | Verify catalog-only, embedded and mixed examples; refine native OKF index integration without duplicate membership |
 | Identity and mobility | Resolve O01–O03 and O07 as relevant; evaluate stable IDs, canonical and membership references, move/redirect behavior and scope | Preserve identity and distinguish relocation from replacement |
 | Provenance, vocabulary and lifecycle | Evaluate OKF fields and precedents in SKOS and PROV; refine O05, O08 and O13 | Minimal descriptive contract; no mandatory Semantic Web stack or governance engine |
 | Conformance and portability | Refine O06, O09–O12 as needed; establish the upstream version and additional checks | Reuse tooling where appropriate; validate structure separately from trust and behavior |

@@ -8,7 +8,7 @@ A person can maintain, intentionally adopt, discover, reference, reorganize and 
 
 ## Acceptance scenarios
 
-### MVP-01 — Standalone knowledge base (D001, D009)
+### MVP-01 — Standalone knowledge base (D001, D009, D012, D013)
 
 ```gherkin
 Scenario: Discover knowledge in an independent base
@@ -17,6 +17,22 @@ Scenario: Discover knowledge in an independent base
   When a consumer is directed at that base for a stated objective
   Then it can discover and retrieve the relevant asset and its applicable context
   And no registry, server or mandatory agent distribution is required
+
+Scenario: Discover a catalog-only knowledge base
+  Given a conforming base identifies its catalog
+  And all catalog assets reference external canonical sources
+  And the base has no embedded OKF documents or bundle
+  When applicable validation and discovery inspect the base
+  Then the absence of embedded documents is not a conformance failure
+  And the consumer can discover the cataloged external assets
+
+Scenario: Discover embedded and external knowledge through one catalog
+  Given a base contains maintained embedded knowledge in OKF format
+  And its catalog identifies the embedded assets and external references
+  When a consumer inspects the catalog for an objective
+  Then both relevant embedded and external assets are discoverable
+  And neither source type requires a competing canonical copy
+  And an optional embedded collection home document is cataloged if maintained as knowledge
 ```
 
 ### MVP-02 — Goal-oriented federation (D005)
