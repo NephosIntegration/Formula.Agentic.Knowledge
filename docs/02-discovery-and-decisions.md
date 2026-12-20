@@ -82,6 +82,7 @@
 
 - [D012 — Adopt Open Knowledge Format as the initial internal knowledge representation](decisions/d012-okf-adoption.md). The decision is maintained separately to preserve the original discovery baseline.
 - [D013 — A knowledge base is a catalog-centered collection, not an OKF bundle](decisions/d013-catalog-centered-knowledge-base.md).
+- [D014 — Document-owned immutable identity and catalog references](decisions/d014-document-owned-identity.md) (frontmatter direction confirmed; syntax and resolution open).
 
 ## Architecture review findings
 

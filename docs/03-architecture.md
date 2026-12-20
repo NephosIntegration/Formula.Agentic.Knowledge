@@ -64,6 +64,8 @@ See [D013](decisions/d013-catalog-centered-knowledge-base.md) for the rationale.
 
 ### Identity, context and mobility
 
+[D014](decisions/d014-document-owned-identity.md) establishes that an embedded OKF document carries its own immutable identity in frontmatter; a catalog references that identity alongside location information. The exact extension or upstream field, external identity ownership and relocation mechanism remain open.
+
 Use an independently generated immutable UUID as the logical equality key. A readable descriptor accompanies it (illustrative syntax: principle-of-intellectual-elevation.550e8400-e29b-41d4-a716-446655440000). The complete syntax is open. Renaming should not change equality; moving or revising an asset does not inherently create a new identity. A substantively distinct knowledge asset may need a new identifier, with relationships or supersession where appropriate; the exact criteria are open.
 
 A quotation may be part of a paragraph, chapter, book and collection. The surrounding text may be needed for correct interpretation. Do not require a separate entry for every nested unit: catalog those meaningful to the intended use. For MVP, a full document and a minimal way to locate context are candidates; section selection, multiple source composition and relationship vocabularies are not yet designed.

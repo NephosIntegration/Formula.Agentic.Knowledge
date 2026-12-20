@@ -23,7 +23,7 @@ The architectural direction is recorded in [D012](decisions/d012-okf-adoption.md
 |---|---|---|
 | Representation scope | D012: internal OKF representation, external references retained, incremental dogfooding | Confirm boundaries and reuse strategy |
 | Bundle and discovery model | D013: catalog-centered base; optional embedded OKF and home document; all maintained assets cataloged | Verify catalog-only, embedded and mixed examples; refine native OKF index integration without duplicate membership |
-| Identity and mobility | Resolve O01–O03 and O07 as relevant; evaluate stable IDs, canonical and membership references, move/redirect behavior and scope | Preserve identity and distinguish relocation from replacement |
+| Identity and mobility | D014: embedded frontmatter identity and catalog references; resolve O01–O03 and O07 as relevant, including upstream alignment, external mappings and relocation | Preserve identity independently of base/bundle and distinguish relocation from replacement |
 | Provenance, vocabulary and lifecycle | Evaluate OKF fields and precedents in SKOS and PROV; refine O05, O08 and O13 | Minimal descriptive contract; no mandatory Semantic Web stack or governance engine |
 | Conformance and portability | Refine O06, O09–O12 as needed; establish the upstream version and additional checks | Reuse tooling where appropriate; validate structure separately from trust and behavior |
 | Feasibility and adoption | Small representative fixtures and gradual dogfooding; reconcile architecture and MVP requirements | Review evidence before broad conversion or implementation; prepare OpenSpec changes when ready |
