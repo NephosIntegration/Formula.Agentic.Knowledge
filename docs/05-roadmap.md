@@ -23,7 +23,7 @@ The architectural direction is recorded in [D012](decisions/d012-okf-adoption.md
 |---|---|---|
 | Representation scope | D012: internal OKF representation, external references retained, incremental dogfooding | Confirm boundaries and reuse strategy |
 | Bundle and discovery model | D013: catalog-centered base; optional embedded OKF and home document; all maintained assets cataloged | Verify catalog-only, embedded and mixed examples; refine native OKF index integration without duplicate membership |
-| Identity and mobility | D014: embedded frontmatter identity and catalog references; resolve O01–O03 and O07 as relevant, including upstream alignment, external mappings and relocation | Preserve identity independently of base/bundle and distinguish relocation from replacement |
+| Identity and mobility | D014: shared asset identity, canonical catalog mapping and provisional OKF extension; resolve O01–O03 and O07 as relevant, including identifier syntax, upstream alignment and relocation | Preserve identity independently of base/bundle and distinguish relocation from replacement |
 | Provenance, vocabulary and lifecycle | Evaluate OKF fields and precedents in SKOS and PROV; refine O05, O08 and O13 | Minimal descriptive contract; no mandatory Semantic Web stack or governance engine |
 | Conformance and portability | Refine O06, O09–O12 as needed; establish the upstream version and additional checks | Reuse tooling where appropriate; validate structure separately from trust and behavior |
 | Feasibility and adoption | Small representative fixtures and gradual dogfooding; reconcile architecture and MVP requirements | Review evidence before broad conversion or implementation; prepare OpenSpec changes when ready |
@@ -34,7 +34,7 @@ The initial decision does not prescribe a bundle location, extension names, impl
 
 | ID | Question | Why it matters / next experiment |
 |---|---|---|
-| O01 | UUID encoding, readable descriptor, equality and revision semantics | Rename, move and revise an asset; demonstrate identity remains stable. Decide if descriptor is stored separately or combined in syntax. |
+| O01 | UUID encoding, readable descriptor, equality and revision semantics | Rename, move and revise an asset; demonstrate identity remains stable. Review D014's candidate combined descriptor.UUID syntax and whether the descriptor remains fixed; test equality and validation. |
 | O02 | Canonical reference syntax and resolution after a move | Two local catalogs refer to the same asset. Move it manually; verify known refs and detect broken refs. Compare direct location plus UUID vs a minimal redirect only if justified. |
 | O03 | Minimum contextual representation | Compare whole-document, section/anchor and contextual references. Avoid an exhaustive hierarchy or arbitrary locator language. |
 | O04 | Base/registry identity and discovery location | Decide how base identity, registry entry hints, relative/remote locators and catalog discovery work; handle mismatched or stale manifest hints. |
