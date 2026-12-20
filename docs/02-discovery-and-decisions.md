@@ -78,6 +78,10 @@
 **Alternatives:** Path-based ID; base-qualified slug as permanent identity; UUID only without readable name; central allocator.
 **Rationale:** Mobility and references survive changes in organization or naming. Proposed interpretation: UUID is equality key; descriptor is non-authoritative and may evolve. Final formatting, collision handling, move-resolution and revision semantics remain to be tested.
 
+### Subsequent architectural decisions
+
+- [D012 — Adopt Open Knowledge Format as the initial internal knowledge representation](decisions/d012-okf-adoption.md). The decision is maintained separately to preserve the original discovery baseline.
+
 ## Architecture review findings
 
 - The earlier qualified ID example (base:slug) would couple identity to a partition. D011 supersedes it as permanent asset identity; base-qualified paths may still assist locating assets.

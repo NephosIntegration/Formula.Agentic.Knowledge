@@ -15,6 +15,21 @@
 
 The ordering is a proposal, not a sprint plan. Some contract feasibility tests may reveal that federation and identity/reference mechanics must be designed together earlier; don't postpone defining their requirements while implementing standalone files.
 
+## Next architectural increment — OKF adoption and knowledge interoperability
+
+The architectural direction is recorded in [D012](decisions/d012-okf-adoption.md). This increment refines the existing baseline; it does not restart discovery or authorize all proposed designs.
+
+| Step | Deliverable | Review boundary |
+|---|---|---|
+| Representation scope | D012: internal OKF representation, external references retained, incremental dogfooding | Confirm boundaries and reuse strategy |
+| Bundle and discovery model | Map OKF bundles, concepts and indexes to Formula knowledge bases, manifests, catalogs and registries | Avoid competing authoritative metadata; keep standalone use simple |
+| Identity and mobility | Resolve O01–O03 and O07 as relevant; evaluate stable IDs, canonical and membership references, move/redirect behavior and scope | Preserve identity and distinguish relocation from replacement |
+| Provenance, vocabulary and lifecycle | Evaluate OKF fields and precedents in SKOS and PROV; refine O05, O08 and O13 | Minimal descriptive contract; no mandatory Semantic Web stack or governance engine |
+| Conformance and portability | Refine O06, O09–O12 as needed; establish the upstream version and additional checks | Reuse tooling where appropriate; validate structure separately from trust and behavior |
+| Feasibility and adoption | Small representative fixtures and gradual dogfooding; reconcile architecture and MVP requirements | Review evidence before broad conversion or implementation; prepare OpenSpec changes when ready |
+
+The initial decision does not prescribe a bundle location, extension names, implementation language or dependency installation. Do not migrate operational project files simply to make them OKF concepts. Keep proposals and acceptance criteria distinct from demonstrated results.
+
 ## Open decision register (next review topics)
 
 | ID | Question | Why it matters / next experiment |
