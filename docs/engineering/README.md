@@ -1,6 +1,6 @@
 # Formula.Agentic engineering conventions
 
-**Status:** Proposed for maintainer review; intended as ecosystem-wide guidance, with Formula.Agentic.Knowledge as the first adopter. The existing project discovery artifacts and requirements remain intact. These conventions govern developing Formula projects, not the interchange format or governance of knowledge assets.
+**Status:** Proposed until approved and merged into `main`; effective upon that maintainer-approved merge as the initial Formula.Agentic engineering conventions for this repository. Intended as ecosystem-wide guidance, with Formula.Agentic.Knowledge as the first adopter. The existing project discovery artifacts and requirements remain intact. These conventions govern developing Formula projects, not the interchange format or governance of knowledge assets.
 
 ## Purpose
 

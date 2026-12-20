@@ -1,6 +1,6 @@
 # Implementation preparation, deferred possibilities and risks
 
-**Status:** Proposed roadmap; this archive itself is documentation-only.
+**Status:** Proposed roadmap maintained in the project repository; the current baseline remains documentation-only.
 
 ## Progression
 
@@ -66,14 +66,14 @@ These are bounded implementation/design questions, not reasons to reopen the vis
 
 ## Working process with ChatGPT, Codex and OpenSpec
 
-1. Establish the new repository as a documentation baseline. Use GitHub as the authoritative version history; preserve this archive privately if useful.
+1. Maintain the established GitHub repository as the authoritative, version-controlled project baseline. The original discovery archive is a historical snapshot, not the maintained source of truth.
 2. Iterate architecture and open decisions with ChatGPT and repository-aware tools. Keep agreed changes in versioned Markdown rather than solely in conversation.
 3. Use Codex to create small reproducible examples and test feasibility. Avoid claiming implementation or conformance before evidence.
 4. Initialize OpenSpec when ready and translate the reviewed MVP behaviors into change proposals, design/spec/tasks. Make changes incremental and explicitly note non-goals.
 5. Choose implementation tools after contract needs are clear. Run schema/structural tests and behavioral evaluations; document failures and risks.
 6. Re-evaluate future work using PEP, maintaining PIE's emphasis on human understanding and purposeful collaboration.
 
-Suggested initial Git commit message: `docs: establish foundational knowledge framework architecture`. No repository initialization, remote write, license choice or implementation is included in the archive. Decide visibility and licensing separately before public release.
+The foundational documentation is now in the repository; Git history records its initial contribution and subsequent revisions. Implementation and licensing decisions remain separate from this baseline. Review visibility and licensing before any public release.
 
 ## Review checkpoint
 
