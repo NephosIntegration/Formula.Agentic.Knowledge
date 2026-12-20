@@ -73,6 +73,39 @@ See [architecture template](templates/architecture.md), [C4 context DOT](templat
 
 The existing numbered documents remain authoritative for their current scope. Avoid migrating them just to match a directory convention. Create future directories on demand, link to new owners and explicitly retire duplicated normative sections when transitioning. Git and PR history are change history; do not duplicate every commit in prose.
 
+## README convention: a durable introduction
+
+The root README is the project's front door. It should provide a concise, durable, reader-oriented introduction to purpose, value, capabilities and adoption, and direct readers to maintained documentation. It is not a chronological record of development.
+
+Use the [README template](templates/readme.md) as a guide, not an obligatory section checklist.
+
+| Recommended section | Responsibility |
+|---|---|
+| Project name and overview | Identify the project and what it does. |
+| Motivation | Explain the problem and why the project is useful. |
+| Capabilities | Describe what is available; label planned capabilities explicitly. |
+| Getting started | Offer the shortest practical adoption path; if not yet usable, direct readers to the appropriate design material. |
+| Documentation | Link to authoritative resources instead of reproducing them. |
+| Contributing and support | Direct readers to contribution guidance and existing help channels. |
+| License | Identify actual licensing terms, when established. Never invent a license. |
+
+Optional additions include a concise example, high-level illustration, meaningful badges, ecosystem relationships and an accurate maturity statement. Omit empty sections, placeholders, misleading feature claims and badges without evidence. Keep installation or usage examples current when applicable.
+
+Update the README when the project's purpose, actual capability, adoption path, relevant documentation navigation or maturity materially changes, not for every commit or task. A concise maturity statement is useful; dated phase journals, daily progress, work queues, research notes, detailed specifications and decision history belong in their respective authoritative artifacts. Use Git/PR history for change history and release notes or a changelog for released changes when justified.
+
+## Technical documentation: Diátaxis-inspired
+
+Use the reader's need to guide documentation content. Diátaxis complements our architecture and specification conventions rather than replacing them.
+
+| Documentation type | Reader need | Example |
+|---|---|---|
+| Tutorial | Learn through a guided experience. | Create a first knowledge base. |
+| How-to guide | Accomplish a specific task. | Validate a catalog or move an asset. |
+| Reference | Find precise, authoritative facts. | Contract fields, allowed values or CLI syntax. |
+| Explanation | Understand concepts, rationale and trade-offs. | Why federation and stable identity matter. |
+
+Separate these purposes when doing so improves clarity; use links between them and the canonical architecture, ADR and specification artifacts. A README is a navigation and orientation aid, not a replacement for these four forms. A single concise guide can suffice for a small project; do not create empty directories or force existing documentation into four folders. Introduce resources according to demonstrated user needs, consistent with PEP.
+
 ## Requirements, decisions and specifications
 
 - Use stable, human-readable identifiers (suggested `REQ-001`, `ADR-001`, `SCN-001`), allocated within the project and not reused. Preserve existing D001–D011, O01–O13 and MVP-01–MVP-08; reference them directly rather than retroactively renumbering. Scenario IDs or stable scenario names can be used when useful; do not require an ID for every sentence.
@@ -92,6 +125,9 @@ These conventions can evolve through reviewed changes in this repository. A sepa
 
 ## Reference methodologies
 
+- [GitHub — About READMEs](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes)
+- [Make a README](https://www.makeareadme.com/)
+- [Diátaxis](https://diataxis.fr/)
 - [TOGAF — The Open Group](https://www.opengroup.org/togaf)
 - [C4 model — diagrams](https://c4model.com/diagrams)
 - [Graphviz DOT language](https://graphviz.org/doc/info/lang)

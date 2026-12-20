@@ -21,6 +21,6 @@ These repository-local instructions apply to work in Formula.Agentic.Knowledge. 
 - Preserve stable requirement, decision and scenario references; link rather than duplicate. Use Gherkin-style observable scenarios for behavior.
 - Use OpenSpec for behavioral changes once installed; do not present candidate requirements as maintained specs or initialize it merely to edit docs.
 - Validate deterministically where possible and report exactly what was tested, not tested, or remains uncertain. Do not mark work complete because an instruction or example exists.
-- Keep the README durable and concise. No progress diaries or broad speculative changes.
+- Follow the [README convention](docs/engineering/README.md#readme-convention-a-durable-introduction) and Diátaxis-inspired documentation guidance. Keep the README durable, concise and truthful about available versus planned capabilities; no progress diaries or broad speculative changes.
 
 This repository is in foundational discovery/architecture review. The presence of documentation is not evidence that the framework has been implemented.

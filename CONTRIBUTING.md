@@ -20,6 +20,7 @@ Read the [engineering conventions](docs/engineering/README.md) and [current road
 - [ ] New durable requirements and significant decisions have stable references.
 - [ ] Research claims link to their sources; uncertainty and evidence limitations are visible.
 - [ ] Diagram sources, captions, links and paths are consistent; inspect rendered diagrams where possible.
+- [ ] README changes introduce or orient readers; development progress remains in the roadmap, issue tracking or Git history.
 - [ ] No redundant canonical descriptions, secrets, proprietary third-party material, or unrelated edits.
 - [ ] Validation results are reported accurately, including anything not exercised.
 
@@ -31,6 +32,7 @@ Use descriptive lowercase kebab-case file names for new prose documents; preserv
 
 ## Templates
 
+- [Project README](docs/engineering/templates/readme.md)
 - [Architecture document](docs/engineering/templates/architecture.md)
 - [Architectural decision](docs/engineering/templates/adr.md)
 - [Requirement and behavioral specification](docs/engineering/templates/requirement-spec.md)
