@@ -89,7 +89,7 @@ Scenario: Respect explicit scope and communicate limitations
   And does not retrieve explicitly excluded sources
 ```
 
-### MVP-03 — Intentional adoption and curation (D006–D008)
+### MVP-03 — Intentional adoption and curation (D006–D008, D022)
 
 ```gherkin
 Scenario: Adopt candidate knowledge
@@ -101,6 +101,13 @@ Scenario: Adopt candidate knowledge
   And applicable deterministic validation is performed
   And incorporation into maintained knowledge is intentional and authorized
   And unapproved candidates do not become normal grounding sources
+
+Scenario: Keep document status separate from adoption
+  Given a candidate OKF document is outside maintained discovery
+  And its native status or verification metadata suggests readiness
+  When ordinary knowledge discovery occurs
+  Then the candidate is not admitted solely by its document metadata
+  And intentional adoption remains necessary
 
 Scenario: Curate existing knowledge independently
   Given a maintained asset has an evidenced deficiency
@@ -139,7 +146,7 @@ Scenario: Distinguish membership from relocation during discovery
   And redirect records alone do not establish current collection membership
 ```
 
-### MVP-05 — Knowledge reorganization (D004, D011, D014, D015)
+### MVP-05 — Knowledge reorganization (D004, D011, D014, D015, D022)
 
 ```gherkin
 Scenario: Move an asset through a documented manual procedure
@@ -178,7 +185,7 @@ Scenario: Detect unresolved references rather than fabricate resolution
   And knowledge is not invented from the reference alone
 ```
 
-### MVP-06 — Contextual consumption (D003, D006, D016, D018, D019, D020)
+### MVP-06 — Contextual consumption (D003, D006, D016, D018, D019, D020, D022)
 
 ```gherkin
 Scenario: Interpret an independently identifiable unit in context
@@ -246,6 +253,20 @@ Scenario: Consume externally maintained knowledge without embedded OKF provenanc
   Then it distinguishes the source evidence from the catalog's own adoption or reference information
   And reports any material provenance limitation without inventing missing provenance
 
+Scenario: Respect available OKF lifecycle and verification evidence
+  Given an accessible embedded concept has native lifecycle or verification metadata
+  When a consumer evaluates the concept for the objective
+  Then it interprets those signals according to the adopted OKF semantics
+  And it distinguishes prior review, staleness or deprecation from factual correctness or action authority
+  And it does not invent missing review evidence or a freshness date
+
+Scenario: Preserve logical identity independently of a revision
+  Given an ordinary revision to a maintained knowledge asset preserves its logical identity
+  And relevant source revision evidence is available
+  When a consumer retrieves the revised source
+  Then the same asset UUID identifies the asset
+  And available revision evidence distinguishes the representation observed
+
 Scenario: Interpret metadata without imposing universal policy
   Given an asset carries a defined optional maturity or authority attribute
   When a consumer evaluates it for a particular objective
@@ -254,7 +275,7 @@ Scenario: Interpret metadata without imposing universal policy
   And metadata does not confer action authorization
 ```
 
-### MVP-07 — Deterministic conformance (D008, D009, D014, D017, D018, D019, D020, D021)
+### MVP-07 — Deterministic conformance (D008, D009, D014, D017, D018, D019, D020, D021, D022)
 
 ```gherkin
 Scenario: Validate maintained declarative artifacts
@@ -340,6 +361,13 @@ Scenario: Accept unknown custom metadata without a vocabulary
   Then unfamiliar attributes alone do not cause core conformance failure
   And missing vocabulary alone does not cause conformance failure
   And validation does not claim universal interpretation or semantic correctness
+
+Scenario: Accept an embedded concept without optional provenance families
+  Given an embedded OKF concept and catalog record satisfy their required contracts
+  And the native optional provenance, verification and freshness families are absent
+  When applicable contract validation checks the asset
+  Then missing optional fields alone are not a conformance failure
+  And the absence does not certify the source's verification, provenance or currency
 
 Scenario: Separate unverified sources from valid structure
   Given a structurally conforming record refers to an inaccessible external source

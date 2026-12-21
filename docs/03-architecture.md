@@ -129,6 +129,8 @@ Scoping is deliberately goal-oriented. [D016](decisions/d016-discovery-and-resol
 
 ## Lifecycle and control boundaries
 
+[D022](decisions/d022-reuse-okf-provenance-and-lifecycle.md) reuses OKF's native optional provenance, review, status, freshness and replacement semantics; catalog adoption remains a separate intentional workflow. Externally maintained knowledge may retain native source evidence or optional catalog-side observations without an OKF surrogate. Preserve available revision evidence separately from the immutable logical asset ID. Base-advertised vocabulary may document additional contextual meanings without a universal governance engine. W3C PROV is an architectural reference, not a required schema or runtime.
+
 ```mermaid
 flowchart TD
     C["Creation / acquisition"] --> S["Optional candidate staging"]

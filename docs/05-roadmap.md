@@ -24,7 +24,7 @@ The architectural direction is recorded in [D012](decisions/d012-okf-adoption.md
 | Representation scope | D012: internal OKF representation, external references retained, incremental dogfooding | Confirm boundaries and reuse strategy |
 | Bundle and discovery model | D013: catalog-centered base; optional embedded OKF and home document; all maintained assets cataloged | Verify catalog-only, embedded and mixed examples; refine native OKF index integration without duplicate membership |
 | Identity and mobility | D014: shared asset identity, canonical catalog mapping and provisional OKF extension; resolve O01–O03 and O07 as relevant, including feasibility of the adopted identifier/address grammar, upstream alignment and D015's declarative redirects | Preserve identity independently of base/bundle and distinguish relocation from replacement |
-| Provenance, vocabulary and lifecycle | D019: catalog-first discovery, canonical content/provenance; D020: minimal required core and optional base vocabularies; evaluate OKF fields and precedents in SKOS and PROV; refine O05, O07, O08 and O13 | Minimal descriptive contract; no mandatory Semantic Web stack or governance engine |
+| Provenance, vocabulary and lifecycle | D019: catalog-first discovery, canonical content/provenance; D020: minimal required core and optional base vocabularies; D022: reuse native OKF provenance/lifecycle, use PROV as architectural reference and defer richer machinery; refine O05, O07, O08 and O13 | Minimal descriptive contract; no mandatory Semantic Web stack or governance engine |
 | Conformance and portability | Refine O06, O09–O12 as needed; establish the upstream version and additional checks | Reuse tooling where appropriate; validate structure separately from trust and behavior |
 | Feasibility and adoption | Small representative fixtures and gradual dogfooding; reconcile architecture and MVP requirements | Review evidence before broad conversion or implementation; prepare OpenSpec changes when ready |
 
@@ -41,12 +41,12 @@ The initial decision does not prescribe a bundle location, extension names, impl
 | O05 | Core metadata and vocabulary | Formalize the approved D020 role-specific catalog minimum and D021 manifest/registry minimum; determine simple optional vocabulary advertisement and attribute structure. Exercise unknown-attribute handling; avoid mandatory domain-semantic enforcement or dozens of keys. |
 | O06 | Schema versioning and conformance | Candidate JSON Schema and YAML parsing; decide schema versions, compatibility and how file references are verified. |
 | O07 | Canonical versus membership metadata | Determine the minimal discovery projection and ownership of collection-specific annotations consistent with D019, including stale projections; avoid overriding canonical content or authority. |
-| O08 | Provenance and revision | Test local and Git sources, move and revision behavior, inability to establish currency and distinction between source claim and canonical status. |
+| O08 | Provenance and revision | Exercise D022 native OKF metadata and optional external source evidence; test local and Git sources, move/revision behavior, unavailable currency and separate adoption/verification claims. |
 | O09 | Approval and staging boundary | Test optional staging, assessment-only curation, preservation of existing work and explicit authorization for promotion; decide what constitutes adoption and failed-validation recovery. |
 | O10 | Deterministic validator form and runtime | Select smallest maintainable script/library approach; decide dependencies, exit behavior, diagnostics, offline operation and checks that are explicitly out of scope. No installer commitment. |
 | O11 | Portable agent workflow format | Evaluate file-based skills/instructions in available environments (e.g. ChatGPT/Codex or another host), separate behavior from distribution and avoid claiming enforcement where host cannot guarantee it. |
 | O12 | Feedback advertisement and report format | Test simple local or GitHub Issues advertisement and prepared report; include no issue-writing integration in MVP. |
-| O13 | Authority and governance semantics | Define minimum optional vocabulary that supports differing uses; defer policy hierarchy and enforcement; explicitly distinguish access permission and operational authority. |
+| O13 | Authority and governance semantics | D020/D022: base-advertised optional vocabulary for domain-specific conventions; defer policy hierarchy, scoring and enforcement; distinguish access permission and operational authority. |
 
 These are bounded implementation/design questions, not reasons to reopen the vision. O01–O06 deserve early attention before formalizing schemas.
 
