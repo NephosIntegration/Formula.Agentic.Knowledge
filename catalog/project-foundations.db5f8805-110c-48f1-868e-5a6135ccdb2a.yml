@@ -1,0 +1,9 @@
+# Canonical mapping of a knowledge unit to its source. Location is relative to the base manifest for local paths.
+id: project-foundations.db5f8805-110c-48f1-868e-5a6135ccdb2a
+type: canonical
+title: 'Foundations: vision, philosophy and design principles'
+description: The project's vision, ecosystem, PEP, PIE and supporting principles.
+source:
+  type: managed
+  id: project-foundations-source.b012f22e-5a18-4c34-a70d-7345b5509c42
+  location: docs/01-foundations.md

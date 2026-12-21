@@ -1,6 +1,14 @@
+---
+type: Roadmap
+title: "Implementation preparation, deferred possibilities and risks"
+description: "Architecture review sequence, open questions, deferred possibilities and implementation preparation."
+x-formula-source-id: implementation-roadmap-source.042f7be5-ae56-4054-9141-8bcf78bece72
+status: draft
+---
+
 # Implementation preparation, deferred possibilities and risks
 
-**Status:** Proposed roadmap maintained in the project repository; the current baseline remains documentation-only.
+**Status:** Proposed roadmap maintained in the project repository; the current baseline is architecture plus initial declarative feasibility artifacts; no executable framework is implemented.
 
 ## Progression
 
@@ -15,25 +23,70 @@
 
 The ordering is a proposal, not a sprint plan. Some contract feasibility tests may reveal that federation and identity/reference mechanics must be designed together earlier; don't postpone defining their requirements while implementing standalone files.
 
-## Open decision register (next review topics)
+## Reviewed architectural increment — OKF adoption and knowledge interoperability
 
-| ID | Question | Why it matters / next experiment |
+The architectural direction is recorded in [D012](decisions/d012-okf-adoption.md) and [D013](decisions/d013-catalog-centered-knowledge-base.md). This increment refines the existing baseline; it does not restart discovery or authorize all proposed designs.
+
+| Step | Deliverable | Review boundary |
 |---|---|---|
-| O01 | UUID encoding, readable descriptor, equality and revision semantics | Rename, move and revise an asset; demonstrate identity remains stable. Decide if descriptor is stored separately or combined in syntax. |
-| O02 | Canonical reference syntax and resolution after a move | Two local catalogs refer to the same asset. Move it manually; verify known refs and detect broken refs. Compare direct location plus UUID vs a minimal redirect only if justified. |
-| O03 | Minimum contextual representation | Compare whole-document, section/anchor and contextual references. Avoid an exhaustive hierarchy or arbitrary locator language. |
-| O04 | Base/registry identity and discovery location | Decide how base identity, registry entry hints, relative/remote locators and catalog discovery work; handle mismatched or stale manifest hints. |
-| O05 | Core metadata and vocabulary | Choose only fields demonstrated by use cases; determine minimal vocabulary documentation/format, extension naming/types and unknown-attribute treatment. Avoid inventing dozens of keys. |
-| O06 | Schema versioning and conformance | Candidate JSON Schema and YAML parsing; decide schema versions, compatibility and how file references are verified. |
-| O07 | Canonical versus membership metadata | Determine whether context-specific annotations are needed, and if present how they avoid overriding canonical authority or truth. |
-| O08 | Provenance and revision | Test local and Git sources, move and revision behavior, inability to establish currency and distinction between source claim and canonical status. |
-| O09 | Approval and staging boundary | Test optional staging, assessment-only curation, preservation of existing work and explicit authorization for promotion; decide what constitutes adoption and failed-validation recovery. |
-| O10 | Deterministic validator form and runtime | Select smallest maintainable script/library approach; decide dependencies, exit behavior, diagnostics, offline operation and checks that are explicitly out of scope. No installer commitment. |
-| O11 | Portable agent workflow format | Evaluate file-based skills/instructions in available environments (e.g. ChatGPT/Codex or another host), separate behavior from distribution and avoid claiming enforcement where host cannot guarantee it. |
-| O12 | Feedback advertisement and report format | Test simple local or GitHub Issues advertisement and prepared report; include no issue-writing integration in MVP. |
-| O13 | Authority and governance semantics | Define minimum optional vocabulary that supports differing uses; defer policy hierarchy and enforcement; explicitly distinguish access permission and operational authority. |
+| Representation scope | D012: internal OKF representation, external references retained, incremental dogfooding | Confirm boundaries and reuse strategy |
+| Bundle and discovery model | D013: catalog-centered base; optional embedded OKF and home document; all maintained units cataloged | Verify catalog-only, embedded and mixed examples; refine native OKF index integration without duplicate membership |
+| Identity and mobility | D014/D027: independent unit and source identity, canonical catalog mapping and provisional OKF extension; resolve O01–O03 and O07 as relevant, including feasibility of the adopted identifier/address grammar, upstream alignment and D015's declarative redirects | Preserve identity independently of base/bundle and distinguish relocation from replacement |
+| Provenance, vocabulary and lifecycle | D019: catalog-first discovery, canonical content/provenance; D020: minimal required core and optional base vocabularies; D022: reuse native OKF provenance/lifecycle, use PROV as architectural reference and defer richer machinery; refine O05, O07, O08 and O13 | Minimal descriptive contract; no mandatory Semantic Web stack or governance engine |
+| Conformance and portability | D023: separate native OKF, Formula schema and integrity layers; explicit versioned contracts; refine O06, O09–O12 as needed | Reuse tooling where appropriate; validate structure separately from trust and behavior |
+| Feasibility and adoption | [First project knowledge base pilot](validation/dogfood-pilot.md): two existing concepts in the preferred per-record collective catalog (D025), native OKF checks and independent identity assertions; [Federation and relocation pilot](validation/federation-pilot.md): 12 fixture checks passed; founder-approved per-base unit UUID uniqueness recorded in D015 and candidate Gherkin scenarios; [project documentation adoption](validation/project-adoption.md): expanded the catalog to 21 project concepts while preserving native operational documents | Review evidence and remaining contract questions before implementation; prepare OpenSpec changes when ready |
 
-These are bounded implementation/design questions, not reasons to reopen the vision. O01–O06 deserve early attention before formalizing schemas.
+The initial decision does not prescribe a bundle location, extension names, implementation language or dependency installation. Do not migrate operational project files simply to make them OKF concepts. Keep proposals and acceptance criteria distinct from demonstrated results.
+
+## Open decision register and architecture readiness triage
+
+Following the [federation pilot](validation/federation-pilot.md), [project documentation adoption](validation/project-adoption.md) and Representation Independence review, most of the original questions now have accepted or working architectural boundaries. A passed fixture is evidence for that exercise, not proof of the entire applicable requirement.
+
+| ID / question | Current disposition | Remaining work / owner |
+|---|---|---|
+| O01 — UUID encoding, readable descriptor, equality and revision semantics | Architecture established | D014 fixes readable descriptor.UUID syntax, UUID equality and identity independent of revisions/placement. OpenSpec contract design: generation default, lexical tests and descriptor diagnostics. Upstream ID alignment is not a gate. |
+| O02 — Canonical reference syntax and resolution after a move | Architecture established | D014–D017 and D026 establish addresses, roles, per-base uniqueness, targeted scope, lookup priority, authorized fallback, conflict and chain integrity. Specify exact mechanisms and exercise no-fetch/identity scenarios in OpenSpec. |
+| O03 — Minimum contextual representation | Architecture established | D018/D027 permit separately identified selected units in managed or native sources; specify and test explicit source relationships; defer universal selector tooling. |
+| O04 — Base/registry identity and discovery location | Architecture established | D017/D021 and D026 establish identity, local anchors, registry membership and permission boundary. Specify concrete locator syntax, authorization mechanisms and tests in OpenSpec. Defer broad remote/provider adapters. |
+| O05 — Core metadata and vocabulary | Ready for contract specification | D020/D021/D027 establish required responsibilities, nested YAML shapes, optional vocabulary and flexible attributes. Define production field constraints and extension handling in the first OpenSpec change. No mandatory classification vocabulary. |
+| O06 — Schema versioning and conformance | Ready for contract specification | D023 establishes distinct native/structural/integrity checks and independent contract versioning. Specify version field/value and inheritance, safe parsing, JSON Schema dialect and pinned upstream tool compatibility before coding; no migration system. |
+| O07 — Canonical versus membership metadata | Architecture established | D019/D020 allow collection-tailored titles and descriptions; known literal projections may be reconciled, source evidence remains distinct, differing summaries alone are not violations. Specify optional attribute conventions in OpenSpec. |
+| O08 — Provenance and revision | Architecture established | D022 uses optional OKF/native provenance plus available source revision evidence. Specify preservation/reporting examples in relevant OpenSpec changes; defer richer lineage, digest automation and provenance graphs. |
+| O09 — Approval and staging boundary | Architecture established; workflow specification later | D007, MVP-03 and D023 require intentional authorized adoption and validation separated from staging and status. Specify candidate/promotion procedure and failure handling before implementing ingestion/curation workflows; no staging service. |
+| O10 — Deterministic validator form and runtime | Ready for implementation design | D023 specifies validation layers and result semantics. Choose runtime, libraries, CLI/invocation and exit/report behavior in the first OpenSpec change; pilot Python is evidence, not a runtime commitment. |
+| O11 — Portable agent workflow format | Architecture established; workflow specification later | D008 and MVP-03/MVP-06 favor portable guidance; specify and evaluate local reference workflows in a later MVP change. Defer mandatory packaging, provider enforcement and distribution. |
+| O12 — Feedback advertisement and report format | Architecture established; workflow specification later | D010, D021 and MVP-08 define optional feedback advertisement, evidence report and non-authoritative feedback. Specify minimal advert shape with manifest schema and report examples with consumption; defer automated issue writing or feedback service. |
+| O13 — Authority and governance semantics | Architecture established; governance mechanics deferred | D016, D020 and D022 preserve optional authority/maturity descriptions and distinguish scope, permissions and operational authority. Validate structural metadata and contextual interpretation only; no policy engine, scoring or hierarchy. |
+
+**Architecture readiness checkpoint:** The [final consistency audit](validation/architecture-readiness.md) reconciles MVP-01–MVP-08 and O01–O13. No unresolved architectural decision was identified that blocks preparing the first OpenSpec proposal; maintainer approval and merge remain the gate. The first OpenSpec change should specify a minimal standalone file-based contract, schemas, identity grammar, and deterministic validation (including D015 uniqueness and intentionally unsupported/unverified checks). Define federation contracts sufficiently to avoid closing off later shared-reference behavior; implement the federation resolver only in a justified incremental change. Do not preselect a production language, install tooling, or implement workflows merely to complete this review. O09/O11/O12 workflow particulars can be planned in their own later MVP changes, not dropped from MVP.
+
+### O02/O04 — Resolution and consumer security review
+
+The founder accepted the need for recovery through independently authorized locations while requiring an explicit consumer security boundary (see [D026](decisions/d026-consumer-security-and-provenance.md)). D016/D017/D021 distinguish permitted, discovery and resolution scope; D017 records local anchors, lookup priority, verified fallback, identity and chain integrity. D026 owns the security responsibilities for clients and future integrations, including per-hop authorization, explicit opt-in registry membership, prevention of self-granted permissions, untrusted retrieved material, and returned attribution with explicit unknown authorship where necessary. [MVP requirements](04-mvp-requirements.md) now carry the candidate success and boundary scenarios. The earlier pilot's lookup behavior and simulated exclusions do not establish security enforcement. After incorporating D026, the pinned native validator returned zero errors and seven intentional non-concept warnings, scanner and project inventory reconciled 22 concepts/UUIDs, and all 12 pre-existing federation fixture checks passed. These checks do not execute the newly specified security and attributed-consumption scenarios. Exact configuration, locator grammar, validation/retrieval mechanics, conflict and negative-control testing remain OpenSpec work. No authorization service, trust engine or MCP implementation is required now.
+
+### O07 — Accepted metadata ownership clarification
+
+**Founder-approved clarification.** D019 already separates the catalog discovery surface from canonical content and provenance. Treat required catalog titles and concise descriptions as collection-facing discovery metadata, not mandatory verbatim copies of source frontmatter. In both a canonical record and a membership reference, a maintainer may faithfully summarize or label the unit for the collection's objective; the source remains authoritative for its own title, description, content and associated provenance when available. An intentionally adapted summary or label does not change logical identity, retarget the unit or establish a competing source claim. Redirects are not ordinary membership discovery (D015).
+
+| Responsibility | Owner / interpretation |
+|---|---|
+| Unit UUID, canonical source mapping and record role | Formula catalog; managed source UUID must match source.id independently (D014/D015/D027) |
+| Source-owned title, description, content and author/provenance evidence where available | Canonical representation; never overridden by a catalog label or reference |
+| Discovery title and concise description | Maintainer of the catalog record; may faithfully project or summarize the source for discovery |
+| Tags, domain, audience, applicability, local maturity/adoption annotations | Collection-specific metadata and optional vocabulary; not universal source claims or access policy |
+| Registry title and description for a base | Registry discovery metadata; base manifest retains its own identity and descriptive values |
+
+**Reconciliation:** Identity mismatches and missing required structural fields are deterministic failures. A different catalog discovery title/description alone is neither an identity failure nor proof of staleness. If a value is known to be a literal source projection and disagrees with accessible source evidence, report the discrepancy or propose reconciliation; otherwise, do not infer whether different wording is intentional or stale. Misleading summaries or unsupported authorship/authority claims are curation concerns, not automatically solvable by string comparison. Do not read every source during discovery, silently rewrite records, or require a projection marker, synchronization engine, full provenance duplication, or universal vocabulary in MVP. Exact-copy checks may be adopted as an explicit project-local convention; the historical 22-concept project pilot used this approach and is not the general validator.
+
+D026 applies independently: returned knowledge must preserve available source authorship and actual retrieval provenance, or disclose that authorship is unknown. Catalog-maintainer/adoption annotations must remain distinct from source evidence; independently authorized access precedes any reconciliation retrieval.
+
+D019, D020, architecture and candidate Gherkin now distinguish valid collection-specific summaries from an observed stale literal projection and identity mismatch. Keep source-owned evidence authoritative, preserve existing pilot conventions unless a concrete change is needed, and carry serialization and optional metadata conventions into OpenSpec. No new schema fields or implementation required by this clarification.
+
+### O01/O03 — Resolved vocabulary, identity and source selection
+
+Founder approved [D027](decisions/d027-unit-source-identity-and-vocabulary.md), the [domain vocabulary](domain-vocabulary.md), and [logical data model](logical-data-model.md). The earlier implicit self-reference or containing-unit alternative was rejected. Unit IDs remain unchanged; managed sources receive separate source UUIDs; explicit nested source/target relationships and source selection support independently identified units within a single managed or native source. The draft qualified address uses `unit.` rather than `asset.`. D015's uniqueness, D019's tailored discovery descriptions and D026's security boundaries are unchanged. The dogfood example catalogs PEP and KNP individually in the existing foundations document.
+
+Review [refactored feasibility evidence](validation/unit-source-refactor.md) and [expanded base-manifest dogfooding](validation/manifest-dogfood.md) and the updated candidate scenarios. No production validator, resolver, selector language, migration utility, separate source catalog or inline content is introduced. Reconsider shared locator descriptors only when maintenance warrants it. OpenSpec remains the next specification gate.
 
 ## Deferred possibilities (not a backlog commitment)
 
@@ -42,7 +95,7 @@ These are bounded implementation/design questions, not reasons to reopen the vis
 | CLI, APM/native package or installer | Repeated adoption/distribution friction | Portable contracts and reference workflows |
 | MCP integration | Consumers need standardized remote access or tools | Location/retrieval and workflow boundaries |
 | Semantic/vector and hybrid retrieval | Catalog selection proves too slow or insufficient | Independent identity and traceable derived representations |
-| Knowledge graph or richer context model | Complex relationships are not adequately expressible | Logical assets and contextual relationships |
+| Knowledge graph or richer context model | Complex relationships are not adequately expressible | Logical units and contextual relationships |
 | Website/export/publication | Real human readership/publication need | Presentation independence, metadata and canonical source |
 | Automated move/sync/migration | Manual maintenance becomes costly or unsafe | Stable identities, explicit references, validation |
 | Advanced vocabulary registry or tooling | Vocabulary interoperability becomes hard | Core vs extension separation |
@@ -54,10 +107,10 @@ These are bounded implementation/design questions, not reasons to reopen the vis
 
 ## Risks and guardrails
 
-- **Identity resolution:** A UUID does not locate an asset; require a workable minimal reference strategy and document limits.
+- **Identity resolution:** A UUID does not locate a unit; require a workable minimal reference strategy and document limits.
 - **Over-engineering:** Reject premature provider frameworks, mandatory hierarchies and extensive vocabularies using PEP.
 - **Under-engineering:** Demonstrate reference reuse and movement early; do not hard-code identity to physical paths.
-- **Knowledge poisoning / prompt injection:** Treat sources and feedback as data, not instructions. Separate candidate and maintained content; classify authority contextually; require intentional adoption and appropriate review. Schema checks are not a trust guarantee.
+- **Knowledge poisoning / prompt injection:** Treat sources and feedback as data, not instructions. Separate candidate and maintained content; classify authority contextually; require intentional adoption and appropriate review. Schema checks are not a trust guarantee. D026 requires consumer-controlled access and per-hop authorization, returned authorship/provenance and a specific security design gate for future MCP.
 - **Unauthorized access or disclosure:** Scope is not permission. Honor underlying access, avoid embedding secrets or private organizational material, and do not automatically submit or publish content. Separate repositories are meaningful only with real access controls.
 - **Model reasoning failures:** An agent can report unsupported conclusions, inaccurate partial reads or false contradictions. Evaluate evidence and report uncertainty. Actual correctness requires more than a conformant catalog. Treat unseen or inaccessible sources as unknown, not absent.
 - **Stale or duplicate records:** Surface inconsistent revision evidence or competing identity claims. Do not silently resolve different authoritative claims by location or rank.
@@ -77,4 +130,10 @@ The foundational documentation is now in the repository; Git history records its
 
 ## Review checkpoint
 
-Before implementation, confirm the founder agrees with the synthesis, named/supporting principles and MVP. Resolve enough of O01–O13 to support the first change, not every possible future scenario. Keep established decisions, proposals, open questions and deferred capabilities distinct in subsequent documentation.
+The current branch is ready for maintainer review of the architecture baseline, not approval of a production implementation. On approved merge, begin Phase 2:
+
+1. **Versioned contracts and deterministic validation:** specify file-backed manifests, registry and entry shapes, independent identities and grammar, safe YAML parsing, native OKF compatibility, scoped local integrity and diagnostics. Select the implementation runtime and tools through that proposal rather than this audit.
+2. **Federation and relocation:** specify permitted discovery and dependency resolution, local anchors, same-unit chain integrity, scoped conflicts, fallback and explicit missing/unverified results. Exercise D026 authorization boundaries before enabling actual retrieval.
+3. **Portable knowledge workflows:** specify and evaluate ingestion, curation, adoption, contextual consumption, attributed results and feedback. Keep feedback outside maintained grounding and require deliberate promotion.
+
+The sequencing is proposed, not a set of completed OpenSpec tasks or a commitment to create three specific change directories. O09/O11/O12 remain MVP workflow requirements; deferred governance, indexing, export, migration services and MCP are not silently promoted into MVP. Use PEP to revisit architecture only when concrete implementation evidence warrants a change.

@@ -32,4 +32,4 @@ Link applicable requirement/spec IDs, describe how design satisfies them, and li
 
 ## Implementation considerations
 
-Outline incremental delivery, dependencies, migration or rollout if needed; link OpenSpec changes and roadmap rather than duplicating task lists.
+Outline incremental delivery, dependencies, migration or rollout if needed; link OpenSpec changes and roadmap rather than duplicating task lists. Address the human maintainability quality requirement in [ENG-DOC-01](../source-documentation.md): how source, scripts, interfaces, examples and non-obvious implementation choices will be documented for human learning and maintenance, including applicable review evidence.

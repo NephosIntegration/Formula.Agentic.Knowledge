@@ -25,6 +25,10 @@ State the selected choice, scope and reason. Explain how it honors PEP and the r
 
 Positive and negative effects, required follow-up, deferred capabilities, risks and reconsideration triggers.
 
+## Behavioral traceability
+
+Identify affected requirement IDs and stable scenario names/IDs; link to the authoritative Gherkin specification. Update or add observable acceptance and relevant failure/boundary scenarios in the same reviewed change, or identify existing coverage. If intentionally deferred, explain the gap and review trigger. For a non-behavioral decision, state why scenarios are not applicable. Do not duplicate normative specifications inside the ADR.
+
 ## Validation and history
 
 Link the intended evidence or actual results, if available. Record supersession by linking successor or predecessor ADRs rather than deleting the historical decision.

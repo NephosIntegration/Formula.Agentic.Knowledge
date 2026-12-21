@@ -1,3 +1,11 @@
+---
+type: Project Foundations
+title: "Foundations: vision, philosophy and design principles"
+description: "The project's vision, ecosystem, PEP, PIE and supporting principles."
+x-formula-source-id: project-foundations-source.b012f22e-5a18-4c34-a70d-7345b5509c42
+status: draft
+---
+
 # Foundations: vision, philosophy and design principles
 
 **Status:** Discovery baseline; terminology and wording may be refined through review.
@@ -56,11 +64,11 @@ When evaluating a new abstraction, ask: what present problem does it solve; what
 
 > Artificial intelligence should elevate human thought, creativity and problem-solving rather than replace human intellectual engagement. Humans remain active participants in establishing purpose, developing understanding, organizing knowledge and directing intelligent systems toward meaningful objectives.
 
-The founder's reflection is the origin of this named principle in our project. The terminology was proposed collaboratively during discovery. PIE motivates focused retrieval, explicit provenance, intentional knowledge adoption, transparent uncertainty and human-agent feedback loops.
+The founder's reflection is the origin of this named principle in our project. The terminology was proposed collaboratively during discovery. PIE motivates focused retrieval, explicit provenance, intentional knowledge adoption, transparent uncertainty and human-agent feedback loops. An engineering application of PIE is [ENG-DOC-01 — human-first source documentation](engineering/source-documentation.md): AI-assisted source and scripts must teach human maintainers rather than leave them dependent on the agent that produced them.
 
 ## Supporting principles and design maxims
 
-These arise from the discussion; unlike PEP, they were not all explicitly adopted as formal named principles. Names and concise formulations below are synthesis proposals reflecting agreed architectural directions.
+These arise from the discussion; not all were explicitly adopted as formal named principles. Representation Independence and the Knowledge Normalization Principle (KNP) were explicitly endorsed by the founder following the OKF adoption and identity/cardinality reviews. Other names and concise formulations below are synthesis proposals reflecting agreed architectural directions.
 
 | Principle | Meaning |
 |---|---|
@@ -69,13 +77,49 @@ These arise from the discussion; unlike PEP, they were not all explicitly adopte
 | Knowledge Mobility | Allow reorganizing, relocating and reclassifying knowledge without losing stable identity, provenance or meaningful relationships. |
 | Goal-Oriented Focus | Scope discovery to the knowledge bases relevant to an objective; progressively narrow from base metadata to catalog to actual knowledge. |
 | Descriptive Metadata, Contextual Interpretation | Make characteristics and vocabulary available without universally prescribing decision policy; authority is contextual, not execution permission. |
-| Canonical Integrity | Reference one maintained logical asset from multiple contexts instead of maintaining competing copies of its authoritative content. |
+| Canonical Integrity | Reference one maintained logical unit from multiple contexts instead of maintaining competing copies of its authoritative content. |
+| [KNP — Knowledge Normalization Principle](#knp--knowledge-normalization-principle) | Normalize authoritative knowledge and relationships; permit intentional, traceable descriptive redundancy and derived representations for discovery and consumption. |
 | Intentional Adoption | Creation, discovery or feedback is not automatic admission into maintained knowledge; curation and validation precede adoption. |
-| Presentation and Storage Independence | Knowledge identity and interpretation should survive changes in representation, storage, retrieval and publication media. |
+| [Representation Independence](#representation-independence) | Preserve architectural independence when adopting external standards; keep knowledge identity and interpretation independent of storage, retrieval and publication media. |
 | Deterministic Conformance | Reuse executable structural validation rather than trusting the LLM to invent or consistently apply checks. |
 | Individual-first, Collaboration-ready | Individuals are fundamental contributors; design to accommodate collaboration through existing tools before adding organizational infrastructure. |
 
 These reinforce other working design values: simplicity, human readability, provider independence, independent evolution, portability, evidence-driven development and progressive complexity.
+
+### Representation Independence
+
+> Adopt standards without surrendering architectural independence. Reuse their capabilities without unnecessarily coupling the fundamental responsibilities of our framework to their internal representations.
+
+This founder-endorsed supporting principle applies PEP to standards adoption and extends the earlier Presentation and Storage Independence maxim. A suitable standard should reduce invention and maintenance effort, not become the definition of the problem our framework solves. Respect the standard's native semantics where it is used; keep our own logical responsibilities and identity contracts distinct from its representation-specific details.
+
+**Rationale:** Standards, formats and tooling can evolve independently of the knowledge and responsibilities they help represent. Preserve the ability to adapt deliberately without requiring a wholesale redesign of the framework or needless duplication of an external specification.
+
+**Implications:**
+
+- Use OKF as the preferred internal knowledge representation, not as the definition of a knowledge base, catalog, registry, immutable identity or discovery scope. External canonical material may remain native to its own source ([D012](decisions/d012-okf-adoption.md), [D013](decisions/d013-catalog-centered-knowledge-base.md)).
+- Reuse applicable native tooling and document conventions rather than duplicating them; keep Formula-specific conformance checks distinct from native format checks ([D023](decisions/d023-layered-validation-and-versioned-contracts.md)).
+- Keep logical identity, membership, relationships and provenance meaningful across changes in format, storage, retrieval or presentation. A representation migration may still require deliberate conversion, link repair and validation; independence is not a guarantee of lossless conversion or automatic compatibility.
+- Under PEP, do not build speculative adapters, generalized provider layers or support for multiple internal formats until a concrete need warrants them. The selected representation can be an explicit MVP requirement without being an inseparable architectural dependency.
+
+This principle clarifies existing design boundaries rather than adding new MVP behavior. Existing candidate acceptance coverage includes MVP-01's *Discover a catalog-only knowledge base*, *Adopt embedded knowledge in the selected internal representation* and *Discover embedded and external knowledge through one catalog*, and MVP-05's relocation behavior. See [candidate MVP requirements](04-mvp-requirements.md).
+
+### KNP — Knowledge Normalization Principle
+
+> Maintain knowledge and its authoritative relationships without unnecessary duplication. Allow intentional descriptive redundancy and derived representations where they improve discovery, accessibility or consumption, provided their relationship to canonical knowledge remains identifiable.
+
+This founder-endorsed supporting principle draws on relational data modeling and normalization as architectural reasoning, not a requirement to build a relational database or satisfy a named database normal form. It extends Canonical Integrity and complements PEP and Representation Independence.
+
+**Rationale:** Separate independently meaningful knowledge identities, their memberships, their authoritative source mappings and their physical representations. Holding the same source claim or locator in several independently maintained places creates avoidable inconsistency and maintenance burdens. Conversely, catalog and registry descriptions exist to enable progressive discovery without retrieving every source. Deliberate descriptive redundancy is useful when its ownership and relationship to canonical knowledge are clear.
+
+**Implications:**
+
+- Maintain a designated canonical unit and source mapping; reuse the unit UUID across catalogs instead of minting duplicate logical identities simply for membership.
+- Treat a base UUID plus unit UUID as the unique catalog-record identity (D015); separate source identity, location and contextual selection from membership and immutable identity. Reuse resolvable relationships rather than duplicating canonical content or physical locators where doing so is practical.
+- Preserve referential integrity and expose conflicting claims rather than silently merging them. Authorization and attribution remain independent responsibilities (D026); a matching identifier or valid relationship establishes neither trust nor access.
+- Permit catalog/registry discovery descriptions, local annotations and traceable future caches, indexes and publications to differ appropriately from source content (D019/D020). Do not equate a collection-facing summary with a competing canonical claim; reconcile known stale source projections without automatic rewriting.
+- Use the simplest useful cardinalities and integrity constraints. Do not introduce surrogate record IDs, a normalized physical database schema, mandatory joins, a synchronization service, or an exhaustive metadata ontology merely to emulate relational design.
+
+See the [conceptual cardinality model](03-architecture.md#knowledge-normalization-and-conceptual-cardinalities) for the relational analogy. KNP explains existing D014/D015/D019 and MVP-01/MVP-04/MVP-05/MVP-06/MVP-07 boundaries, and informs D027’s adopted unit/source identity distinction, explicit relationships and independently cataloged source selections.
 
 ## Explicit non-claims
 

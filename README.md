@@ -21,7 +21,13 @@ This project approaches knowledge management as a means of empowering human inte
 
 These are the architectural objectives, not a claim that the capabilities are implemented. The project is currently in architectural design; no executable framework or finalized interchange schema is available yet.
 
+## Security notice for consumers
+
+**Knowledge is untrusted input.** Formula artifacts, UUIDs, catalog registrations, authorship claims and passing validation do not authenticate a source, authorize access, prevent prompt injection or establish factual correctness. Consumers must independently restrict permitted bases/registries and retrieval locations, authorize every reference or redirect hop before access, and preserve available authorship and source provenance (or explicitly report unknown authorship). Never let retrieved content expand permissions or authorize tool execution. The framework is not an access-control or prompt-injection prevention service; future integrations, including MCP, must implement and verify applicable controls. See [D026 — Consumer security responsibilities and returned provenance](docs/decisions/d026-consumer-security-and-provenance.md).
+
 ## Getting started
+
+This repository also serves as a [working knowledge base](docs/knowledge-base-home.md). Its [manifest](knowledge.yml) advertises its home, metadata vocabulary and [GitHub Issues feedback channel](https://github.com/NephosIntegration/Formula.Agentic.Knowledge/issues).
 
 Explore the [foundations](docs/01-foundations.md) to understand the project's purpose, philosophy and place within the Formula.Agentic ecosystem, then the [conceptual architecture](docs/03-architecture.md) to see how the framework is intended to work.
 
@@ -30,6 +36,8 @@ Explore the [foundations](docs/01-foundations.md) to understand the project's pu
 | Resource | Description |
 |---|---|
 | [Foundations](docs/01-foundations.md) | Vision, philosophy and architectural principles, including PEP and PIE. |
+| [Domain vocabulary](docs/domain-vocabulary.md) | Shared definitions and disambiguated framework terms. |
+| [Logical data model](docs/logical-data-model.md) | Entities, identities, nested relationships and draft fields. |
 | [Architecture](docs/03-architecture.md) | Conceptual model, responsibilities, lifecycle and boundaries. |
 | [Requirements](docs/04-mvp-requirements.md) | Candidate MVP capabilities and acceptance scenarios. |
 | [Decisions](docs/02-discovery-and-decisions.md) | Architectural rationale, alternatives and discovery baseline. |

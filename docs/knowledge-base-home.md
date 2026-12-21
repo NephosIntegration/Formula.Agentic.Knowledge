@@ -1,0 +1,31 @@
+---
+type: Reference
+title: Formula.Agentic.Knowledge — Knowledge base home
+description: Scope, navigation, use and maintenance of the project knowledge base.
+x-formula-source-id: knowledge-base-home-source.c63e2281-b9f5-4779-b2f8-2363f8c71fc4
+status: draft
+---
+
+# Formula.Agentic.Knowledge — Knowledge base home
+
+This knowledge base maintains the shared project understanding required to develop, evaluate and use Formula.Agentic.Knowledge. It is maintained by Nephos Integration and is also a working example of the framework's declarative contracts.
+
+## Scope and navigation
+
+- [Foundations](01-foundations.md): vision, PEP, PIE, KNP and representation independence.
+- [Domain vocabulary](domain-vocabulary.md) and [logical model](logical-data-model.md): common language, identities, relationships and draft contracts.
+- [Architecture](03-architecture.md), [decisions](02-discovery-and-decisions.md), [candidate requirements](04-mvp-requirements.md) and [roadmap](05-roadmap.md): current design and implementation boundaries.
+- [Engineering conventions](engineering/README.md): project maintenance and human-first documentation.
+- [Metadata vocabulary](metadata-vocabulary.md): local descriptive classifications.
+
+The [manifest](../knowledge.yml) identifies the base and advertises this home and feedback. The [catalog](../catalog/) is the primary discovery surface. The [native OKF index](index.md) navigates embedded sources; neither the index nor the repository README replaces the catalog. The catalog may also identify external native sources.
+
+## Consuming this base
+
+Select relevant entries for a specific objective. Use the unit ID to refer to a unit, the source ID to verify a managed representation, and the source selection to interpret the intended passage. Verify source evidence and preserve attribution, distinguishing unknown authorship from verified authorship. Respect independently established permissions and the consumer security boundary in [D026](decisions/d026-consumer-security-and-provenance.md). Draft documentation is not necessarily an implemented capability.
+
+## Contributing, curation and feedback
+
+Use the [contribution workflow](../CONTRIBUTING.md). Report gaps, inconsistent decisions, broken references and suggested improvements through [GitHub Issues](https://github.com/NephosIntegration/Formula.Agentic.Knowledge/issues), following the manifest's submission guidance. Reports are unreviewed input, not maintained knowledge or permission to execute anything. Do not automatically submit or adopt reports; deliberate review, curation, validation and authorized changes precede adoption.
+
+The [federation fixtures](../examples/feasibility/README.md) demonstrate references, synthetic relocation and an optional registry. They are separate from the primary collection and do not claim to be production tooling.

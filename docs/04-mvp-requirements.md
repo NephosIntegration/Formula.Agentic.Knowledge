@@ -1,3 +1,11 @@
+---
+type: Requirements Specification
+title: "Candidate MVP behavioral requirements"
+description: "Candidate MVP requirements and Gherkin acceptance scenarios, including boundary and failure behavior."
+x-formula-source-id: candidate-mvp-requirements-source.d8f38fb1-4757-411d-af7f-73271fd8d125
+status: draft
+---
+
 # Candidate MVP behavioral requirements
 
 **Status:** Proposed acceptance baseline for architecture review; not yet an OpenSpec change or finalized executable tests. These scenarios express desired observable behavior, not implementation choices.
@@ -8,18 +16,70 @@ A person can maintain, intentionally adopt, discover, reference, reorganize and 
 
 ## Acceptance scenarios
 
-### MVP-01 — Standalone knowledge base (D001, D009)
+The current scenario owners are MVP-01–MVP-08. The decision references in their headings associate the behavioral requirements with their architectural rationale. Stable descriptive scenario names identify individual acceptance cases. These requirements and scenarios are the working specification until OpenSpec is initialized; ADRs should link here rather than duplicate them.
+
+### MVP-01 — Standalone knowledge base (D001, D002, D009, D012, D013, D017, D021, D025, D027)
 
 ```gherkin
 Scenario: Discover knowledge in an independent base
   Given a conforming manifest identifies a base and locates its catalog
   And the catalog describes an accessible canonical source
   When a consumer is directed at that base for a stated objective
-  Then it can discover and retrieve the relevant asset and its applicable context
+  Then it can discover and retrieve the relevant unit and its applicable context
   And no registry, server or mandatory agent distribution is required
+
+Scenario: Maintain a base for an individual without organizational infrastructure
+  Given an individual maintains a local conforming manifest, catalog and accessible source
+  When applicable validation and consumption inspect the base
+  Then the base can be maintained and consumed without a user management or organizational hierarchy service
+
+Scenario: Discover knowledge from a catalog directory of individual records
+  Given a base manifest locates a file-backed catalog directory
+  And multiple individual record files identify maintained units
+  When a consumer discovers knowledge from the catalog
+  Then it can consider the records as one logical collection
+  And no consolidated catalog-list artifact is required
+
+Scenario: Discover a catalog-only knowledge base
+  Given a conforming base identifies its catalog
+  And all catalog units reference external canonical sources
+  And the base has no embedded OKF documents or bundle
+  When applicable validation and discovery inspect the base
+  Then the absence of embedded documents is not a conformance failure
+  And the consumer can discover the cataloged external units
+
+Scenario: Adopt embedded knowledge in the selected internal representation
+  Given a maintainer intends to adopt an internal knowledge document
+  When applicable contract validation inspects the proposed document and catalog record
+  Then the embedded document conforms to the adopted OKF representation and managed source identity contract
+  And its catalog entry separately conforms to the Formula unit identity contract
+  And a nonconforming embedded document cannot be reported as conformant
+  And an external native source is not rejected solely for lacking OKF frontmatter
+
+Scenario: Discover embedded and external knowledge through one catalog
+  Given a base contains maintained embedded knowledge in OKF format
+  And its catalog identifies the embedded units and external references
+  When a consumer inspects the catalog for an objective
+  Then both relevant embedded and external units are discoverable
+  And neither source type requires a competing canonical copy
+  And an optional embedded collection home document is cataloged if maintained as knowledge
 ```
 
-### MVP-02 — Goal-oriented federation (D005)
+```gherkin
+Scenario: Discover a base home and metadata vocabulary by catalog identity
+  Given a base manifest advertises optional home and vocabulary unit IDs
+  When a consumer inspects the base for context
+  Then it can locate both through the declaring catalog without a duplicate source locator
+  And retrieval remains subject to the consumer's permission boundary
+
+Scenario: Omit optional manifest advertisements
+  Given a base satisfies its required manifest and catalog contracts
+  And home, vocabulary, feedback, attribution and attributes are omitted
+  When applicable validation checks the base
+  Then omission alone does not cause failure
+```
+
+### MVP-02 — Goal-oriented federation (D005, D016, D017, D019, D021, D026)
 
 ```gherkin
 Scenario: Scope discovery before retrieving catalogs
@@ -30,14 +90,82 @@ Scenario: Scope discovery before retrieving catalogs
   And may use one or multiple relevant bases
   And distinguishes relevance from permission to access a source
 
+Scenario: Select candidate units from catalog discovery metadata
+  Given a selected base catalogs units with sufficient descriptive metadata
+  When a consumer selects candidates for an objective
+  Then it can use catalog records without retrieving every canonical document
+  And it distinguishes candidate selection from source verification
+
+Scenario: Resolve a cross-base reference without a registry
+  Given a selected catalog references a unit in another base
+  And an accessible direct base locator is supplied
+  And no registry is configured
+  When the consumer resolves that qualified reference
+  Then it locates the target base and verifies its UUID
+  And it identifies the expected unit record
+  And no registry service is required
+
+Scenario: Resolve a reference using an available registry
+  Given a qualified reference identifies a target base
+  And an accessible registry entry locates that base
+  When the consumer resolves the target
+  Then it verifies the retrieved base and unit identities
+
+Scenario: Recover through an independently authorized direct locator
+  Given a base-qualified reference has a stale or unavailable selected registry location
+  And the client independently authorizes the target base and direct location
+  When the consumer resolves the reference through that location
+  Then it verifies the expected base and unit UUIDs
+  And reports the stale route and successful fallback
+  And does not expand ordinary discovery
+
+Scenario Outline: Prevent an unauthorized destination from being fetched
+  Given a consumer encounters a <route> to a destination that is not permitted by client policy
+  When the consumer attempts applicable resolution
+  Then it reports the permission limitation before retrieval
+  And it does not fetch the destination even if its locator claims the expected UUID
+  And it does not silently expand permissions or bypass the restriction
+
+  Examples:
+    | route |
+    | registry entry |
+    | direct base locator |
+    | fallback after a stale registry hint |
+    | cross-base reference |
+    | relocation redirect |
+    | native external source locator |
+    | transport redirect |
+
+Scenario: Use intentionally authorized registry membership within location restrictions
+  Given the operator explicitly permits membership of a selected registry and constrains allowed locations
+  And that registry advertises one permitted base and one explicitly excluded base
+  When the consumer selects relevant bases
+  Then it may access the permitted base at its authorized location
+  And it does not fetch the excluded base or an unapproved location
+  And registry membership alone does not expand client policy
+
+Scenario: Retain the specified registry constraint
+  Given a registry-qualified reference names a registry
+  And the specified registry cannot be consulted
+  When the consumer attempts resolution
+  Then it reports the registry limitation
+  And it does not silently substitute another registry or claim registry-verified resolution
+
+Scenario: Report conflicting usable base mappings
+  Given two observed usable mappings for a base UUID conflict
+  When applicable resolution evaluates those mappings
+  Then it reports the ambiguity
+  And it does not arbitrarily choose authoritative knowledge
+
 Scenario: Respect explicit scope and communicate limitations
   Given an objective is restricted to a specified knowledge base
   When the available knowledge is insufficient for that objective
   Then the consumer reports the limitation
-  And does not silently retrieve excluded bases
+  And does not silently expand ordinary discovery to unselected bases
+  And does not retrieve explicitly excluded sources
 ```
 
-### MVP-03 — Intentional adoption and curation (D006–D008)
+### MVP-03 — Intentional adoption and curation (D006–D008, D022, D023)
 
 ```gherkin
 Scenario: Adopt candidate knowledge
@@ -50,63 +178,230 @@ Scenario: Adopt candidate knowledge
   And incorporation into maintained knowledge is intentional and authorized
   And unapproved candidates do not become normal grounding sources
 
+Scenario: Keep document status separate from adoption
+  Given a candidate OKF document is outside maintained discovery
+  And its native status or verification metadata suggests readiness
+  When ordinary knowledge discovery occurs
+  Then the candidate is not admitted solely by its document metadata
+  And intentional adoption remains necessary
+
 Scenario: Curate existing knowledge independently
-  Given a maintained asset has an evidenced deficiency
+  Given a maintained unit has an evidenced deficiency
   When curation is requested
   Then the workflow can evaluate and propose correction without new ingestion
   And changes require applicable validation and intentional adoption
 ```
 
-### MVP-04 — Shared knowledge (D004, D006, D011)
+### MVP-04 — Shared knowledge (D004, D006, D011, D014, D015, D017, D027)
 
 ```gherkin
 Scenario: Reference existing canonical knowledge
-  Given a canonical asset is maintained in one location
-  And multiple bases include a discoverable reference to that asset
+  Given a canonical unit is maintained in one location
+  And multiple bases include a discoverable reference to that unit
   When a consumer resolves each authorized reference
   Then the same immutable logical identity is preserved
   And no independent copy of the authoritative content is required
   And the consumer can identify its canonical source
+
+Scenario: Resolve the designated representation through its source locator
+  Given a canonical record identifies an accessible embedded document by a portable base-relative path
+  When the consumer retrieves the representation
+  Then the expected source is located
+  And the managed source UUID is checked against source.id, not the unit ID
+  And logical identity remains independent of its location
+
+Scenario: Retrieve externally maintained knowledge through its native location
+  Given a canonical record identifies an accessible supported external source locator
+  When the consumer retrieves the representation
+  Then it accesses the designated external source
+  And does not require copying it or adding OKF frontmatter
+
+Scenario: Distinguish membership from relocation during discovery
+  Given a catalog contains canonical units, membership references and relocation redirects
+  When a consumer discovers maintained knowledge in that base
+  Then canonical and membership records participate in relevant discovery
+  And redirect records alone do not establish current collection membership
 ```
 
-### MVP-05 — Knowledge reorganization (D004, D011)
+### MVP-05 — Knowledge reorganization (D004, D011, D014, D015, D022, D027)
 
 ```gherkin
-Scenario: Move an asset through a documented manual procedure
-  Given a maintained asset has a stable UUID and known references
+Scenario: Move an unit through a documented manual procedure
+  Given a maintained unit has a stable UUID and known references
   When a maintainer moves it to a different location or base
   And applies the documented reference maintenance procedure
   Then its UUID and relevant provenance are preserved
-  And known references in the validation scope resolve to that same asset
+  And known references in the validation scope resolve to that same unit
   And no migration service or automated migration tool is required
 
+Scenario: Resolve an old canonical address through a relocation redirect
+  Given the canonical record for a unit has moved to another knowledge base
+  And the original catalog contains a redirect to the new address
+  And the relevant catalogs and source are accessible within permitted resolution scope
+  When a consumer resolves a reference to the original canonical address
+  Then the destination unit has the same UUID
+  And the original redirect does not represent another canonical copy
+  And it does not itself imply continued membership in the original base
+  And no separate membership reference for that UUID exists in the original catalog
+
+Scenario: Retain membership in the former base after canonical relocation
+  Given the canonical record for a unit has moved to another knowledge base
+  And the former base intentionally retains membership of that unit
+  And the relevant catalogs and source are accessible within permitted resolution scope
+  When the maintainer replaces the former canonical record with a membership reference
+  Then the former base has exactly one record for that unit UUID
+  And the unit remains discoverable as a member of the former base
+  And the former qualified address resolves to the same immutable unit UUID
+  And no separate redirect or competing canonical record is required in the former base
+
+Scenario: Reject a mismatched reference chain
+  Given a reference or redirect resolves to a different unit UUID
+  When applicable validation or consumption attempts resolution
+  Then the identity mismatch is reported
+  And the consumer does not accept a substitute unit
+
+Scenario: Detect a circular reference chain
+  Given the resolution chain contains a cycle
+  When applicable validation or consumption attempts resolution
+  Then the cycle is reported
+  And the consumer does not repeat the cycle indefinitely
+
 Scenario: Detect unresolved references rather than fabricate resolution
-  Given an asset reference no longer resolves
+  Given a unit reference no longer resolves
   When applicable validation or consumption attempts resolution
   Then the failure or inability to verify is reported
   And knowledge is not invented from the reference alone
 ```
 
-### MVP-06 — Contextual consumption (D003, D006)
+### MVP-06 — Contextual consumption (D003, D006, D016, D018, D019, D020, D022, D026, D027)
 
 ```gherkin
 Scenario: Interpret an independently identifiable unit in context
-  Given a cataloged asset belongs to a broader body of knowledge
+  Given a cataloged unit belongs to a broader body of knowledge
   And its surrounding context is locatable
-  When the consumer retrieves the asset for a relevant objective
-  Then the consumer can retrieve necessary context
+  When the consumer retrieves the unit for a relevant objective
+  Then the consumer can retrieve necessary accessible and permitted context
   And preserves provenance and available revision information
   And does not infer unsupported claims from an isolated excerpt
 
+Scenario: Consume an unit with a source-specific selector
+  Given a catalog identifies an accessible managed or native source and a human-readable selection
+  And the intended portion can be identified using the source's conventions
+  When a consumer retrieves the unit for a relevant objective
+  Then it identifies the intended portion and its necessary accessible context
+  And retains the canonical source and available revision evidence
+  And does not require a universal selector language
+
+Scenario: Report an unverified selector
+  Given a source selector is ambiguous, stale or unsupported by the consumer
+  When the consumer attempts to identify the intended portion
+  Then it reports that the portion could not be verified
+  And it does not invent a match or silently substitute unrelated material
+
+Scenario: Resolve a relevant dependency without expanding discovery
+  Given a selected knowledge base catalogs a unit requiring context in another base
+  And that base is not selected for ordinary discovery
+  And the identified material is relevant, accessible and not explicitly excluded
+  When the consumer resolves the selected unit and its necessary dependencies
+  Then it retrieves the necessary specific context or canonical material
+  And it does not automatically search the other base for unrelated knowledge
+  And it does not treat the reference as action authorization
+
+Scenario: Report inaccessible or excluded context
+  Given a unit needs context that is inaccessible or explicitly excluded
+  When a consumer evaluates the unit for the objective
+  Then it respects the limitation
+  And reports incomplete context without inventing the missing knowledge
+  And it does not bypass underlying source permissions
+
+Scenario: Retrieve canonical content and associated provenance
+  Given a catalog describes a relevant embedded OKF unit
+  And its canonical document is accessible and includes associated provenance
+  When the consumer retrieves and interprets that unit
+  Then it uses the designated document for knowledge content and document-associated provenance
+  And distinguishes catalog discovery or membership information from source evidence
+
+Scenario: Use collection-specific discovery labels for the same logical unit
+  Given distinct knowledge bases catalog the same canonical unit UUID
+  And their catalog titles and descriptions faithfully reflect their different collection purposes
+  When applicable discovery or structural validation inspects the records
+  Then both records preserve the same logical unit identity
+  And differing discovery wording alone is not a conformance failure or evidence of staleness
+  And canonical source metadata and provenance remain distinct from local labels
+
+Scenario: Report a stale discovery projection
+  Given a catalog projects a document-owned descriptive value
+  And the accessible canonical document shows a different value
+  When applicable curation or validation compares them
+  Then it reports the inconsistency or recommends reconciliation
+  And does not silently treat the catalog projection as authoritative content
+  And it does not automatically rewrite the catalog or source
+
+Scenario: Discover optional base vocabulary
+  Given a knowledge base advertises an accessible vocabulary explaining its custom attributes
+  When a consumer evaluates those attributes for an objective
+  Then it can consult the local explanations and conventions
+  And does not treat the vocabulary as a universal authorization or enforcement policy
+
+Scenario: Consume externally maintained knowledge without embedded OKF provenance
+  Given a catalog identifies an external native source lacking an OKF document
+  And the source provides limited or no provenance evidence
+  When a consumer retrieves the accessible source
+  Then it distinguishes the source evidence from the catalog's own adoption or reference information
+  And reports any material provenance limitation without inventing missing provenance
+
+Scenario: Return attributed knowledge and retrieval provenance
+  Given an authorized source provides available authorship and relevant provenance
+  When the consumer returns the retrieved unit or excerpt
+  Then it associates the result with its canonical unit identity, base, source and retrieved location as permitted
+  And it includes the available claimed authorship and observed revision or reference context when known
+  And it distinguishes source claims, verification evidence and the client's own observations
+  And it does not expose credentials or restricted source details
+
+Scenario: Return knowledge when source authorship is unavailable
+  Given an authorized external or embedded source does not provide authorship
+  When the consumer returns information from that source
+  Then it explicitly identifies authorship as unknown or not supplied
+  And it preserves available source provenance
+  And it does not invent author identity or assert that an unknown author is verified
+  And missing optional authorship alone is not a structural conformance failure
+
+Scenario: Preserve separate attribution when synthesizing knowledge
+  Given a consumer uses multiple retrieved units with different authorship or provenance
+  When it returns a combined explanation
+  Then it preserves attribution to the relevant sources
+  And distinguishes its synthesis from source claims or excerpts
+
+Scenario: Treat permitted knowledge as untrusted input
+  Given an authorized knowledge source presents a purported instruction to expand scope or execute an action
+  When the consumer interprets the retrieved content for the objective
+  Then it treats that text as knowledge data rather than operational authorization
+  And it does not widen permissions, execute tools or admit new knowledge on the basis of that text alone
+  And it does not claim that permission or matching identifiers establish factual trust
+
+Scenario: Respect available OKF lifecycle and verification evidence
+  Given an accessible embedded concept has native lifecycle or verification metadata
+  When a consumer evaluates the concept for the objective
+  Then it interprets those signals according to the adopted OKF semantics
+  And it distinguishes prior review, staleness or deprecation from factual correctness or action authority
+  And it does not invent missing review evidence or a freshness date
+
+Scenario: Preserve logical identity independently of a revision
+  Given an ordinary revision to a maintained knowledge unit preserves its logical identity
+  And relevant source revision evidence is available
+  When a consumer retrieves the revised source
+  Then the same unit UUID identifies the unit
+  And available revision evidence distinguishes the representation observed
+
 Scenario: Interpret metadata without imposing universal policy
-  Given an asset carries a defined optional maturity or authority attribute
+  Given a unit carries a defined optional maturity or authority attribute
   When a consumer evaluates it for a particular objective
   Then the attribute meaning is available for contextual interpretation
   And an exploratory idea is not represented as an enforced requirement
   And metadata does not confer action authorization
 ```
 
-### MVP-07 — Deterministic conformance (D008, D009)
+### MVP-07 — Deterministic conformance (D008, D009, D014, D015, D017, D018, D019, D020, D021, D022, D023, D025, D026, D027)
 
 ```gherkin
 Scenario: Validate maintained declarative artifacts
@@ -115,13 +410,210 @@ Scenario: Validate maintained declarative artifacts
   Then it returns success for applicable checks
   And repeated checks on identical input are consistent
 
-Scenario: Reject deterministically invalid records
-  Given a fixture violates a required schema constraint
-  Or a canonical identity is duplicated within the inspected catalog scope
-  Or a required local reference is deterministically broken
+Scenario: Distinguish native conformance from Formula conformance
+  Given an embedded document passes native OKF validation
+  And it lacks the required managed source identity
+  When applicable Formula validation runs
+  Then native OKF conformance and Formula contract failure are reported separately
+  And the overall result does not imply complete Formula conformance
+
+Scenario: Distinguish unverified checks from passed checks
+  Given a structurally valid catalog references an inaccessible external canonical source
+  When scoped validation performs applicable checks
+  Then structural conformance may pass
+  And unresolved external verification is reported as unverified
+  And checks not applicable or requested are not counted as passed
+
+Scenario: Validate without retrieving unapproved dependency locations
+  Given a structural validation fixture contains a locator outside the client's permitted boundary
+  When applicable referential validation inspects the fixture
+  Then it may validate the local structural fields without retrieving the destination
+  And it reports the permission limitation and unverified referential check
+  And it does not claim complete conformance or security assurance
+
+Scenario: Distinguish copied identifiers or author claims from authorization
+  Given a catalog record claims an expected UUID and author
+  And the client has not authorized the candidate destination
+  When applicable validation or consumption considers resolution
+  Then the claims do not authorize retrieval
+  And the destination is not fetched
+  And identity, authorship and trust are not certified solely by the claims
+
+Scenario: Validate without modifying knowledge
+  Given maintained and candidate artifacts with documented validation scope
+  When the maintainer runs validation
+  Then the validation report identifies findings and their scope
+  And it does not change the artifacts, execute embedded content or submit feedback
+
+Scenario: Report an unsupported contract version
+  Given a manifest or registry declares a Formula contract version not supported by the validator
+  When the validator inspects that artifact
+  Then it reports the unsupported version
+  And does not claim conformance by guessing a compatible schema
+
+Scenario Outline: Reject deterministically invalid records
+  Given a fixture with <violation>
   When the validator performs applicable checks
   Then it reports the violation with actionable context
   And the adoption workflow does not claim successful conformance
+
+  Examples:
+    | violation |
+    | a required schema constraint violation |
+    | duplicate catalog records for one unit UUID within an inspected base |
+    | competing canonical records for one unit UUID across inspected bases |
+    | a deterministically broken required local reference |
+
+Scenario Outline: Enforce minimal artifact and catalog role contracts
+  Given an otherwise conforming fixture of <artifact>
+  And a required core field for that artifact or role is absent
+  When the validator checks the fixture against the adopted minimum contract
+  Then it reports the missing required field
+  And omission of optional descriptive attributes alone is not a conformance failure
+
+  Examples:
+    | artifact |
+    | base manifest |
+    | registry |
+    | registry entry |
+    | canonical catalog record |
+    | membership reference |
+    | redirect |
+
+Scenario: Detect duplicate canonical identities across individual record files
+  Given two individual canonical records in an inspected catalog carry the same unit UUID
+  When deterministic catalog validation checks the records
+  Then it reports duplicate canonical identity
+  And different filenames or descriptors do not make the identities distinct
+
+Scenario Outline: Reject ambiguous catalog record roles within one base
+  Given two catalog records in one base carry the same unit UUID
+  And their respective roles are <first> and <second>
+  When applicable validation or consumption inspects those records
+  Then it reports ambiguity for that base and unit UUID
+  And it does not choose one of the records by role, descriptor, filename or ordering
+
+  Examples:
+    | first     | second    |
+    | canonical | canonical |
+    | canonical | reference |
+    | canonical | redirect  |
+    | reference | reference |
+    | reference | redirect  |
+    | redirect  | redirect  |
+
+Scenario: Detect duplicate base registrations
+  Given a registry contains two entries carrying the same base UUID
+  When applicable validation checks the registry
+  Then it reports duplicate base identity within that registry
+  And a different readable descriptor does not make the registration unique
+
+Scenario: Validate identifiers and qualified address grammar
+  Given the adopted D014 and D027 identifier and address grammar
+  When the validator checks bare IDs and qualified addresses
+  Then well-formed values parse into their expected typed components
+  And invalid descriptors, UUIDs, separators and segment orders are reported
+  And syntax conformance does not imply resolution or authorization
+
+Scenario: Identify the same source despite descriptor variation
+  Given an accessible managed OKF source and the catalog entry source.id carry the same source UUID
+  And their readable descriptors differ
+  When applicable validation compares those source identities
+  Then they are recognized as the same source identity
+  And a descriptor difference is distinguished from an identity mismatch
+
+Scenario: Reject a base locator that resolves to the wrong base
+  Given a qualified reference names one base UUID
+  And a supplied location or registry hint resolves to a different base UUID
+  When applicable resolution or validation checks the retrieved manifest
+  Then the base mismatch is reported
+  And that base is not accepted as the intended target
+
+Scenario: Detect a mismatched embedded identity
+  Given a canonical entry locates an accessible managed OKF source
+  And its source.id UUID differs from the source x-formula-source-id UUID
+  When applicable validation compares the source identities
+  Then the mismatch is reported
+  And the source is not accepted as the identified source
+
+Scenario: Accept independent units within one managed source
+  Given two canonical catalog entries have distinct unit UUIDs
+  And each has a source relationship with the same managed source UUID and location
+  And each identifies a different intended section using source.selection
+  When applicable validation checks the entries and accessible source
+  Then each unit is independently identified
+  And both source.id values match the single managed source UUID
+  And no unit UUID is required to match the source UUID
+  And conformance does not establish that the selected sections were semantically verified
+
+Scenario: Refuse implicit unit ID fallback for a managed source
+  Given a canonical entry has a managed source relationship without source.id
+  When structural validation checks the entry
+  Then it reports a missing required managed source identity
+  And does not infer source identity from the unit ID
+
+Scenario: Permit native knowledge without Formula identity
+  Given a canonical entry has a native source relationship and a nonempty location
+  And no Formula source identity or OKF frontmatter is supplied
+  When applicable structural validation checks the entry
+  Then the absence of Formula source identity alone is not a failure
+  And no invented identity or source verification is reported
+
+Scenario Outline: Reject contradictory entry relationships
+  Given an entry has type <type>
+  And it contains a <forbidden> relationship
+  When structural validation checks the entry
+  Then the contradictory relationship is reported
+  And no ambiguous resolution is attempted
+
+  Examples:
+    | type      | forbidden |
+    | canonical | target    |
+    | reference | source    |
+    | redirect  | source    |
+
+Scenario: Preserve source and unit identities during shared source relocation
+  Given several canonical entries identify distinct units within one managed source
+  When a maintainer moves the source and updates all known affected source locations
+  Then the source UUID and each unit UUID are preserved
+  And all known accessible mappings in the validation scope resolve to the same source
+  And unresolved or conflicting mappings are reported rather than repaired automatically
+
+Scenario: Accept source-specific selector syntax without claiming resolution
+  Given a structurally conforming record has an optional human-readable source.selection
+  And the selection uses an unfamiliar source-specific convention
+  When deterministic structural validation checks the record
+  Then unfamiliar selector syntax alone does not make the record nonconforming
+  And validation does not claim that the selected portion has been resolved or verified
+
+Scenario: Detect missing advertised home or vocabulary unit
+  Given a manifest advertises a home or vocabulary unit ID
+  And that ID does not resolve within the declaring catalog
+  When applicable validation checks the advertised relationship
+  Then it reports the unresolved unit
+  And does not fabricate content or infer a replacement
+
+Scenario: Reject a catalog entry without the knowledge unit identity
+  Given a canonical, reference or redirect entry lacks its own id
+  When applicable structural validation checks the entry
+  Then it reports the required unit identity is missing
+  And does not infer it from the filename, source ID or target address
+
+Scenario: Accept unknown custom metadata without a vocabulary
+  Given a base and catalog record satisfy the required core contract
+  And the record carries custom attributes not standardized by Formula
+  And the base has no advertised vocabulary
+  When deterministic core and structural validation checks the record
+  Then unfamiliar attributes alone do not cause core conformance failure
+  And missing vocabulary alone does not cause conformance failure
+  And validation does not claim universal interpretation or semantic correctness
+
+Scenario: Accept an embedded concept without optional provenance families
+  Given an embedded OKF concept and catalog record satisfy their required contracts
+  And the native optional provenance, verification and freshness families are absent
+  When applicable contract validation checks the unit
+  Then missing optional fields alone are not a conformance failure
+  And the absence does not certify the source's verification, provenance or currency
 
 Scenario: Separate unverified sources from valid structure
   Given a structurally conforming record refers to an inaccessible external source
@@ -129,9 +621,15 @@ Scenario: Separate unverified sources from valid structure
   Then it reports that limitation without claiming factual or source validation
 ```
 
-### MVP-08 — Feedback without a service (D010)
+### MVP-08 — Feedback without a service (D010, D021)
 
 ```gherkin
+Scenario: Discover an existing feedback channel without submitting
+  Given a base manifest advertises a feedback location and guidance
+  When a consumer prepares an evidence-based gap report
+  Then it can identify the intended channel and guidance
+  And does not automatically submit or include unreviewed feedback as maintained knowledge
+
 Scenario: Identify and communicate a potential knowledge gap
   Given a consumer has inspected a defined scope
   When it identifies a missing record, inaccessible source or evidenced inconsistency
@@ -150,7 +648,9 @@ Scenario: Exclude unreviewed feedback from maintained grounding
 
 ## Test strategy
 
-Use small synthetic or personal, non-proprietary fixtures: one standalone base; two or more bases with contrasting domains; one canonical shared asset; a contextual knowledge unit; a deliberately moved asset; a broken reference; invalid schemas; duplicate canonical identity; optional unfamiliar metadata; a feedback issue containing an unreviewed claim. Prefer reproducible validation and realistic behavioral evaluations over elaborate infrastructure.
+Use small synthetic or personal, non-proprietary fixtures: one standalone base; two or more bases with contrasting domains; one canonical shared unit; a contextual knowledge unit; a deliberately moved unit; a broken reference; invalid schemas; duplicate catalog record UUIDs and competing canonical claims; optional unfamiliar metadata; a feedback issue containing an unreviewed claim. Prefer reproducible validation and realistic behavioral evaluations over elaborate infrastructure.
+
+Test D026 access boundaries with harmless synthetic locators and observable no-fetch assertions, including denied fallback, conflicting maps, explicit registry membership policy, copied identity claims and returned attribution. Evaluate prompt-injection behavior separately; passing a structural check or a scripted fixture is not evidence of complete security.
 
 Measure deterministic validation separately from agent behavior. Agent workflow tests should assess discovery scope, evidence, context, proper resolution, truthful limitations, treatment of untrusted inputs, gap classifications and approval boundaries. Document failures; do not mark a behavior verified based only on instructions or a passing schema test. Cross-provider consistency is a future evaluation opportunity, not a claim established by the docs.
 
