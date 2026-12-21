@@ -44,6 +44,10 @@ Explore the [foundations](docs/01-foundations.md) to understand the project's pu
 | [Roadmap](docs/05-roadmap.md) | Planned development, open decisions and deferred possibilities. |
 | [Engineering conventions](docs/engineering/README.md) | Shared architecture, documentation and specification practices. |
 
+## License
+
+Original project materials are offered under the [Apache License, Version 2.0](LICENSE), subject to applicable third-party terms. FAK does not change the licenses or access permissions of knowledge managed with it.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for collaboration and review practices, and [AGENTS.md](AGENTS.md) for repository-aware AI assistance. Use the existing repository review process to propose changes or seek clarification.

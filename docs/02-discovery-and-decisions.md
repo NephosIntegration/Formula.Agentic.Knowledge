@@ -111,6 +111,7 @@ Behavioral decisions are traced to the authoritative [candidate MVP requirements
 | D028 | Public FAK specification, extension namespace and versioning; MVP-01/MVP-07. |
 | D029 | Reference implementation technology and repository boundaries; no new behavioral requirement. |
 | D030 | MVP-01/MVP-06/MVP-07: independent roles, strict core and flexible metadata. |
+| D031 | License and contribution governance; no new behavioral requirement. |
 
 
 - [D012 — Adopt Open Knowledge Format as the initial internal knowledge representation](decisions/d012-okf-adoption.md). The decision is maintained separately to preserve the original discovery baseline.
@@ -148,5 +149,7 @@ See the [architecture](03-architecture.md) and [roadmap](05-roadmap.md) for prop
 - [D028 — FAK naming, public specification and versioning](decisions/d028-fak-specification-and-versioning.md).
 - [D029 — Technology-independent contracts and reference tooling boundaries](decisions/d029-reference-tooling-and-repository-boundaries.md).
 - [D030 — Conformance roles and necessary determinism](decisions/d030-conformance-roles-and-extension-boundaries.md).
+
+- [D031 — Permissive licensing and community contributions](decisions/d031-licensing-and-contributions.md).
 
 The preparation decisions do not publish the standard or initialize OpenSpec.

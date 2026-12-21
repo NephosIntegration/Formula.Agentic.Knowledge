@@ -79,7 +79,7 @@ See [architecture template](templates/architecture.md), [C4 context DOT](templat
 | Logical data model | Entity relationships, naming and draft fields; `docs/logical-data-model.md`. |
 | Architecture | Reviewed structural and logical design; currently `docs/03-architecture.md`. Future focused views under `docs/architecture/` as needed. |
 | Decisions | Why a consequential choice was made; currently `docs/02-discovery-and-decisions.md`. Future individual ADRs under `docs/decisions/` when useful. |
-| Public FAK Specification | Planned `specification/SPEC.md` and versioned `schemas/` define the public interchange contract; independent of software implementation. |
+| Public FAK Specification | Planned `specification/SPEC.md` owns normative meaning and conformance; versioned `schemas/` are normative companions for structural constraints. Publish together; conflicts block release (D028). Examples and code cannot supersede either. |
 | Development specifications | Once initialized, `openspec/specs/` owns maintained behavior; `openspec/changes/` owns proposed deltas until reviewed/implemented and archived according to the adopted workflow. |
 | Research | Evidence, references, fit-gaps and recommendations under `docs/research/`; does not automatically set policy. |
 | Roadmap | Planned sequencing, deferred work and open issues; currently `docs/05-roadmap.md`. |

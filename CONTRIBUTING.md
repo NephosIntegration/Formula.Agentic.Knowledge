@@ -4,6 +4,12 @@ Formula.Agentic.Knowledge is currently an architecture-first project. Contributi
 
 Read the [engineering conventions](docs/engineering/README.md) and [current roadmap](docs/05-roadmap.md) before proposing changes. The existing [discovery decisions](docs/02-discovery-and-decisions.md) are the baseline; don't reopen them without a concrete reason.
 
+## Licensing and participation
+
+The founder has selected [Apache License, Version 2.0](LICENSE) for original project materials, including the specification, schemas, code, examples and documentation. Contributions intentionally submitted for incorporation are subject to the applicable license terms; submit only material you have the right to contribute. Identify third-party material, its license and required attribution or notices. Do not submit employer-owned or confidential material without authorization. The maintainers review changes through GitHub pull requests and welcome feedback through GitHub Issues. No separate contributor agreement or governance board is required at this stage; revisit if justified.
+
+FAK does not change rights or restrictions on knowledge managed by adopters. See [D031](docs/decisions/d031-licensing-and-contributions.md).
+
 ## Change workflow
 
 1. Establish the objective and inspect relevant current artifacts. Identify affected requirement, decision and specification IDs; do not treat research as an approved design.
@@ -18,7 +24,8 @@ Read the [engineering conventions](docs/engineering/README.md) and [current road
 - [ ] Terms and nested relationship field names follow the [domain vocabulary](docs/domain-vocabulary.md) and [logical data model](docs/logical-data-model.md); change them deliberately alongside affected contracts.
 
 - [ ] Objective, scope and non-goals are clear; changes honor PEP and PIE.
-- [ ] Current architecture, decisions and proposed/maintained specifications agree or explicitly identify differences.
+- [ ] Current architecture, decisions and proposed/maintained specifications agree or explicitly identify differences. Reconcile normative prose and schema conflicts before any contract publication.
+- [ ] Contributions have appropriate rights and third-party attribution/notice obligations; no unapproved redistribution.
 - [ ] New durable requirements and significant decisions have stable references.
 - [ ] Each accepted behavioral decision links to current requirements and Gherkin scenarios covering observable success and relevant failure/boundary behavior, or explicitly documents existing coverage or a deferred gap. Non-behavioral decisions need no artificial scenarios.
 - [ ] Research claims link to their sources; uncertainty and evidence limitations are visible.
