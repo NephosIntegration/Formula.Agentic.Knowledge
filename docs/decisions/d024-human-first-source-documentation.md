@@ -2,7 +2,7 @@
 type: Architecture Decision
 title: "D024 — Human-first source documentation and maintainability"
 description: "Require human-first code, script and schema documentation and maintainability review."
-x-formula-source-id: d024-human-first-source-documentation-source.e2657f42-31a7-432c-b0d9-244da24c086d
+x-fak-source-id: d024-human-first-source-documentation-source.e2657f42-31a7-432c-b0d9-244da24c086d
 status: draft
 ---
 

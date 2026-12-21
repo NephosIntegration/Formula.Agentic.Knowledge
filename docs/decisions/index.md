@@ -16,3 +16,8 @@
 * [D025 — Prefer a collective per-record file-backed catalog](d025-file-backed-collective-catalog.md) - Prefer individual record files forming a collective catalog without a mandatory aggregate index.
 * [D026 — Consumer security responsibilities and returned provenance](d026-consumer-security-and-provenance.md) - Require consumer-controlled access boundaries, authorized reference traversal, and attributed knowledge results without a framework security service.
 * [D027 — Separate knowledge-unit and source identity; adopt ubiquitous language](d027-unit-source-identity-and-vocabulary.md) - Disambiguate units and sources, adopt nested attributes and preserve per-base unit identity.
+* [D028 — FAK naming, public specification and versioning](d028-fak-specification-and-versioning.md) - Establish the public FAK contract, extension namespace and lightweight versioned release practices.
+* [D029 — Technology-independent contracts and reference tooling boundaries](d029-reference-tooling-and-repository-boundaries.md) - Separate the standard from its optional tooling, with TypeScript as the initial reference implementation.
+* [D030 — Conformance roles and necessary determinism](d030-conformance-roles-and-extension-boundaries.md) - Distinguish producer, consumer and validator responsibilities; strictly validate shared structure while permitting flexible metadata.
+
+* [D031 — Permissive licensing and community contributions](d031-licensing-and-contributions.md) - Select Apache 2.0 for original FAK materials while preserving independent knowledge licensing.

@@ -2,7 +2,7 @@
 type: Requirements Specification
 title: "Candidate MVP behavioral requirements"
 description: "Candidate MVP requirements and Gherkin acceptance scenarios, including boundary and failure behavior."
-x-formula-source-id: candidate-mvp-requirements-source.d8f38fb1-4757-411d-af7f-73271fd8d125
+x-fak-source-id: candidate-mvp-requirements-source.d8f38fb1-4757-411d-af7f-73271fd8d125
 status: draft
 ---
 
@@ -18,9 +18,15 @@ A person can maintain, intentionally adopt, discover, reference, reorganize and 
 
 The current scenario owners are MVP-01–MVP-08. The decision references in their headings associate the behavioral requirements with their architectural rationale. Stable descriptive scenario names identify individual acceptance cases. These requirements and scenarios are the working specification until OpenSpec is initialized; ADRs should link here rather than duplicate them.
 
-### MVP-01 — Standalone knowledge base (D001, D002, D009, D012, D013, D017, D021, D025, D027)
+### MVP-01 — Standalone knowledge base (D001, D002, D009, D012, D013, D017, D021, D025, D027, D028, D030)
 
 ```gherkin
+Scenario: Participate in FAK without implementing all conformance roles
+  Given an implementation fulfills only the applicable producer, consumer or validator requirements
+  When its declared role is evaluated for conformance
+  Then unimplemented unrelated role capabilities do not alone cause failure
+  And no certification tier or mandatory runtime is required
+
 Scenario: Discover knowledge in an independent base
   Given a conforming manifest identifies a base and locates its catalog
   And the catalog describes an accessible canonical source
@@ -273,7 +279,7 @@ Scenario: Detect unresolved references rather than fabricate resolution
   And knowledge is not invented from the reference alone
 ```
 
-### MVP-06 — Contextual consumption (D003, D006, D016, D018, D019, D020, D022, D026, D027)
+### MVP-06 — Contextual consumption (D003, D006, D016, D018, D019, D020, D022, D026, D027, D030)
 
 ```gherkin
 Scenario: Interpret an independently identifiable unit in context
@@ -401,7 +407,7 @@ Scenario: Interpret metadata without imposing universal policy
   And metadata does not confer action authorization
 ```
 
-### MVP-07 — Deterministic conformance (D008, D009, D014, D015, D017, D018, D019, D020, D021, D022, D023, D025, D026, D027)
+### MVP-07 — Deterministic conformance (D008, D009, D014, D015, D017, D018, D019, D020, D021, D022, D023, D025, D026, D027, D028, D030)
 
 ```gherkin
 Scenario: Validate maintained declarative artifacts
@@ -531,7 +537,7 @@ Scenario: Reject a base locator that resolves to the wrong base
 
 Scenario: Detect a mismatched embedded identity
   Given a canonical entry locates an accessible managed OKF source
-  And its source.id UUID differs from the source x-formula-source-id UUID
+  And its source.id UUID differs from the source x-fak-source-id UUID
   When applicable validation compares the source identities
   Then the mismatch is reported
   And the source is not accepted as the identified source
@@ -598,6 +604,19 @@ Scenario: Reject a catalog entry without the knowledge unit identity
   When applicable structural validation checks the entry
   Then it reports the required unit identity is missing
   And does not infer it from the filename, source ID or target address
+
+Scenario: Reject unexpected core fields without treating them as extensions
+  Given an artifact declares a supported native FAK contract
+  And it contains an unfamiliar key in its defined core structure
+  When deterministic structural validation checks the artifact
+  Then the unknown core field is reported as a violation
+  And permitted keys within designated custom metadata are not rejected solely for being unfamiliar
+
+Scenario: Preserve unfamiliar permitted metadata during an authorized rewrite
+  Given a structurally conforming artifact contains custom attributes that an editing tool does not interpret
+  When the tool performs an authorized rewrite unrelated to those attributes
+  Then those permitted values are preserved
+  And no authority or universal semantics are inferred from them
 
 Scenario: Accept unknown custom metadata without a vocabulary
   Given a base and catalog record satisfy the required core contract

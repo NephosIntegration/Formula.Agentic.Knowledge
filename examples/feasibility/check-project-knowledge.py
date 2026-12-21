@@ -55,7 +55,7 @@ def check_project(root):
     # Each OKF source owns one UUID. A source path is not its identity;
     # record this mapping only for this bounded, local project inventory.
     for path, metadata in concepts.items():
-        source_uuid = UUID(metadata["x-formula-source-id"].rsplit(".", 1)[1])
+        source_uuid = UUID(metadata["x-fak-source-id"].rsplit(".", 1)[1])
         require(source_uuid not in source_uuids, f"{path.name}: duplicate managed source UUID")
         source_uuids[source_uuid] = path
 

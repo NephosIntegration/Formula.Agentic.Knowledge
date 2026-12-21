@@ -2,7 +2,7 @@
 type: Architecture Decision
 title: "D026 — Consumer security responsibilities and returned provenance"
 description: "Require consumer-controlled access boundaries, authorized reference traversal, and attributed knowledge results without a framework security service."
-x-formula-source-id: d026-consumer-security-and-provenance-source.4bedb8aa-ee7f-4193-b7ef-52ab47ec52c1
+x-fak-source-id: d026-consumer-security-and-provenance-source.4bedb8aa-ee7f-4193-b7ef-52ab47ec52c1
 status: draft
 ---
 

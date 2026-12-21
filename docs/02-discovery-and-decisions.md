@@ -2,7 +2,7 @@
 type: Decision Register
 title: "Discovery review and decision register"
 description: "Discovery synthesis, original architectural decisions and traceability to later decisions."
-x-formula-source-id: discovery-and-decisions-source.4e935475-217b-4b3e-a010-59a4c645fc1c
+x-fak-source-id: discovery-and-decisions-source.4e935475-217b-4b3e-a010-59a4c645fc1c
 status: draft
 ---
 
@@ -69,7 +69,7 @@ status: draft
 ### D008 — Portability and deterministic validation (established)
 **Decision:** Portable file-based contracts and reference skills; machine-readable schemas and reusable validation scripts in MVP. Use existing standards/libraries where practical.
 **Alternatives:** Rely on an LLM alone or per-run generated scripts; mandatory APM or other packaged installation; central validation service.
-**Rationale:** Consistent conformance checks protect maintained records and reduce repeated agent work. JSON Schema is a proposed realization, not a finalized selection. Semantic truth and authorization cannot be validated by schema.
+**Rationale:** Consistent conformance checks protect maintained records and reduce repeated agent work. JSON Schema was originally proposed; D028 subsequently adopts Draft 2020-12 for the formal contract. Semantic truth and authorization cannot be validated by schema.
 
 ### D009 — Minimum conformance (established)
 **Decision:** Base manifest, discoverable catalog and resolvable knowledge references. Internal or external sources allowed. Registry not required for standalone operation.
@@ -108,6 +108,10 @@ Behavioral decisions are traced to the authoritative [candidate MVP requirements
 | D025 | MVP-01 and MVP-07: collective per-record file-backed discovery and cross-record integrity |
 | D026 | MVP-02, MVP-06 and MVP-07: permitted knowledge scope, authorized hops, untrusted input and returned attribution/provenance |
 | D027 | MVP-01, MVP-04–MVP-07: separate unit and managed source identities, nested typed relationships, shared-source selection, and relocation |
+| D028 | Public FAK specification, extension namespace and versioning; MVP-01/MVP-07. |
+| D029 | Reference implementation technology and repository boundaries; no new behavioral requirement. |
+| D030 | MVP-01/MVP-06/MVP-07: independent roles, strict core and flexible metadata. |
+| D031 | License and contribution governance; no new behavioral requirement. |
 
 
 - [D012 — Adopt Open Knowledge Format as the initial internal knowledge representation](decisions/d012-okf-adoption.md). The decision is maintained separately to preserve the original discovery baseline.
@@ -136,6 +140,16 @@ Behavioral decisions are traced to the authoritative [candidate MVP requirements
 - Registry metadata can be stale or overly broad. Scoping should not be mistaken for exhaustive discovery or authorization.
 - A vocabulary can preserve extensibility without an enterprise policy engine; see D020 for optional base-advertised descriptive vocabularies and the separation of universal structure from contextual metadata interpretation.
 - Future governance is deliberately deferred, but present access permissions, explicit adoption and separation of unreviewed inputs remain important safeguards.
-- These decisions are not approval of a detailed schema, file format grammar, programming language, CLI interface, agent package or capability to enforce rules across hosts.
+- These original discovery decisions did not approve detailed schemas, grammar, language, CLI interfaces, agent packages or enforcement across hosts. D028–D031 record subsequent specification and technology decisions, without claiming implementation.
 
 See the [architecture](03-architecture.md) and [roadmap](05-roadmap.md) for proposed realizations and remaining questions.
+
+## FAK specification preparation decisions
+
+- [D028 — FAK naming, public specification and versioning](decisions/d028-fak-specification-and-versioning.md).
+- [D029 — Technology-independent contracts and reference tooling boundaries](decisions/d029-reference-tooling-and-repository-boundaries.md).
+- [D030 — Conformance roles and necessary determinism](decisions/d030-conformance-roles-and-extension-boundaries.md).
+
+- [D031 — Permissive licensing and community contributions](decisions/d031-licensing-and-contributions.md).
+
+The preparation decisions do not publish the standard or initialize OpenSpec.

@@ -3,7 +3,7 @@ type: Architecture Decision
 title: D027 — Separate knowledge-unit and source identity; adopt ubiquitous language
 description: Disambiguate units and sources, adopt nested attributes and preserve
   per-base unit identity.
-x-formula-source-id: d027-unit-source-identity-and-vocabulary-source.ad5f65ca-5757-4c5e-a0da-3635f968f0ff
+x-fak-source-id: d027-unit-source-identity-and-vocabulary-source.ad5f65ca-5757-4c5e-a0da-3635f968f0ff
 status: draft
 ---
 
@@ -28,7 +28,7 @@ The earlier draft treated a whole OKF document and a cataloged unit as a single 
 
 ## Decision
 
-Adopt the [domain vocabulary](../domain-vocabulary.md) and [logical data model](../logical-data-model.md). Retire “knowledge asset” as a normative domain term. A catalog entry identifies a knowledge unit by its own `id`, not a surrogate membership identifier. Managed sources have separately generated immutable identity, persisted as `x-formula-source-id` in OKF. Native sources need no Formula identifier. Source identity is compared against the explicit `source.id`, never inferred from the unit ID. Preserve existing unit UUIDs; assign new source UUIDs in this unreleased pilot. A unit may select a portion of any source; no mandatory parent unit or split document.
+Adopt the [domain vocabulary](../domain-vocabulary.md) and [logical data model](../logical-data-model.md). Retire “knowledge asset” as a normative domain term. A catalog entry identifies a knowledge unit by its own `id`, not a surrogate membership identifier. Managed sources have separately generated immutable identity, persisted as `x-fak-source-id` in OKF. Native sources need no Formula identifier. Source identity is compared against the explicit `source.id`, never inferred from the unit ID. Preserve existing unit UUIDs; assign new source UUIDs in this unreleased pilot. A unit may select a portion of any source; no mandatory parent unit or split document.
 
 Keep canonical/reference/redirect as entry types, managed/native as source types. Adopt nested `source` and `target` mappings and `type` for entry classification. Adopt `base.<id>/unit.<id>` (optionally registry-qualified) instead of the old asset segment to match the domain vocabulary; preserve D014's lexical UUID/descriptor grammar. Bump draft example version to 0.2-draft; no released compatibility obligation or automatic migration tool.
 

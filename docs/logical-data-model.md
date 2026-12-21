@@ -3,7 +3,7 @@ type: Architecture
 title: Logical data model and naming conventions
 description: Entity attributes, nested relationships, identity, source types and logical
   cardinalities.
-x-formula-source-id: logical-data-model-source.37c1eb5e-a58e-4c9e-a8b5-671948925a05
+x-fak-source-id: logical-data-model-source.37c1eb5e-a58e-4c9e-a8b5-671948925a05
 status: draft
 ---
 
@@ -15,7 +15,7 @@ Read the [domain vocabulary](domain-vocabulary.md) first. [D027](decisions/d027-
 
 ## Attribute naming
 
-Use unqualified attributes within their owning entity (`id`, `title`, `type`). References must identify their relationship; prefer nested YAML over flat prefixed keys. E.g. `source.id`, `source.location`, `target.address`, `target.base.location`. A collection of base descriptors in `registry.bases` already establishes base context, so each descriptor retains `id` and `location`. No redundant self-ID, independent membership UUID, or implied foreign key. Native OKF keys retain upstream names; Formula extensions use `x-formula-*`.
+Use unqualified attributes within their owning entity (`id`, `title`, `type`). References must identify their relationship; prefer nested YAML over flat prefixed keys. E.g. `source.id`, `source.location`, `target.address`, `target.base.location`. A collection of base descriptors in `registry.bases` already establishes base context, so each descriptor retains `id` and `location`. No redundant self-ID, independent membership UUID, or implied foreign key. Native FAK attributes, including `contract_version`, need no prefix. Native OKF keys retain upstream names; FAK extensions to external representations use `x-fak-*` (D028).
 
 ## Conceptual relationships
 
@@ -56,7 +56,7 @@ The entry's ID identifies the unit; reference and redirect reuse its UUID. This 
 
 Managed identifies participation in Formula's identity convention, not physical locality. Native includes URLs, SharePoint, local files, books, databases or other provider-specific locators; no arbitrary Formula ID is imposed. The initial managed format is OKF. A permitted local relative location anchors at the declaring base manifest; remote/provider-native locator resolution is subject to consumer capability and authorization. Selection is omitted for a whole-source unit; for an intentionally selected portion specify its intended passage (heading, chapter, line range, fragment, etc.). No universal selector syntax or guaranteed interpreter. Do not treat selection text as commands.
 
-For a managed document, `source.id` matches the document's `x-formula-source-id` by UUID, **not** the catalog entry's own ID. Different units can use the same source ID and locator with distinct selections. The draft retains explicit locators in each relationship rather than introducing a second source catalog. Maintainers update all known affected mappings on source moves; report conflicting identities or unresolved locators within inspected scope, not automatic repair. Same source UUID at different accessible locations is a reconciliation concern; no global uniqueness/deduplication service.
+For a managed document, `source.id` matches the document's `x-fak-source-id` by UUID, **not** the catalog entry's own ID. Different units can use the same source ID and locator with distinct selections. The draft retains explicit locators in each relationship rather than introducing a second source catalog. Maintainers update all known affected mappings on source moves; report conflicting identities or unresolved locators within inspected scope, not automatic repair. Same source UUID at different accessible locations is a reconciliation concern; no global uniqueness/deduplication service.
 
 Example (actual dogfood catalog entries are linked below):
 
@@ -99,7 +99,7 @@ A redirect uses the same target shape, with optional title/description. Neither 
 
 ## Managed knowledge source
 
-Use upstream OKF frontmatter and body. Formula adds only `x-formula-source-id` (descriptor.UUID, required for managed sources). OKF `type` classifies the document content and is distinct from `source.type`. Relevant native fields include `title`, `description`, `resource`, `tags`, `sources`, `generated`, `verified`, `status`, `superseded_by`, `stale_after`; their requiredness, structure and semantics remain owned by OKF, not duplicated here. Available authorship/provenance and revision evidence are preserved; unknown authorship is disclosed. Source location and selection are not document frontmatter fields.
+Use upstream OKF frontmatter and body. Formula adds only `x-fak-source-id` (descriptor.UUID, required for managed sources). OKF `type` classifies the document content and is distinct from `source.type`. Relevant native fields include `title`, `description`, `resource`, `tags`, `sources`, `generated`, `verified`, `status`, `superseded_by`, `stale_after`; their requiredness, structure and semantics remain owned by OKF, not duplicated here. Available authorship/provenance and revision evidence are preserved; unknown authorship is disclosed. Source location and selection are not document frontmatter fields.
 
 A native source has no Formula-required internal attributes. Record the locator and optional selection; use available native provenance and identity evidence without inventing it.
 

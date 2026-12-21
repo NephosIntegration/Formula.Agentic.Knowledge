@@ -2,7 +2,7 @@
 type: Engineering Standard
 title: Human-first source documentation standard (ENG-DOC-01)
 description: "Required teaching-oriented source documentation and human maintainability review."
-x-formula-source-id: human-first-source-documentation-source.26482730-8433-41b2-853f-366984aa26ec
+x-fak-source-id: human-first-source-documentation-source.26482730-8433-41b2-853f-366984aa26ec
 status: draft
 ---
 

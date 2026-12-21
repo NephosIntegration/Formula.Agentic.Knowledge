@@ -2,7 +2,7 @@
 type: Engineering Standard
 title: "Formula.Agentic engineering conventions"
 description: "TOGAF-inspired architecture, C4 views, documentation ownership and engineering collaboration conventions."
-x-formula-source-id: engineering-conventions-source.54c706f4-9609-41ea-b4b4-39691b99a1e0
+x-fak-source-id: engineering-conventions-source.54c706f4-9609-41ea-b4b4-39691b99a1e0
 status: draft
 ---
 
@@ -22,6 +22,7 @@ The canonical explanations of PEP, PIE and knowledge-specific maxims currently l
 |---|---|---|---|
 | PEP — Progressive Extensibility | Design for evolution; implement demonstrated needs. | Avoid expensive lock-in and speculative complexity. | Record meaningful extension seams and non-goals; defer unused infrastructure and abstractions. |
 | PIE — Intellectual Elevation | AI augments human thought and implementation rather than replacing judgment. | Goal-setting and knowledge development are human intellectual work. | Make trade-offs, uncertainty, proposed changes and validation visible for review. |
+| [PND — Necessary Determinism](../01-foundations.md#pnd--principle-of-necessary-determinism) | Enforce constraints necessary for compatibility and integrity; leave contextual meaning flexible. | Avoid needless adoption barriers. | Strict shared structure, extensible metadata, explicit uncertainty and security boundaries. |
 | Human-first source documentation | Source and scripts must teach a human developer how to understand and maintain them. | AI-generated work must not make human maintainers dependent on an agent. | Apply [ENG-DOC-01](source-documentation.md): substantial inline comments, doc blocks, usage and maintenance explanations, and human review. |
 | Evidence and traceability | Preserve the chain from objective to requirement, decision, behavior and evidence. | Decisions and claims must remain understandable beyond a conversation. | Link stable IDs and sources; distinguish observed behavior from assumptions. |
 | Single authoritative responsibility | Each maintained documentation type has a clear purpose. | Duplicated normative content drifts. | Link to its owner instead of restating it; reconcile conflicts deliberately. |
@@ -78,7 +79,8 @@ See [architecture template](templates/architecture.md), [C4 context DOT](templat
 | Logical data model | Entity relationships, naming and draft fields; `docs/logical-data-model.md`. |
 | Architecture | Reviewed structural and logical design; currently `docs/03-architecture.md`. Future focused views under `docs/architecture/` as needed. |
 | Decisions | Why a consequential choice was made; currently `docs/02-discovery-and-decisions.md`. Future individual ADRs under `docs/decisions/` when useful. |
-| Specifications | Once initialized, `openspec/specs/` owns maintained behavior; `openspec/changes/` owns proposed deltas until reviewed/implemented and archived according to the adopted workflow. |
+| Public FAK Specification | Planned `specification/SPEC.md` owns normative meaning and conformance; versioned `schemas/` are normative companions for structural constraints. Publish together; conflicts block release (D028). Examples and code cannot supersede either. |
+| Development specifications | Once initialized, `openspec/specs/` owns maintained behavior; `openspec/changes/` owns proposed deltas until reviewed/implemented and archived according to the adopted workflow. |
 | Research | Evidence, references, fit-gaps and recommendations under `docs/research/`; does not automatically set policy. |
 | Roadmap | Planned sequencing, deferred work and open issues; currently `docs/05-roadmap.md`. |
 | Validation | Actual results, context/revisions, evidence and known limitations under `docs/validation/` when useful. |

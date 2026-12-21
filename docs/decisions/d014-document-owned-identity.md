@@ -2,7 +2,7 @@
 type: Architecture Decision
 title: "D014 — Stable identifiers and qualified addresses"
 description: "Preserve independent unit and source UUIDs, readable identifiers and qualified address syntax."
-x-formula-source-id: d014-document-owned-identity-source.db2d0be4-06ff-4d3b-a798-10eae23c5f2a
+x-fak-source-id: d014-document-owned-identity-source.db2d0be4-06ff-4d3b-a798-10eae23c5f2a
 status: draft
 ---
 
@@ -18,7 +18,7 @@ The original whole-document pilot shared one UUID between the catalog entry and 
 
 ## Current decision
 
-Assign a knowledge unit identity on intentional adoption; its canonical catalog entry owns that identity, references and redirects reuse the same UUID. A managed source has an independently generated immutable identity stored in `x-formula-source-id` and referenced explicitly by `source.id`. A native source needs no Formula identity. Validate accessible managed source UUIDs against the source relationship, not the unit ID. A source can contain multiple independently identified units. Source identity and unit identity are preserved independently through ordinary revisions and movement.
+Assign a knowledge unit identity on intentional adoption; its canonical catalog entry owns that identity, references and redirects reuse the same UUID. A managed source has an independently generated immutable identity stored in `x-fak-source-id` and referenced explicitly by `source.id`. A native source needs no Formula identity. Validate accessible managed source UUIDs against the source relationship, not the unit ID. A source can contain multiple independently identified units. Source identity and unit identity are preserved independently through ordinary revisions and movement.
 
 ### Readable identifier syntax
 
@@ -68,7 +68,7 @@ Project-local traceability labels (e.g. `decision.shared-asset-identity.D014`) m
 
 ## Upstream alignment
 
-OKF v0.3 does not define an immutable concept identifier in core frontmatter; the producer-prefixed `x-formula-source-id` extension is local and provisional. It replaces the earlier shared `x-formula-asset-id` proposal under D027. It identifies the managed source, not an individual selected unit or a catalog entry. Do not conflate OKF's `resource` field with identity. Adopt compatible upstream conventions if evidenced; no dependency on upstream acceptance.
+OKF v0.3 does not define an immutable concept identifier in core frontmatter; the producer-prefixed `x-fak-source-id` extension is local and provisional. It replaces the earlier shared `x-formula-asset-id` proposal under D027; D028 renames the interim `x-formula-source-id` field without changing identity. It identifies the managed source, not an individual selected unit or a catalog entry. Do not conflate OKF's `resource` field with identity. Adopt compatible upstream conventions if evidenced; no dependency on upstream acceptance.
 
 Relevant discussions (community proposals and implementation experiences, not adopted standard):
 - [Original Google Cloud Knowledge Catalog issue #120 — Keeping OKF bundles healthy as they evolve](https://github.com/GoogleCloudPlatform/knowledge-catalog/issues/120): contributors discuss stable frontmatter IDs, including a bundle-scoped identity approach. Formula needs identity that survives a move between bases, rather than requiring a new identifier on a change of bundle.

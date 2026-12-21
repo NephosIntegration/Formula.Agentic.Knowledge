@@ -2,7 +2,7 @@
 type: Architecture Decision
 title: "D017 — Source locators and registry-free reference resolution"
 description: "Use native source locators and optional direct base locations without requiring a registry."
-x-formula-source-id: d017-source-locators-and-registry-free-resolution-source.0bfe22d6-a3de-4216-ad9f-3a7467eb0b63
+x-fak-source-id: d017-source-locators-and-registry-free-resolution-source.0bfe22d6-a3de-4216-ad9f-3a7467eb0b63
 status: draft
 ---
 
@@ -18,7 +18,7 @@ A qualified address identifies a base/catalog and logical unit, but does not est
 
 ## Decision
 
-Support optional direct base location information for a qualified reference or redirect. A known base context, a registry entry, or a supplied direct location can provide the physical base/manifest locator; a registry is not required for federation. Verify the identity of the retrieved base against the requested base UUID, and the identity of the selected catalog record against the requested unit UUID; when a managed OKF source is accessible, compare its `x-formula-source-id` UUID to the explicit `source.id` UUID, not to the requested unit UUID (D014/D027). A native source requires no Formula source ID. A direct locator or registry hint is not an identity proof, an access grant, or permission to broaden discovery.
+Support optional direct base location information for a qualified reference or redirect. A known base context, a registry entry, or a supplied direct location can provide the physical base/manifest locator; a registry is not required for federation. Verify the identity of the retrieved base against the requested base UUID, and the identity of the selected catalog record against the requested unit UUID; when a managed OKF source is accessible, compare its `x-fak-source-id` UUID to the explicit `source.id` UUID, not to the requested unit UUID (D014/D027). A native source requires no Formula source ID. A direct locator or registry hint is not an identity proof, an access grant, or permission to broaden discovery.
 
 Keep two locator responsibilities distinct:
 

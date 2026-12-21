@@ -2,7 +2,7 @@
 type: Architecture Decision
 title: "D018 — Permit source-specific human-readable context selectors"
 description: "Allow human- and agent-readable context selectors without universal selector syntax."
-x-formula-source-id: d018-permissive-context-selectors-source.bd925e7a-88f2-49ba-b00a-1e9f2b9512fe
+x-fak-source-id: d018-permissive-context-selectors-source.bd925e7a-88f2-49ba-b00a-1e9f2b9512fe
 status: draft
 ---
 

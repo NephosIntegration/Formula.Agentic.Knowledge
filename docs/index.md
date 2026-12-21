@@ -6,7 +6,7 @@ description: Project foundations, architecture, decisions, candidate requirement
 
 # Project knowledge
 
-* [Foundations: vision, philosophy and design principles](01-foundations.md) - The project's vision, ecosystem, PEP, PIE and supporting principles.
+* [Foundations: vision, philosophy and design principles](01-foundations.md) - The project's vision, ecosystem, PEP, PIE, KNP, PND and supporting principles.
 * [Discovery review and decision register](02-discovery-and-decisions.md) - Discovery synthesis, original architectural decisions and traceability to later decisions.
 * [Foundational conceptual and logical architecture](03-architecture.md) - Conceptual and logical architecture, responsibilities, lifecycle, scope and system boundaries.
 * [Candidate MVP behavioral requirements](04-mvp-requirements.md) - Candidate MVP requirements and Gherkin acceptance scenarios, including boundary and failure behavior.

@@ -2,7 +2,7 @@
 type: Reference
 title: Project knowledge metadata vocabulary
 description: Optional project-specific descriptive metadata meanings and examples.
-x-formula-source-id: metadata-vocabulary-source.a4dcb0cd-fb2b-4495-9cf7-0cb48b6ece7b
+x-fak-source-id: metadata-vocabulary-source.a4dcb0cd-fb2b-4495-9cf7-0cb48b6ece7b
 status: draft
 ---
 
@@ -16,6 +16,6 @@ This is the local metadata vocabulary advertised by the project base. It is dist
 | `domain` | Broad topic relevant to scoped discovery. | `formula-knowledge`, `architecture`, `engineering` |
 | `purpose` | Descriptive purpose of a base or registry entry. | `project-knowledge`, `feasibility` |
 
-These examples are recommendations, not closed enumerations or required attributes. Only the applicable universal structural contract is deterministic. Unfamiliar attributes are permitted; do not assume their meaning or authority. A local classification does not authenticate knowledge, establish source authorship, expand access, or override source lifecycle and provenance.
+These examples are recommendations, not closed enumerations or required attributes. Only the applicable universal structural contract is deterministic. Unfamiliar domain keys within the designated `attributes` extension area are permitted (D030); do not assume their meaning or authority. A local classification does not authenticate knowledge, establish source authorship, expand access, or override source lifecycle and provenance.
 
-For actual catalog examples see the PEP and KNP entries and the knowledge-base home entry. Metadata is maintained for focused discovery rather than exhaustive classification.
+For actual catalog examples see the PEP, KNP and PND entries and the knowledge-base home entry. Metadata is maintained for focused discovery rather than exhaustive classification.
