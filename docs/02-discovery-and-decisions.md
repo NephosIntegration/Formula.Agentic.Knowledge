@@ -89,6 +89,7 @@ Behavioral decisions are traced to the authoritative [candidate MVP requirements
 | D014 | MVP-04 and MVP-07: canonical identity reuse, identifier grammar and identity consistency |
 | D015 | MVP-04 and MVP-05: membership versus redirects, relocation, mismatches and cycles |
 | D016 | MVP-02 and MVP-06: scoped discovery, context resolution and access limitations |
+| D017 | MVP-01, MVP-02, MVP-04 and MVP-07: local/external locators, registry-free resolution and identity checks |
 
 
 - [D012 — Adopt Open Knowledge Format as the initial internal knowledge representation](decisions/d012-okf-adoption.md). The decision is maintained separately to preserve the original discovery baseline.
@@ -96,6 +97,7 @@ Behavioral decisions are traced to the authoritative [candidate MVP requirements
 - [D014 — Shared asset identity across catalogs and documents](decisions/d014-document-owned-identity.md) (unified identity, descriptor.UUID convention and UUID-only immutability; provisional `x-formula-asset-id`; adopted typed address grammar; resolution under review).
 - [D015 — Distinguish canonical records, membership references and relocation redirects](decisions/d015-catalog-record-roles-and-relocation.md).
 - [D016 — Distinguish discovery scope from dependency resolution scope](decisions/d016-discovery-and-resolution-scope.md).
+- [D017 — Source locators and registry-free reference resolution](decisions/d017-source-locators-and-registry-free-resolution.md).
 
 ## Architecture review findings
 

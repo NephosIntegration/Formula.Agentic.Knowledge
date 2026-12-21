@@ -10,7 +10,7 @@ A person can maintain, intentionally adopt, discover, reference, reorganize and 
 
 The current scenario owners are MVP-01–MVP-08. The decision references in their headings associate the behavioral requirements with their architectural rationale. Stable descriptive scenario names identify individual acceptance cases. These requirements and scenarios are the working specification until OpenSpec is initialized; ADRs should link here rather than duplicate them.
 
-### MVP-01 — Standalone knowledge base (D001, D002, D009, D012, D013)
+### MVP-01 — Standalone knowledge base (D001, D002, D009, D012, D013, D017)
 
 ```gherkin
 Scenario: Discover knowledge in an independent base
@@ -49,7 +49,7 @@ Scenario: Discover embedded and external knowledge through one catalog
   And an optional embedded collection home document is cataloged if maintained as knowledge
 ```
 
-### MVP-02 — Goal-oriented federation (D005, D016)
+### MVP-02 — Goal-oriented federation (D005, D016, D017)
 
 ```gherkin
 Scenario: Scope discovery before retrieving catalogs
@@ -59,6 +59,21 @@ Scenario: Scope discovery before retrieving catalogs
   Then it identifies candidate bases before inspecting their catalogs
   And may use one or multiple relevant bases
   And distinguishes relevance from permission to access a source
+
+Scenario: Resolve a cross-base reference without a registry
+  Given a selected catalog references an asset in another base
+  And an accessible direct base locator is supplied
+  And no registry is configured
+  When the consumer resolves that qualified reference
+  Then it locates the target base and verifies its UUID
+  And it identifies the expected asset record
+  And no registry service is required
+
+Scenario: Resolve a reference using an available registry
+  Given a qualified reference identifies a target base
+  And an accessible registry entry locates that base
+  When the consumer resolves the target
+  Then it verifies the retrieved base and asset identities
 
 Scenario: Respect explicit scope and communicate limitations
   Given an objective is restricted to a specified knowledge base
@@ -88,7 +103,7 @@ Scenario: Curate existing knowledge independently
   And changes require applicable validation and intentional adoption
 ```
 
-### MVP-04 — Shared knowledge (D004, D006, D011, D014, D015)
+### MVP-04 — Shared knowledge (D004, D006, D011, D014, D015, D017)
 
 ```gherkin
 Scenario: Reference existing canonical knowledge
@@ -98,6 +113,18 @@ Scenario: Reference existing canonical knowledge
   Then the same immutable logical identity is preserved
   And no independent copy of the authoritative content is required
   And the consumer can identify its canonical source
+
+Scenario: Resolve the designated representation through its source locator
+  Given a canonical record identifies an accessible embedded document by a portable base-relative path
+  When the consumer retrieves the representation
+  Then the expected source is located
+  And logical identity remains independent of its location
+
+Scenario: Retrieve externally maintained knowledge through its native location
+  Given a canonical record identifies an accessible supported external source locator
+  When the consumer retrieves the representation
+  Then it accesses the designated external source
+  And does not require copying it or adding OKF frontmatter
 
 Scenario: Distinguish membership from relocation during discovery
   Given a catalog contains canonical assets, membership references and relocation redirects
@@ -180,7 +207,7 @@ Scenario: Interpret metadata without imposing universal policy
   And metadata does not confer action authorization
 ```
 
-### MVP-07 — Deterministic conformance (D008, D009, D014)
+### MVP-07 — Deterministic conformance (D008, D009, D014, D017)
 
 ```gherkin
 Scenario: Validate maintained declarative artifacts
@@ -214,6 +241,13 @@ Scenario: Identify the same asset despite descriptor variation
   When applicable validation compares their identities
   Then they are recognized as the same logical identity
   And a descriptor difference is distinguished from an identity mismatch
+
+Scenario: Reject a base locator that resolves to the wrong base
+  Given a qualified reference names one base UUID
+  And a supplied location or registry hint resolves to a different base UUID
+  When applicable resolution or validation checks the retrieved manifest
+  Then the base mismatch is reported
+  And that base is not accepted as the intended target
 
 Scenario: Detect a mismatched embedded identity
   Given a catalog record locates an accessible embedded OKF concept

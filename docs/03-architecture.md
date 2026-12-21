@@ -106,7 +106,7 @@ Design the following separately, keeping fields minimal:
 - **Manifest:** identity, name/description, catalog location; optional ownership/attribution and feedback advertisement where useful.
 - **Catalog record:** stable logical asset identity, readable title/descriptor, relevant discovery description, canonical source or reference target, sufficient context/provenance to identify the intended knowledge.
 - **Attributes:** extensible named values; distinguish core schema fields from optional vocabulary. Define meaning and allowable types/values where appropriate. Unknown or unsupported attributes must not silently acquire authority.
-- **Source/context:** sufficient reference information to retrieve an intended representation and assess revision when available.
+- **Base locator and source/context:** [D017](decisions/d017-source-locators-and-registry-free-resolution.md) distinguishes locating a base manifest (known context, registry or optional direct location) from locating a canonical representation (portable base-relative path for embedded knowledge; suitable external locator otherwise). Verify requested base and asset identities. Exact relative anchors, locator serialization and supported forms remain open; sufficient context and revision information are still needed.
 
 Exact required fields, namespaces, extension handling, schema version compatibility, source selectors and data serialization remain open. YAML/Markdown and JSON Schema are candidate initial technologies, not mandatory universal storage formats.
 

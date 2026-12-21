@@ -22,4 +22,4 @@ PEP: do not implement a new authorization engine or governance hierarchy in MVP.
 
 ## Follow-up
 
-Determine how qualified targets are located using the available registry or direct base context and how to represent minimal contextual locators, scope limitations and chain failures. Test selected-base discovery with permitted, inaccessible and explicitly excluded cross-base dependencies. No implementation or enforcement capability is demonstrated by this decision.
+[D017](d017-source-locators-and-registry-free-resolution.md) establishes registry-assisted or direct base location. Determine exact lookup behavior and how to represent minimal contextual locators, scope limitations and chain failures. Test selected-base discovery with permitted, inaccessible and explicitly excluded cross-base dependencies. No implementation or enforcement capability is demonstrated by this decision.
