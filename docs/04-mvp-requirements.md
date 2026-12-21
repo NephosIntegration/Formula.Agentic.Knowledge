@@ -85,7 +85,7 @@ Scenario: Reference existing canonical knowledge
   And the consumer can identify its canonical source
 ```
 
-### MVP-05 — Knowledge reorganization (D004, D011)
+### MVP-05 — Knowledge reorganization (D004, D011, D014, D015)
 
 ```gherkin
 Scenario: Move an asset through a documented manual procedure
@@ -95,6 +95,22 @@ Scenario: Move an asset through a documented manual procedure
   Then its UUID and relevant provenance are preserved
   And known references in the validation scope resolve to that same asset
   And no migration service or automated migration tool is required
+
+Scenario: Resolve an old canonical address through a relocation redirect
+  Given the canonical record for an asset has moved to another knowledge base
+  And the original catalog contains a redirect to the new address
+  And the relevant catalogs and source are accessible within permitted resolution scope
+  When a consumer resolves a reference to the original canonical address
+  Then the destination asset has the same UUID
+  And the original redirect does not represent another canonical copy
+  And it does not itself imply continued membership in the original base
+
+Scenario: Reject a mismatched or circular reference chain
+  Given a reference or redirect resolves to a different asset UUID
+  Or the resolution chain contains a cycle
+  When applicable validation or consumption attempts resolution
+  Then the invalid chain is reported
+  And the consumer does not accept a substitute asset or repeat the cycle indefinitely
 
 Scenario: Detect unresolved references rather than fabricate resolution
   Given an asset reference no longer resolves

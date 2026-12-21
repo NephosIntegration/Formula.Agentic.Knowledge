@@ -72,13 +72,13 @@ A quotation may be part of a paragraph, chapter, book and collection. The surrou
 
 A qualified address may identify the base/catalog to consult and the asset within it; this is distinct from the asset's UUID identity. A registry may support base discovery and location, but standalone use must remain possible. See D014 for adopted typed segments `base.<id>/asset.<id>` with optional `registry.<id>/` qualification; resolution remains open.
 
-A move must update or preserve resolvable references. UUID alone is insufficient. Possible minimal solutions to evaluate: manually update known references with validation; use a stable external source location; use a small redirection record only if needed. No promised universal resolver or migration utility. A move with unknown/unreachable referencing bases cannot guarantee all external references have been repaired.
+A move must update or preserve resolvable references. UUID alone is insufficient. [D015](decisions/d015-catalog-record-roles-and-relocation.md) adopts a declarative redirect role to preserve an old canonical catalog address on cross-base relocation. Same-base source moves may require only a locator update. No promised universal resolver or migration utility. A move with unknown/unreachable referencing bases cannot guarantee all external references have been repaired.
 
 ### Shared references
 
 For instance, an asset describing PIE could be canonically maintained in one personal collection while software engineering and AI research catalogs reference it. Do not copy the canonical text into independent maintained versions just to represent membership. Legitimate derived caches/publications may exist later if traceable.
 
-A reference should resolve to the intended canonical logical asset; avoid ambiguous or circular resolution. Canonical metadata and location remain owned by the maintainer. Whether membership-specific metadata is needed and how it composes with canonical metadata is open. Conflicting claims to canonical identity must be reported rather than silently merged.
+A canonical record maintains the authoritative mapping, a membership reference intentionally includes that asset in another base, and a relocation redirect forwards an old canonical address without implying ongoing membership. A reference should resolve to the intended canonical logical asset; avoid ambiguous or circular resolution. Canonical metadata and location remain owned by the maintainer. Whether membership-specific metadata is needed and how it composes with canonical metadata is open. Conflicting claims to canonical identity must be reported rather than silently merged.
 
 ## Proposed artifact boundaries
 
