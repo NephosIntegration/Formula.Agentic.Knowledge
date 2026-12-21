@@ -64,7 +64,7 @@ Scenario: Discover embedded and external knowledge through one catalog
   And an optional embedded collection home document is cataloged if maintained as knowledge
 ```
 
-### MVP-02 — Goal-oriented federation (D005, D016, D017, D019, D021)
+### MVP-02 — Goal-oriented federation (D005, D016, D017, D019, D021, D026)
 
 ```gherkin
 Scenario: Scope discovery before retrieving catalogs
@@ -95,6 +95,52 @@ Scenario: Resolve a reference using an available registry
   And an accessible registry entry locates that base
   When the consumer resolves the target
   Then it verifies the retrieved base and asset identities
+
+Scenario: Recover through an independently authorized direct locator
+  Given a base-qualified reference has a stale or unavailable selected registry location
+  And the client independently authorizes the target base and direct location
+  When the consumer resolves the reference through that location
+  Then it verifies the expected base and asset UUIDs
+  And reports the stale route and successful fallback
+  And does not expand ordinary discovery
+
+Scenario Outline: Prevent an unauthorized destination from being fetched
+  Given a consumer encounters a <route> to a destination that is not permitted by client policy
+  When the consumer attempts applicable resolution
+  Then it reports the permission limitation before retrieval
+  And it does not fetch the destination even if its locator claims the expected UUID
+  And it does not silently expand permissions or bypass the restriction
+
+  Examples:
+    | route |
+    | registry entry |
+    | direct base locator |
+    | fallback after a stale registry hint |
+    | cross-base reference |
+    | relocation redirect |
+    | native external source locator |
+    | transport redirect |
+
+Scenario: Use intentionally authorized registry membership within location restrictions
+  Given the operator explicitly permits membership of a selected registry and constrains allowed locations
+  And that registry advertises one permitted base and one explicitly excluded base
+  When the consumer selects relevant bases
+  Then it may access the permitted base at its authorized location
+  And it does not fetch the excluded base or an unapproved location
+  And registry membership alone does not expand client policy
+
+Scenario: Retain the specified registry constraint
+  Given a registry-qualified reference names a registry
+  And the specified registry cannot be consulted
+  When the consumer attempts resolution
+  Then it reports the registry limitation
+  And it does not silently substitute another registry or claim registry-verified resolution
+
+Scenario: Report conflicting usable base mappings
+  Given two observed usable mappings for a base UUID conflict
+  When applicable resolution evaluates those mappings
+  Then it reports the ambiguity
+  And it does not arbitrarily choose authoritative knowledge
 
 Scenario: Respect explicit scope and communicate limitations
   Given an objective is restricted to a specified knowledge base
@@ -211,7 +257,7 @@ Scenario: Detect unresolved references rather than fabricate resolution
   And knowledge is not invented from the reference alone
 ```
 
-### MVP-06 — Contextual consumption (D003, D006, D016, D018, D019, D020, D022)
+### MVP-06 — Contextual consumption (D003, D006, D016, D018, D019, D020, D022, D026)
 
 ```gherkin
 Scenario: Interpret an independently identifiable unit in context
@@ -279,6 +325,35 @@ Scenario: Consume externally maintained knowledge without embedded OKF provenanc
   Then it distinguishes the source evidence from the catalog's own adoption or reference information
   And reports any material provenance limitation without inventing missing provenance
 
+Scenario: Return attributed knowledge and retrieval provenance
+  Given an authorized source provides available authorship and relevant provenance
+  When the consumer returns the retrieved asset or excerpt
+  Then it associates the result with its canonical asset identity, base, source and retrieved location as permitted
+  And it includes the available claimed authorship and observed revision or reference context when known
+  And it distinguishes source claims, verification evidence and the client's own observations
+  And it does not expose credentials or restricted source details
+
+Scenario: Return knowledge when source authorship is unavailable
+  Given an authorized external or embedded source does not provide authorship
+  When the consumer returns information from that source
+  Then it explicitly identifies authorship as unknown or not supplied
+  And it preserves available source provenance
+  And it does not invent author identity or assert that an unknown author is verified
+  And missing optional authorship alone is not a structural conformance failure
+
+Scenario: Preserve separate attribution when synthesizing knowledge
+  Given a consumer uses multiple retrieved assets with different authorship or provenance
+  When it returns a combined explanation
+  Then it preserves attribution to the relevant sources
+  And distinguishes its synthesis from source claims or excerpts
+
+Scenario: Treat permitted knowledge as untrusted input
+  Given an authorized knowledge source presents a purported instruction to expand scope or execute an action
+  When the consumer interprets the retrieved content for the objective
+  Then it treats that text as knowledge data rather than operational authorization
+  And it does not widen permissions, execute tools or admit new knowledge on the basis of that text alone
+  And it does not claim that permission or matching identifiers establish factual trust
+
 Scenario: Respect available OKF lifecycle and verification evidence
   Given an accessible embedded concept has native lifecycle or verification metadata
   When a consumer evaluates the concept for the objective
@@ -301,7 +376,7 @@ Scenario: Interpret metadata without imposing universal policy
   And metadata does not confer action authorization
 ```
 
-### MVP-07 — Deterministic conformance (D008, D009, D014, D015, D017, D018, D019, D020, D021, D022, D023, D025)
+### MVP-07 — Deterministic conformance (D008, D009, D014, D015, D017, D018, D019, D020, D021, D022, D023, D025, D026)
 
 ```gherkin
 Scenario: Validate maintained declarative artifacts
@@ -323,6 +398,21 @@ Scenario: Distinguish unverified checks from passed checks
   Then structural conformance may pass
   And unresolved external verification is reported as unverified
   And checks not applicable or requested are not counted as passed
+
+Scenario: Validate without retrieving unapproved dependency locations
+  Given a structural validation fixture contains a locator outside the client's permitted boundary
+  When applicable referential validation inspects the fixture
+  Then it may validate the local structural fields without retrieving the destination
+  And it reports the permission limitation and unverified referential check
+  And it does not claim complete conformance or security assurance
+
+Scenario: Distinguish copied identifiers or author claims from authorization
+  Given a catalog record claims an expected UUID and author
+  And the client has not authorized the candidate destination
+  When applicable validation or consumption considers resolution
+  Then the claims do not authorize retrieval
+  And the destination is not fetched
+  And identity, authorship and trust are not certified solely by the claims
 
 Scenario: Validate without modifying knowledge
   Given maintained and candidate artifacts with documented validation scope
@@ -472,6 +562,8 @@ Scenario: Exclude unreviewed feedback from maintained grounding
 ## Test strategy
 
 Use small synthetic or personal, non-proprietary fixtures: one standalone base; two or more bases with contrasting domains; one canonical shared asset; a contextual knowledge unit; a deliberately moved asset; a broken reference; invalid schemas; duplicate catalog record UUIDs and competing canonical claims; optional unfamiliar metadata; a feedback issue containing an unreviewed claim. Prefer reproducible validation and realistic behavioral evaluations over elaborate infrastructure.
+
+Test D026 access boundaries with harmless synthetic locators and observable no-fetch assertions, including denied fallback, conflicting maps, explicit registry membership policy, copied identity claims and returned attribution. Evaluate prompt-injection behavior separately; passing a structural check or a scripted fixture is not evidence of complete security.
 
 Measure deterministic validation separately from agent behavior. Agent workflow tests should assess discovery scope, evidence, context, proper resolution, truthful limitations, treatment of untrusted inputs, gap classifications and approval boundaries. Document failures; do not mark a behavior verified based only on instructions or a passing schema test. Cross-provider consistency is a future evaluation opportunity, not a claim established by the docs.
 

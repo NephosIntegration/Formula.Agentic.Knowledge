@@ -105,6 +105,7 @@ Behavioral decisions are traced to the authoritative [candidate MVP requirements
 | D022 | MVP-03, MVP-05, MVP-06 and MVP-07: adoption boundary, provenance/lifecycle signals, revision evidence and optional metadata |
 | D023 | MVP-03 and MVP-07: distinct conformance layers, scoped diagnostics, read-only and versioned contracts |
 | D025 | MVP-01 and MVP-07: collective per-record file-backed discovery and cross-record integrity |
+| D026 | MVP-02, MVP-06 and MVP-07: permitted knowledge scope, authorized hops, untrusted input and returned attribution/provenance |
 
 
 - [D012 — Adopt Open Knowledge Format as the initial internal knowledge representation](decisions/d012-okf-adoption.md). The decision is maintained separately to preserve the original discovery baseline.
@@ -121,6 +122,7 @@ Behavioral decisions are traced to the authoritative [candidate MVP requirements
 - [D023 — Layered deterministic validation and versioned contracts](decisions/d023-layered-validation-and-versioned-contracts.md).
 - [D024 — Human-first source documentation and maintainability](decisions/d024-human-first-source-documentation.md) (cross-cutting engineering quality standard [ENG-DOC-01](engineering/source-documentation.md), not runtime behavior).
 - [D025 — Prefer a collective per-record file-backed catalog](decisions/d025-file-backed-collective-catalog.md).
+- [D026 — Consumer security responsibilities and returned provenance](decisions/d026-consumer-security-and-provenance.md).
 
 ## Architecture review findings
 

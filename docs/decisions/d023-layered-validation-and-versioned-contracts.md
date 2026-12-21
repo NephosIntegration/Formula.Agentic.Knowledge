@@ -39,6 +39,8 @@ Distinguish at least:
 
 Warnings/advisory observations may accompany these results (e.g., observed stale descriptive projection or upstream recommendation). Diagnostics identify layer/check, artifact/record where possible, scope and reason; provide human-readable and machine-readable reporting. Fix deterministic failures before claiming conformance or promoting affected candidate material. Do not collapse an inaccessible target into a false claim of invalidity or verified success. A partial structural pass is not a complete reference verification or approval. Existing curation/adoption and permission constraints remain.
 
+Validation must honor [D026](d026-consumer-security-and-provenance.md): establish permission before accessing a candidate location or following a reference/redirect, distinguish an unapproved route from a failed structural check, and never infer security assurance from identity, provenance claims or conformance. A structurally valid artifact can contain untrusted instructions; no execution or automatic permission expansion is justified.
+
 Default validation must not modify knowledge, automatically resolve arbitrary external paths beyond scope, run embedded computation/attester code, or submit feedback. Use existing access and explicit resolution permissions; optional external verification can be scoped. Rule results should be repeatable for identical inputs, scope and relevant as-of time; live external state and freshness can legitimately change. Exact exit codes, reporting schema and invocation/runtime remain open.
 
 ### Versioned contracts

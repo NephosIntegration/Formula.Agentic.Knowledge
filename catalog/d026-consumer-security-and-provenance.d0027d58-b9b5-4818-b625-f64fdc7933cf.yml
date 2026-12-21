@@ -1,0 +1,7 @@
+# Canonical decision record; identifier matches the embedded OKF concept.
+# Source path is relative to the base manifest, not the catalog file.
+id: d026-consumer-security-and-provenance.d0027d58-b9b5-4818-b625-f64fdc7933cf
+role: canonical
+title: "D026 — Consumer security responsibilities and returned provenance"
+description: "Require consumer-controlled access boundaries, authorized reference traversal, and attributed knowledge results without a framework security service."
+source: docs/decisions/d026-consumer-security-and-provenance.md

@@ -34,6 +34,10 @@ W3C PROV-DM distinguishes entities, activities, responsible agents, derivations 
 - D015 catalog redirects remain distinct from OKF document-level supersession. OKF §5.4 also suggests deprecated stubs at old document paths for moves; these may preserve native links where useful. Do not declare a forwarding stub another canonical asset or use a change of logical UUID as a relocation. No mandatory stub generation or migration service. A replacement may have a distinct identity.
 - D020's optional base-advertised metadata vocabulary is the first extension seam for domain-specific maturity, authority, review conventions, applicability and additional provenance descriptions. Advertise meanings and recommended conventions when useful; do not require universal semantic enforcement or redefine existing OKF field semantics. The vocabulary cannot grant access or execution authority.
 
+## Returned attribution
+
+[D026](d026-consumer-security-and-provenance.md) requires that consumption results carry available authorship and retrieval provenance or identify missing authorship as unknown, distinguish claimed from observed evidence, and retain attribution to individual sources in synthesis. Native source-side metadata families remain optional; the result responsibility does not require an author field in every OKF document or external source. Claimed attribution cannot authenticate the source or grant authorization.
+
 ## Deferred possibilities and reconsideration triggers
 
 - Rich lineage/typed relationships and cross-source derivation graphs: revisit when source chains cannot be adequately understood with links, attribution and contextual descriptions.

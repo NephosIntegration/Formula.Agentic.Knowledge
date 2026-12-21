@@ -73,6 +73,10 @@ bases:
     location: ../general-principles/knowledge.yml
 ```
 
+## Registry and client permission boundary
+
+Registry membership describes discovery, not permission. [D026](d026-consumer-security-and-provenance.md) permits a client to explicitly opt into registry-wide membership authorization subject to independently configured location restrictions and exclusions, or to authorize individual bases instead. Retrieved registrations cannot themselves expand client permissions; permission at each destination precedes retrieval. No registry ACL or authorization service is required by the manifest contract.
+
 ## Consequences and follow-up
 
 These are semantic minimums for structural validation; exact field names, data/locator types, serialization layout, versioning fields and relative anchors are separate contract design decisions. Validate required fields, UUID identity and registry uniqueness; permit optional/unknown descriptive attributes. Rich registry hierarchies, registry chaining, mandatory object ownership/governance and automated synchronization are deferred. Test standalone discovery, registry entry relevance without retrieving all catalogs, base identity verification and duplicate registration. No machine-readable schema, validation runtime or registry service has been implemented.

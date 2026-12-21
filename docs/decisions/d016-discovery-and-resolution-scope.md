@@ -28,6 +28,10 @@ A dependency may be resolved only when consistent with the objective, explicit e
 
 PEP: do not implement a new authorization engine or governance hierarchy in MVP. Respect source permissions and explicit restrictions now, and preserve the architectural distinction so later governance can enforce policies. This decision refines D003's contextual integrity requirement and D005's goal-oriented scoping without creating a new hierarchy of knowledge authority.
 
+## Consumer security refinement
+
+[D026](d026-consumer-security-and-provenance.md) establishes the permitted knowledge scope independently of discovery and resolution scopes. Consumer/operator policy can explicitly authorize bases or selected registry membership subject to allowed locations. Every target hop must be permitted before access; references and redirects cannot enlarge the permitted scope. Retrieval outside ordinary discovery remains possible only for authorized, relevant dependencies. Permission and identity verification do not establish trust in the source content.
+
 ## Follow-up
 
 [D017](d017-source-locators-and-registry-free-resolution.md) establishes registry-assisted or direct base location. Determine exact lookup behavior and how to represent minimal contextual locators, scope limitations and chain failures. Test selected-base discovery with permitted, inaccessible and explicitly excluded cross-base dependencies. No implementation or enforcement capability is demonstrated by this decision.

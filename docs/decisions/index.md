@@ -14,3 +14,4 @@
 * [D023 — Layered deterministic validation and versioned contracts](d023-layered-validation-and-versioned-contracts.md) - Separate native OKF, Formula structural and referential validation with explicit contract versions.
 * [D024 — Human-first source documentation and maintainability](d024-human-first-source-documentation.md) - Require human-first code, script and schema documentation and maintainability review.
 * [D025 — Prefer a collective per-record file-backed catalog](d025-file-backed-collective-catalog.md) - Prefer individual record files forming a collective catalog without a mandatory aggregate index.
+* [D026 — Consumer security responsibilities and returned provenance](d026-consumer-security-and-provenance.md) - Require consumer-controlled access boundaries, authorized reference traversal, and attributed knowledge results without a framework security service.

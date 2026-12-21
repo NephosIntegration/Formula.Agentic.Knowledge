@@ -8,7 +8,7 @@ status: draft
 
 # D017 — Source locators and registry-free reference resolution
 
-**Status:** Founder agreed to optional direct locations and local/external source locator distinction; effective upon approved merge. Exact field shapes, supported locator forms, relative anchor and resolution precedence remain design/feasibility questions.
+**Status:** Founder agreed to optional direct locations and local/external source locator distinction; effective upon approved merge. Founder-required security boundary recorded in D026; local anchors and resolution policy established for specification. Exact field shapes, supported locator forms and enforcement mechanisms remain design questions.
 
 **Related:** [D009](../02-discovery-and-decisions.md), [D013](d013-catalog-centered-knowledge-base.md), [D014](d014-document-owned-identity.md), [D015](d015-catalog-record-roles-and-relocation.md), [D016](d016-discovery-and-resolution-scope.md), [MVP-01, MVP-02, MVP-04, MVP-07](../04-mvp-requirements.md).
 
@@ -25,7 +25,7 @@ Keep two locator responsibilities distinct:
 - **Base locator:** identifies how to access the base manifest and locate its catalog. A cross-base reference may include a direct location when the base is not otherwise known.
 - **Source locator:** identifies the canonical representation from a canonical catalog record. Embedded material inside its base uses a portable relative path; an external representation uses the location relevant to that source (e.g., an external local path, Git-backed location or URL). No all-provider support or provider SDK is required for MVP.
 
-A relative path must have a documented anchor to be deterministic. The current design candidate is the directory containing the referencing base manifest for base-relative locations; final path grammar, relative anchor conventions, supported Git/URL forms and revision selectors will be reviewed with fixtures. An embedded path must not silently traverse outside its intended base/bundle boundary; an intentionally external source is represented explicitly rather than masquerading as embedded knowledge.
+A relative path must have a documented anchor to be deterministic. The local-first anchors are defined below; final path grammar, supported Git/URL forms and revision selectors remain for specification and testing. An embedded path must not silently traverse outside its intended base/bundle boundary; an intentionally external source is represented explicitly rather than masquerading as embedded knowledge.
 
 Illustrative cross-base reference (field names are not yet schema):
 
@@ -36,8 +36,14 @@ base_location: ../general-principles/knowledge.yml
 
 The target identifies the desired asset and base. The optional direct location identifies the manifest's placement. A canonical record for embedded knowledge may carry a path such as `docs/principles/pep.md`; an external source might instead carry a URL or a supported local/Git locator. Source identity, logical asset identity, revision and locator remain separate.
 
+## Resolution policy and security boundary
+
+Prefer an already established permitted base context, then the applicable selected registry entry, then an independently permitted direct hint. A base-qualified address may recover from a stale/unavailable registry route through a direct locator only when permitted under [D026](d026-consumer-security-and-provenance.md): authorize the base and destination before retrieval, verify the expected identities afterward, and report the stale route and fallback. Denial or explicit exclusion is not staleness and must not be circumvented. A registry-qualified address respects the specified registry; do not silently substitute another or claim registry verification without that registry. Report demonstrably conflicting usable mappings or competing canonical claims rather than invent authority. Follow reference and redirect chains only for the same asset UUID; track visited base/asset UUID pairs and report cycles. No arbitrary locator probing or discovery expansion.
+
+For local files, relative source and direct base locations are anchored at the referencing base manifest directory; registry entry locations at the registry document directory. Embedded paths stay within their intended base/bundle; explicitly external locations require separate permitted access. The anchors follow the pilot convention; exact path normalization, transport forms and supported locator grammar remain OpenSpec design topics. Actual authorization for every local or remote hop is the consuming implementation's responsibility; copied UUIDs, hints and source authorship do not authenticate the destination.
+
 ## Boundary behavior and follow-up
 
-When none of the permitted location sources can resolve the base, or its identity does not match, report failure or inability to verify rather than inventing a location or accepting a different base. Distinguish conflicting or stale hints from verified resolution. Decide deterministic precedence/fallback and chain handling using feasibility fixtures, respecting D016's discovery and resolution boundary and existing access permissions.
+When none of the permitted location sources can resolve the base, or its identity does not match, report failure or inability to verify rather than inventing a location or accepting a different base. Distinguish conflicting or stale hints from verified resolution. Exercise the agreed precedence, authorized fallback and chain handling using safe feasibility fixtures, respecting D016's scope boundary and D026's independently authorized access.
 
 No centralized locator service, network-wide UUID discovery, automatic provider installation, or generalized adapter abstraction is required. Test registry-assisted and registry-free cross-base resolution, portable local paths, external sources, identity mismatches and inaccessible targets. These scenarios are specifications, not implementation evidence.
