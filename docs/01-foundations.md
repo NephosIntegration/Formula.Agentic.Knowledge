@@ -56,7 +56,7 @@ When evaluating a new abstraction, ask: what present problem does it solve; what
 
 > Artificial intelligence should elevate human thought, creativity and problem-solving rather than replace human intellectual engagement. Humans remain active participants in establishing purpose, developing understanding, organizing knowledge and directing intelligent systems toward meaningful objectives.
 
-The founder's reflection is the origin of this named principle in our project. The terminology was proposed collaboratively during discovery. PIE motivates focused retrieval, explicit provenance, intentional knowledge adoption, transparent uncertainty and human-agent feedback loops.
+The founder's reflection is the origin of this named principle in our project. The terminology was proposed collaboratively during discovery. PIE motivates focused retrieval, explicit provenance, intentional knowledge adoption, transparent uncertainty and human-agent feedback loops. An engineering application of PIE is [ENG-DOC-01 — human-first source documentation](engineering/source-documentation.md): AI-assisted source and scripts must teach human maintainers rather than leave them dependent on the agent that produced them.
 
 ## Supporting principles and design maxims
 

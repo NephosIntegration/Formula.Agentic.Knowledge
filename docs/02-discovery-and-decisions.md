@@ -110,6 +110,7 @@ Behavioral decisions are traced to the authoritative [candidate MVP requirements
 - [D021 — Minimal knowledge base manifest and optional registry contracts](decisions/d021-minimal-manifest-and-registry-contracts.md).
 - [D022 — Reuse OKF provenance and lifecycle; defer additional policy machinery](decisions/d022-reuse-okf-provenance-and-lifecycle.md).
 - [D023 — Layered deterministic validation and versioned contracts](decisions/d023-layered-validation-and-versioned-contracts.md).
+- [D024 — Human-first source documentation and maintainability](decisions/d024-human-first-source-documentation.md) (cross-cutting engineering quality standard [ENG-DOC-01](engineering/source-documentation.md), not runtime behavior).
 
 ## Architecture review findings
 

@@ -14,6 +14,7 @@ The canonical explanations of PEP, PIE and knowledge-specific maxims currently l
 |---|---|---|---|
 | PEP — Progressive Extensibility | Design for evolution; implement demonstrated needs. | Avoid expensive lock-in and speculative complexity. | Record meaningful extension seams and non-goals; defer unused infrastructure and abstractions. |
 | PIE — Intellectual Elevation | AI augments human thought and implementation rather than replacing judgment. | Goal-setting and knowledge development are human intellectual work. | Make trade-offs, uncertainty, proposed changes and validation visible for review. |
+| Human-first source documentation | Source and scripts must teach a human developer how to understand and maintain them. | AI-generated work must not make human maintainers dependent on an agent. | Apply [ENG-DOC-01](source-documentation.md): substantial inline comments, doc blocks, usage and maintenance explanations, and human review. |
 | Evidence and traceability | Preserve the chain from objective to requirement, decision, behavior and evidence. | Decisions and claims must remain understandable beyond a conversation. | Link stable IDs and sources; distinguish observed behavior from assumptions. |
 | Single authoritative responsibility | Each maintained documentation type has a clear purpose. | Duplicated normative content drifts. | Link to its owner instead of restating it; reconcile conflicts deliberately. |
 | Portable, readable artifacts | Prefer version-controlled, human-readable source and open conventions. | Humans and agents should both participate; projects should not depend on one host. | Markdown, DOT and Mermaid; provider-neutral rules with tooling only as justified. |
@@ -116,6 +117,10 @@ Separate these purposes when doing so improves clarity; use links between them a
 - Use one authoritative source per decision/requirement. Retain exploratory notes as historical, clearly labeled evidence. Keep planned, accepted, implemented and verified statuses distinct.
 
 Templates: [ADR](templates/adr.md) and [requirement/spec](templates/requirement-spec.md).
+
+## Human-first source documentation
+
+[ENG-DOC-01 — Human-first source documentation standard](source-documentation.md) is mandatory for all maintained code, scripts, tests, schemas and technical examples. Source itself is a teaching artifact; self-documenting naming and generated API references alone are insufficient. Use detailed language-appropriate doc blocks, explanatory inline comments and practical usage/maintenance instruction, especially where a human may not know the language or runtime. Maintain documentation alongside behavior and review it for human comprehension, not comment density. This is a non-behavioral engineering quality requirement with its own review criteria.
 
 ## Review and maintenance
 
