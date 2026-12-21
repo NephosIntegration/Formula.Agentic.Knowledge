@@ -35,7 +35,7 @@ Scenario: Discover embedded and external knowledge through one catalog
   And an optional embedded collection home document is cataloged if maintained as knowledge
 ```
 
-### MVP-02 — Goal-oriented federation (D005)
+### MVP-02 — Goal-oriented federation (D005, D016)
 
 ```gherkin
 Scenario: Scope discovery before retrieving catalogs
@@ -50,7 +50,8 @@ Scenario: Respect explicit scope and communicate limitations
   Given an objective is restricted to a specified knowledge base
   When the available knowledge is insufficient for that objective
   Then the consumer reports the limitation
-  And does not silently retrieve excluded bases
+  And does not silently expand ordinary discovery to unselected bases
+  And does not retrieve explicitly excluded sources
 ```
 
 ### MVP-03 — Intentional adoption and curation (D006–D008)
@@ -119,16 +120,32 @@ Scenario: Detect unresolved references rather than fabricate resolution
   And knowledge is not invented from the reference alone
 ```
 
-### MVP-06 — Contextual consumption (D003, D006)
+### MVP-06 — Contextual consumption (D003, D006, D016)
 
 ```gherkin
 Scenario: Interpret an independently identifiable unit in context
   Given a cataloged asset belongs to a broader body of knowledge
   And its surrounding context is locatable
   When the consumer retrieves the asset for a relevant objective
-  Then the consumer can retrieve necessary context
+  Then the consumer can retrieve necessary accessible and permitted context
   And preserves provenance and available revision information
   And does not infer unsupported claims from an isolated excerpt
+
+Scenario: Resolve a relevant dependency without expanding discovery
+  Given a selected knowledge base catalogs an asset requiring context in another base
+  And that base is not selected for ordinary discovery
+  And the identified material is relevant, accessible and not explicitly excluded
+  When the consumer resolves the selected asset and its necessary dependencies
+  Then it may retrieve the specific context or canonical material
+  And it does not automatically search the other base for unrelated knowledge
+  And it does not treat the reference as action authorization
+
+Scenario: Report inaccessible or excluded context
+  Given an asset needs context that is inaccessible or explicitly excluded
+  When a consumer evaluates the asset for the objective
+  Then it respects the limitation
+  And reports incomplete context without inventing the missing knowledge
+  And it does not bypass underlying source permissions
 
 Scenario: Interpret metadata without imposing universal policy
   Given an asset carries a defined optional maturity or authority attribute

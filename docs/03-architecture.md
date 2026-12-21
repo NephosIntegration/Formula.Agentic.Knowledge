@@ -125,7 +125,7 @@ flowchart TD
     E -. "potential gap" .-> F["Prepare feedback"]
 ```
 
-Scoping is deliberately goal-oriented. Registry selection is relevance, not authorization. Treat explicitly excluded sources and inaccessible records distinctly; do not silently expand scope. Registry hints may be insufficient; ask for or recommend expansion if an objective cannot be satisfied within it. Cite/refer to obtained evidence and disclose if only a catalog, excerpt, stale representation or inaccessible source was observed. Missing records, incomplete discovery, inaccessible content, uncertain currency and evidenced contradictions are distinct outcomes, not proof that no knowledge exists.
+Scoping is deliberately goal-oriented. [D016](decisions/d016-discovery-and-resolution-scope.md) distinguishes discovery scope (bases to search for relevant assets) from resolution scope (targeted retrieval of relevant canonical, reference, redirect and contextual dependencies). Resolving a dependency outside the selected bases does not automatically expand ordinary discovery to that base or unrelated knowledge. Registry selection and references convey relevance, not authorization. Respect explicit exclusions and existing access permissions; distinguish excluded sources from inaccessible records and disclose missing context. Registry hints may be insufficient; ask for or recommend expansion if an objective cannot be satisfied within it. Cite/refer to obtained evidence and disclose if only a catalog, excerpt, stale representation or inaccessible source was observed. Missing records, incomplete discovery, inaccessible content, uncertain currency and evidenced contradictions are distinct outcomes, not proof that no knowledge exists.
 
 ## Lifecycle and control boundaries
 

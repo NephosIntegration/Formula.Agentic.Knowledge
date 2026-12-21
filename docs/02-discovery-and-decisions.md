@@ -84,6 +84,7 @@
 - [D013 — A knowledge base is a catalog-centered collection, not an OKF bundle](decisions/d013-catalog-centered-knowledge-base.md).
 - [D014 — Shared asset identity across catalogs and documents](decisions/d014-document-owned-identity.md) (unified identity, descriptor.UUID convention and UUID-only immutability; provisional `x-formula-asset-id`; adopted typed address grammar; resolution under review).
 - [D015 — Distinguish canonical records, membership references and relocation redirects](decisions/d015-catalog-record-roles-and-relocation.md).
+- [D016 — Distinguish discovery scope from dependency resolution scope](decisions/d016-discovery-and-resolution-scope.md).
 
 ## Architecture review findings
 
