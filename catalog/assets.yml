@@ -1,0 +1,14 @@
+# Feasibility-only catalog. Each record identifies the logical asset and provides discovery metadata.
+# The canonical documents remain in docs/ and carry the same x-formula-asset-id.
+# Source paths in this pilot resolve relative to the directory containing knowledge.yml.
+assets:
+  - id: project-foundations.db5f8805-110c-48f1-868e-5a6135ccdb2a
+    role: canonical
+    title: "Foundations: vision, philosophy and design principles"
+    description: "The project's vision, ecosystem, PEP, PIE and supporting principles."
+    source: docs/01-foundations.md
+  - id: human-first-source-documentation.1b681676-f4aa-43e3-a38a-fa041bbc4fcb
+    role: canonical
+    title: Human-first source documentation standard (ENG-DOC-01)
+    description: "Required teaching-oriented source documentation and human maintainability review."
+    source: docs/engineering/source-documentation.md

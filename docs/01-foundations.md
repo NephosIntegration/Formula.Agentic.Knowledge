@@ -1,3 +1,11 @@
+---
+type: Project Foundations
+title: "Foundations: vision, philosophy and design principles"
+description: "The project's vision, ecosystem, PEP, PIE and supporting principles."
+x-formula-asset-id: project-foundations.db5f8805-110c-48f1-868e-5a6135ccdb2a
+status: draft
+---
+
 # Foundations: vision, philosophy and design principles
 
 **Status:** Discovery baseline; terminology and wording may be refined through review.

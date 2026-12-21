@@ -1,3 +1,11 @@
+---
+type: Engineering Standard
+title: Human-first source documentation standard (ENG-DOC-01)
+description: "Required teaching-oriented source documentation and human maintainability review."
+x-formula-asset-id: human-first-source-documentation.1b681676-f4aa-43e3-a38a-fa041bbc4fcb
+status: draft
+---
+
 # Human-first source documentation standard (ENG-DOC-01)
 
 **Status:** Founder-required engineering standard; effective upon approved merge. Applies to all maintained Formula.Agentic engineering source and scripts in this repository, and is intended as reusable guidance for the wider ecosystem.
