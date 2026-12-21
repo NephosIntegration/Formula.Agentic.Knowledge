@@ -68,6 +68,20 @@ flowchart LR
     M -. "advertises" .-> F["Feedback mechanism"]
 ```
 
+### Knowledge normalization and conceptual cardinalities
+
+[KNP — Knowledge Normalization Principle](01-foundations.md#knp--knowledge-normalization-principle) borrows the reasoning of relational data modeling while remaining independent of storage technology. Normalize authoritative identities and relationships; deliberately retain collection-facing metadata where it supports focused discovery. The following conceptual ER view illustrates the separation of base, catalog record, logical asset and source representation. It is not a physical schema, table design, runtime or mandate for SQL.
+
+```mermaid
+erDiagram
+    KNOWLEDGE_BASE ||--o{ CATALOG_RECORD : contains
+    KNOWLEDGE_ASSET ||--o{ CATALOG_RECORD : represented_by
+    KNOWLEDGE_ASSET o|--o{ KNOWLEDGE_ASSET : may_contain_units
+    KNOWLEDGE_ASSET }o--o| SOURCE_REPRESENTATION : has_designated_direct_source
+```
+
+The base/asset UUID pair identifies a record; repeated asset UUIDs in distinct bases represent membership rather than competing canonical claims. A direct source representation may contain several independently identifiable units (already permitted for native external sources). Each asset has one designated canonical source mapping; a selected unit may instead resolve through a containing-source relationship, which is the **proposed** internal-subunit refinement under O01/O03. The optional containment cardinality is illustrative of that proposal, not an approved requirement for arbitrary nesting or a graph engine. The direct-source edge permits shared physical representations and zero direct sources for a selected unit that would resolve indirectly; it does not imply arbitrary competing canonical representations. Revision history is outside this diagram. Collection-specific metadata is deliberately not normalized into a single global title or description.
+
 ### Catalog-centered collection
 
 See [D013](decisions/d013-catalog-centered-knowledge-base.md) for the rationale. A base retains its identity, manifest and catalog even when all canonical content is external. A base with embedded content uses OKF and includes catalog records or references for its maintained assets. Internal and external sources participate through the same logical discovery contract. An optional cataloged OKF home document may describe the collection for human and agent readers; it does not replace the manifest or catalog. No bundle is necessary for a catalog-only base. [D025](decisions/d025-file-backed-collective-catalog.md) prefers a directory of individual YAML records as the initial file-backed catalog, collectively authoritative without a second maintained master list. Bundle location and exact serialization remain subject to feasibility.

@@ -32,6 +32,8 @@ For externally maintained knowledge the external source retains authority over i
 
 Discovery metadata can be missing or stale; a catalog hit is not evidence that the document was retrieved or that its provenance was verified. When applicable comparison exposes a conflict or stale projection, report or propose reconciliation rather than silently treating catalog summaries as authoritative source content. Respect source permissions and the discovery/resolution scope distinction. No mandatory synchronization service, semantic index, graph store, or implementation is required.
 
+The founder-endorsed [Knowledge Normalization Principle](../01-foundations.md#knp--knowledge-normalization-principle) explains this balance: normalize authoritative identity and source claims, but deliberately preserve collection-facing descriptions and derived representations with clear ownership.
+
 ## Follow-up
 
 D020 establishes minimum discovery fields; the founder approved collection-facing ownership under O07. Specify optional metadata conventions and exercise legitimate differing labels and known stale projections without conflating them with identity mismatches. D026 requires independently authorized retrieval and returned authorship/provenance. Review upstream OKF semantics and relevant provenance precedents before introducing additional fields. Exercise catalog-only discovery, canonical content/provenance retrieval, stale projection reporting and unavailable source evidence in feasibility work. This decision does not claim implemented reconciliation or validation.
