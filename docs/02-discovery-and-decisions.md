@@ -95,6 +95,7 @@ Behavioral decisions are traced to the authoritative [candidate MVP requirements
 | D020 | MVP-06 and MVP-07: approved catalog minimum, optional base vocabulary, flexible attributes and strict core conformance |
 | D021 | MVP-01, MVP-02 and MVP-07: manifest and optional registry minimums, identity and uniqueness |
 | D022 | MVP-03, MVP-05, MVP-06 and MVP-07: adoption boundary, provenance/lifecycle signals, revision evidence and optional metadata |
+| D023 | MVP-03 and MVP-07: distinct conformance layers, scoped diagnostics, read-only and versioned contracts |
 
 
 - [D012 — Adopt Open Knowledge Format as the initial internal knowledge representation](decisions/d012-okf-adoption.md). The decision is maintained separately to preserve the original discovery baseline.
@@ -108,6 +109,7 @@ Behavioral decisions are traced to the authoritative [candidate MVP requirements
 - [D020 — Minimal universal contract and extensible metadata vocabulary](decisions/d020-minimal-core-and-extensible-vocabulary.md).
 - [D021 — Minimal knowledge base manifest and optional registry contracts](decisions/d021-minimal-manifest-and-registry-contracts.md).
 - [D022 — Reuse OKF provenance and lifecycle; defer additional policy machinery](decisions/d022-reuse-okf-provenance-and-lifecycle.md).
+- [D023 — Layered deterministic validation and versioned contracts](decisions/d023-layered-validation-and-versioned-contracts.md).
 
 ## Architecture review findings
 

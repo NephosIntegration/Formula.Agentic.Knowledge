@@ -1,0 +1,46 @@
+# D023 — Layered deterministic validation and versioned contracts
+
+**Status:** Current architecture direction under the founder's delegated design authority; proposed for repository review. No validator, schema, runtime or tooling dependency is implemented by this decision.
+
+**Related:** [D008, D009](../02-discovery-and-decisions.md), [D012](d012-okf-adoption.md), [D014](d014-document-owned-identity.md), [D015](d015-catalog-record-roles-and-relocation.md), [D016](d016-discovery-and-resolution-scope.md), [D020](d020-minimal-core-and-extensible-vocabulary.md), [D021](d021-minimal-manifest-and-registry-contracts.md), [D022](d022-reuse-okf-provenance-and-lifecycle.md), [MVP-03 and MVP-07](../04-mvp-requirements.md).
+
+## Context and alternatives
+
+Formula needs repeatable contract enforcement available to humans and agents rather than relying on model-generated ad hoc validation. Existing OKF conformance and JSON Schema tooling address portions of the problem; neither alone establishes cross-artifact consistency or access/semantic judgment. A centralized validation service, a bespoke schema language and universal semantic policy engine all add unnecessary scope for MVP.
+
+## Decision
+
+Use reusable, portable, read-only validation capabilities with distinct logical layers. Combine them in a convenient invocation when useful, not as separate deployed services.
+
+| Layer | Responsibility | Non-goal |
+|---|---|---|
+| Native OKF | Validate embedded OKF artifacts against the selected upstream version; reuse appropriate upstream validator/tools | No obligation for external native sources to be OKF |
+| Formula structural contract | Parse declarative records safely, reject duplicate keys, enforce role-specific core fields and adopted identifier/address grammar; use JSON Schema as the initial candidate for portable schemas | No universal vocabulary enforcement or selector interpretation |
+| Referential integrity | Verify applicable base/asset UUIDs, canonical uniqueness in inspected scope, local paths and reference/redirect resolution, cycles, missing or inaccessible targets | No global reverse-reference index or network-wide identity search |
+| Knowledge and evidence evaluation | Human/agent workflows assess meaning, relevance, provenance claims, currency, completeness and adoption decisions, with explicit limits | No claim of deterministic truth, governance enforcement, or model correctness |
+
+Use machine-readable schema artifacts and a shared runnable checker for cross-record rules that cannot usefully be expressed in a schema. YAML as a readable authoring serialization and JSON Schema over the parsed data remain the initial design direction, subject to testing of safe parsing and portability. Keep unknown domain attributes permissible under D020; do not interpret extension values as executable instructions. No custom DSL, mandatory agent host or runtime packaging selection yet.
+
+### Diagnostics and scope
+
+Distinguish at least:
+- **Passed:** an applicable check completed and satisfied its contract.
+- **Failed:** an applicable check completed and found a violation (e.g., malformed required field, different UUID, deterministically missing required local target).
+- **Unverified:** an applicable check could not be completed (e.g., inaccessible external source, unavailable registry/base, unsupported provider, insufficient evidence).
+- **Not applicable / not requested:** a check is outside the current artifact or declared validation scope; do not count it as passed.
+
+Warnings/advisory observations may accompany these results (e.g., observed stale descriptive projection or upstream recommendation). Diagnostics identify layer/check, artifact/record where possible, scope and reason; provide human-readable and machine-readable reporting. Fix deterministic failures before claiming conformance or promoting affected candidate material. Do not collapse an inaccessible target into a false claim of invalidity or verified success. A partial structural pass is not a complete reference verification or approval. Existing curation/adoption and permission constraints remain.
+
+Default validation must not modify knowledge, automatically resolve arbitrary external paths beyond scope, run embedded computation/attester code, or submit feedback. Use existing access and explicit resolution permissions; optional external verification can be scoped. Rule results should be repeatable for identical inputs, scope and relevant as-of time; live external state and freshness can legitimately change. Exact exit codes, reporting schema and invocation/runtime remain open.
+
+### Versioned contracts
+
+Preserve explicit, independently versioned Formula contracts and upstream OKF compatibility. A base manifest and separately distributed registry must identify the Formula contract version applicable to their records; do not require a version repeated on every catalog entry within the same governed artifact. Establish the precise version field, catalog envelope/inheritance and version syntax when authoring schemas. OKF's declared version and Formula's contract version are distinct, as are knowledge asset identity and source revision.
+
+Use a pinned, documented upstream version or revision for feasibility and reproducible validation; do not automatically adopt upstream breaking changes. Unknown/unsupported contract versions must be disclosed rather than treated as conformant under guessed rules. Initial compatibility policy and version transition procedures are to be specified; automatic migrations and parallel-version support are not mandatory for MVP.
+
+## Upstream evidence and follow-up
+
+The reviewed OKF v0.3 repository provides a [native validator](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/skills/okf-generate/scripts/validate.py) with diagnostics/JSON output and optional strict warning behavior, and a [frontmatter scanner](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/skills/okf-consume/scripts/scan.py) with trust/freshness and filtering semantics. The [OKF specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#11-conformance) distinguishes producer/consumer requirements and permits some conditions that Formula may report differently in its own integrity layer; do not turn every upstream warning into an independent Formula error. [JSON Schema object validation](https://json-schema.org/understanding-json-schema/reference/object) supports required properties and extensible objects. These tools and docs were inspected, not executed, on 2026-12-20.
+
+Exercise a pinned OKF bundle and Formula fixtures before selecting runtime or installing dependencies. Include catalog-only base, unrelated operational Markdown, embedded OKF missing Formula ID, invalid native OKF, valid unknown metadata, same UUID with changed descriptor, duplicate canonical claim, redirect cycle and inaccessible source. Test separation of conformance results and read-only behavior. Defer custom validation service, automated migration, mandatory CI hooks, semantic fact-checking and provider-specific validation packages until justified.

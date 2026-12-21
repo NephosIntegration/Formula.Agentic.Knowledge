@@ -89,7 +89,7 @@ Scenario: Respect explicit scope and communicate limitations
   And does not retrieve explicitly excluded sources
 ```
 
-### MVP-03 — Intentional adoption and curation (D006–D008, D022)
+### MVP-03 — Intentional adoption and curation (D006–D008, D022, D023)
 
 ```gherkin
 Scenario: Adopt candidate knowledge
@@ -275,7 +275,7 @@ Scenario: Interpret metadata without imposing universal policy
   And metadata does not confer action authorization
 ```
 
-### MVP-07 — Deterministic conformance (D008, D009, D014, D017, D018, D019, D020, D021, D022)
+### MVP-07 — Deterministic conformance (D008, D009, D014, D017, D018, D019, D020, D021, D022, D023)
 
 ```gherkin
 Scenario: Validate maintained declarative artifacts
@@ -283,6 +283,32 @@ Scenario: Validate maintained declarative artifacts
   When a maintainer runs the provided validation mechanism
   Then it returns success for applicable checks
   And repeated checks on identical input are consistent
+
+Scenario: Distinguish native conformance from Formula conformance
+  Given an embedded document passes native OKF validation
+  And it lacks the required Formula asset identity
+  When applicable Formula validation runs
+  Then native OKF conformance and Formula contract failure are reported separately
+  And the overall result does not imply complete Formula conformance
+
+Scenario: Distinguish unverified checks from passed checks
+  Given a structurally valid catalog references an inaccessible external canonical source
+  When scoped validation performs applicable checks
+  Then structural conformance may pass
+  And unresolved external verification is reported as unverified
+  And checks not applicable or requested are not counted as passed
+
+Scenario: Validate without modifying knowledge
+  Given maintained and candidate artifacts with documented validation scope
+  When the maintainer runs validation
+  Then the validation report identifies findings and their scope
+  And it does not change the artifacts, execute embedded content or submit feedback
+
+Scenario: Report an unsupported contract version
+  Given a manifest or registry declares a Formula contract version not supported by the validator
+  When the validator inspects that artifact
+  Then it reports the unsupported version
+  And does not claim conformance by guessing a compatible schema
 
 Scenario Outline: Reject deterministically invalid records
   Given a fixture with <violation>

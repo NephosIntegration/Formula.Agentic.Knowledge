@@ -156,7 +156,7 @@ Optional manifest advertisement: a location/channel and plain-language submissio
 
 ## Validation
 
-Supply shared runnable checks with documented usage and deterministic pass/fail or explicit unable-to-check outcomes. Candidate layers: syntax and JSON Schema conformance; required core metadata and structural constraints on optional attributes; unique canonical IDs within inspected scope; reference integrity where locally resolvable; and clear handling of unsupported, unresolved or inaccessible references. Validate referenced membership differently from duplicate canonical declarations. Cross-base validation is scoped, not a global completeness guarantee.
+[D023](decisions/d023-layered-validation-and-versioned-contracts.md) establishes separate native OKF conformance, Formula structural validation and scoped referential integrity, with human/agent semantic evaluation outside deterministic conformance. Reuse upstream tools and prefer JSON Schema for declarative core validation, subject to feasibility. Use read-only reusable checks, human/machine-readable diagnostics and distinct passed, failed, unverified and not-applicable outcomes. Preserve explicit Formula contract version at the base manifest/independent registry boundary, with OKF version distinct; exact version and compatibility syntax await specification. Cross-base validation is scoped, not a global completeness guarantee.
 
 Validation does not establish factual accuracy, correct authority, trustworthiness, permissions or semantic coherence. A conforming record may still be false or malicious. Human/agent curation plus actual access controls are essential. Runtime integrations, hooks and CI are optional future consumers of the validation mechanism.
 
