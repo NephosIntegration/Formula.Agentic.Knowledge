@@ -178,7 +178,7 @@ Scenario: Detect unresolved references rather than fabricate resolution
   And knowledge is not invented from the reference alone
 ```
 
-### MVP-06 — Contextual consumption (D003, D006, D016, D018, D019)
+### MVP-06 — Contextual consumption (D003, D006, D016, D018, D019, D020)
 
 ```gherkin
 Scenario: Interpret an independently identifiable unit in context
@@ -233,6 +233,19 @@ Scenario: Report a stale discovery projection
   Then it reports the inconsistency or recommends reconciliation
   And does not silently treat the catalog projection as authoritative content
 
+Scenario: Discover optional base vocabulary
+  Given a knowledge base advertises an accessible vocabulary explaining its custom attributes
+  When a consumer evaluates those attributes for an objective
+  Then it can consult the local explanations and conventions
+  And does not treat the vocabulary as a universal authorization or enforcement policy
+
+Scenario: Consume externally maintained knowledge without embedded OKF provenance
+  Given a catalog identifies an external native source lacking an OKF document
+  And the source provides limited or no provenance evidence
+  When a consumer retrieves the accessible source
+  Then it distinguishes the source evidence from the catalog's own adoption or reference information
+  And reports any material provenance limitation without inventing missing provenance
+
 Scenario: Interpret metadata without imposing universal policy
   Given an asset carries a defined optional maturity or authority attribute
   When a consumer evaluates it for a particular objective
@@ -241,7 +254,7 @@ Scenario: Interpret metadata without imposing universal policy
   And metadata does not confer action authorization
 ```
 
-### MVP-07 — Deterministic conformance (D008, D009, D014, D017, D018, D019)
+### MVP-07 — Deterministic conformance (D008, D009, D014, D017, D018, D019, D020)
 
 ```gherkin
 Scenario: Validate maintained declarative artifacts
@@ -296,6 +309,15 @@ Scenario: Accept source-specific selector syntax without claiming resolution
   When deterministic structural validation checks the record
   Then unfamiliar selector syntax alone does not make the record nonconforming
   And validation does not claim that the selected portion has been resolved or verified
+
+Scenario: Accept unknown custom metadata without a vocabulary
+  Given a base and catalog record satisfy the required core contract
+  And the record carries custom attributes not standardized by Formula
+  And the base has no advertised vocabulary
+  When deterministic core and structural validation checks the record
+  Then unfamiliar attributes alone do not cause core conformance failure
+  And missing vocabulary alone does not cause conformance failure
+  And validation does not claim universal interpretation or semantic correctness
 
 Scenario: Separate unverified sources from valid structure
   Given a structurally conforming record refers to an inaccessible external source

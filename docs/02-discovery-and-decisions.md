@@ -92,6 +92,7 @@ Behavioral decisions are traced to the authoritative [candidate MVP requirements
 | D017 | MVP-01, MVP-02, MVP-04 and MVP-07: local/external locators, registry-free resolution and identity checks |
 | D018 | MVP-06 and MVP-07: whole-source and source-specific selectors, contextual limitations and permissive validation |
 | D019 | MVP-02, MVP-06 and MVP-07: catalog-first discovery, canonical provenance and stale metadata limitations |
+| D020 | MVP-06 and MVP-07: optional base vocabulary, flexible attributes and strict core conformance |
 
 
 - [D012 — Adopt Open Knowledge Format as the initial internal knowledge representation](decisions/d012-okf-adoption.md). The decision is maintained separately to preserve the original discovery baseline.
@@ -102,6 +103,7 @@ Behavioral decisions are traced to the authoritative [candidate MVP requirements
 - [D017 — Source locators and registry-free reference resolution](decisions/d017-source-locators-and-registry-free-resolution.md).
 - [D018 — Permit source-specific human-readable context selectors](decisions/d018-permissive-context-selectors.md).
 - [D019 — Catalog discovery and canonical knowledge/provenance ownership](decisions/d019-catalog-discovery-and-provenance-ownership.md).
+- [D020 — Minimal universal contract and extensible metadata vocabulary](decisions/d020-minimal-core-and-extensible-vocabulary.md).
 
 ## Architecture review findings
 
@@ -109,7 +111,7 @@ Behavioral decisions are traced to the authoritative [candidate MVP requirements
 - Canonical uniqueness is an intended maintenance convention, not a guarantee enforced across every independent repository without a global registry.
 - An immutable identifier alone does not resolve a moved asset. MVP needs an explicit manual procedure or minimal reference-resolution convention with tested behavior when references break.
 - Registry metadata can be stale or overly broad. Scoping should not be mistaken for exhaustive discovery or authorization.
-- A vocabulary can preserve extensibility without an enterprise policy engine; determine the minimum machine-readable vocabulary necessary for consistent ingestion and validation.
+- A vocabulary can preserve extensibility without an enterprise policy engine; see D020 for optional base-advertised descriptive vocabularies and the separation of universal structure from contextual metadata interpretation.
 - Future governance is deliberately deferred, but present access permissions, explicit adoption and separation of unreviewed inputs remain important safeguards.
 - These decisions are not approval of a detailed schema, file format grammar, programming language, CLI interface, agent package or capability to enforce rules across hosts.
 
