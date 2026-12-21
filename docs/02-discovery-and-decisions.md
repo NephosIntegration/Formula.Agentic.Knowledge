@@ -92,7 +92,8 @@ Behavioral decisions are traced to the authoritative [candidate MVP requirements
 | D017 | MVP-01, MVP-02, MVP-04 and MVP-07: local/external locators, registry-free resolution and identity checks |
 | D018 | MVP-06 and MVP-07: whole-source and source-specific selectors, contextual limitations and permissive validation |
 | D019 | MVP-02, MVP-06 and MVP-07: catalog-first discovery, canonical provenance and stale metadata limitations |
-| D020 | MVP-06 and MVP-07: optional base vocabulary, flexible attributes and strict core conformance |
+| D020 | MVP-06 and MVP-07: approved catalog minimum, optional base vocabulary, flexible attributes and strict core conformance |
+| D021 | MVP-01, MVP-02 and MVP-07: manifest and optional registry minimums, identity and uniqueness |
 
 
 - [D012 — Adopt Open Knowledge Format as the initial internal knowledge representation](decisions/d012-okf-adoption.md). The decision is maintained separately to preserve the original discovery baseline.
@@ -104,6 +105,7 @@ Behavioral decisions are traced to the authoritative [candidate MVP requirements
 - [D018 — Permit source-specific human-readable context selectors](decisions/d018-permissive-context-selectors.md).
 - [D019 — Catalog discovery and canonical knowledge/provenance ownership](decisions/d019-catalog-discovery-and-provenance-ownership.md).
 - [D020 — Minimal universal contract and extensible metadata vocabulary](decisions/d020-minimal-core-and-extensible-vocabulary.md).
+- [D021 — Minimal knowledge base manifest and optional registry contracts](decisions/d021-minimal-manifest-and-registry-contracts.md).
 
 ## Architecture review findings
 

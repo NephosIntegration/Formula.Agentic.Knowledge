@@ -10,7 +10,7 @@ A person can maintain, intentionally adopt, discover, reference, reorganize and 
 
 The current scenario owners are MVP-01–MVP-08. The decision references in their headings associate the behavioral requirements with their architectural rationale. Stable descriptive scenario names identify individual acceptance cases. These requirements and scenarios are the working specification until OpenSpec is initialized; ADRs should link here rather than duplicate them.
 
-### MVP-01 — Standalone knowledge base (D001, D002, D009, D012, D013, D017)
+### MVP-01 — Standalone knowledge base (D001, D002, D009, D012, D013, D017, D021)
 
 ```gherkin
 Scenario: Discover knowledge in an independent base
@@ -49,7 +49,7 @@ Scenario: Discover embedded and external knowledge through one catalog
   And an optional embedded collection home document is cataloged if maintained as knowledge
 ```
 
-### MVP-02 — Goal-oriented federation (D005, D016, D017, D019)
+### MVP-02 — Goal-oriented federation (D005, D016, D017, D019, D021)
 
 ```gherkin
 Scenario: Scope discovery before retrieving catalogs
@@ -254,7 +254,7 @@ Scenario: Interpret metadata without imposing universal policy
   And metadata does not confer action authorization
 ```
 
-### MVP-07 — Deterministic conformance (D008, D009, D014, D017, D018, D019, D020)
+### MVP-07 — Deterministic conformance (D008, D009, D014, D017, D018, D019, D020, D021)
 
 ```gherkin
 Scenario: Validate maintained declarative artifacts
@@ -274,6 +274,28 @@ Scenario Outline: Reject deterministically invalid records
     | a required schema constraint violation |
     | a duplicate canonical identity within the inspected catalog scope |
     | a deterministically broken required local reference |
+
+Scenario Outline: Enforce minimal artifact and catalog role contracts
+  Given an otherwise conforming fixture of <artifact>
+  And a required core field for that artifact or role is absent
+  When the validator checks the fixture against the adopted minimum contract
+  Then it reports the missing required field
+  And omission of optional descriptive attributes alone is not a conformance failure
+
+  Examples:
+    | artifact |
+    | base manifest |
+    | registry |
+    | registry entry |
+    | canonical catalog record |
+    | membership reference |
+    | redirect |
+
+Scenario: Detect duplicate base registrations
+  Given a registry contains two entries carrying the same base UUID
+  When applicable validation checks the registry
+  Then it reports duplicate base identity within that registry
+  And a different readable descriptor does not make the registration unique
 
 Scenario: Validate identifiers and qualified address grammar
   Given the adopted D014 identifier and address grammar
