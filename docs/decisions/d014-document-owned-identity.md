@@ -1,6 +1,6 @@
 # D014 — Shared asset identity across catalogs and documents
 
-**Status:** Founder confirmed the unified relational identity model and provisional OKF extension direction; proposed for repository review. The descriptor.UUID form and UUID-only immutability are agreed directions; exact grammar, field naming, qualified address and resolution remain for review.
+**Status:** Founder confirmed the unified relational identity model and provisional OKF extension direction; proposed for repository review. The descriptor.UUID form and UUID-only immutability are agreed directions; the provisional field is agreed; concrete grammar, qualified address and resolution remain for review.
 
 **Related:** [D004, D006, D011](../02-discovery-and-decisions.md), [D012](d012-okf-adoption.md), [D013](d013-catalog-centered-knowledge-base.md), [O01–O03](../05-roadmap.md).
 
@@ -20,13 +20,29 @@ A readable kebab-case descriptor, a literal period, and a standard hyphenated UU
 
 A stable identifier alone cannot resolve a stale locator, prove authenticity, or express independently identifiable nested units. These are separate design questions.
 
-### Qualified addressing direction
+### Qualified addressing direction and candidate grammar
 
-The founder identified a separate need for a registry-scoped route to a cataloged asset. A candidate qualified address comprises a knowledge-base identifier and an asset identifier (illustrative syntax: `<base-id>/<asset-id>`). The UUID of the asset remains its logical identity; the base component identifies the catalog to consult, rather than becoming part of the immutable asset ID. A base needs a stable identifier independently of its display name or physical location. A registry can discover the base and locate its manifest/catalog, while direct standalone access remains possible. Uniqueness of a base entry within a registry is required; global uniqueness of identifiers and global dereferenceability are distinct properties. A qualified address is not necessarily a network URL or a universal resolver. A relocation may change the qualified address while preserving the asset UUID; a membership address may refer to a canonical record in another base. Registry qualification, canonical versus membership addresses, direct locators, separators, escaping, and relocation/redirect semantics remain design questions. Do not require a registry for standalone use or introduce a service to resolve these references.
+The founder identified a separate need for a registry-scoped route to a cataloged asset. A candidate qualified address comprises typed segments that identify a knowledge base and an asset, optionally preceded by a registry segment. The proposed syntax is:
+
+```text
+id              = descriptor "." uuid
+base-address    = "base." id "/asset." id
+registry-address = "registry." id "/" base-address
+```
+
+Candidate lexical constraints: descriptor matches `[a-z0-9]+(?:-[a-z0-9]+)*`; UUID is lowercase, canonical 8-4-4-4-12 hexadecimal text, parsed and validated as a UUID. The literal dot separates the entity kind, descriptor and UUID where applicable; the literal slash separates complete typed address segments. No spaces, empty segments, trailing separators, percent encoding, query strings or fragments in this initial grammar. The candidate applies the same identifier construction to base and asset IDs; registry identity remains optional and subject to registry contract design. A base address needs an explicit environment or registry context for resolution; a bare asset ID needs a known catalog context. Neither asserts global network dereferenceability. UUID equality applies to the corresponding entity identity; display descriptors are not equality keys. These are proposed constraints pending review, not finalized schema.
+
+Illustrative base-qualified address:
+
+```text
+base.formula-architecture.23b6bc6e-16fd-4d7c-8613-6b22372b6601/asset.progressive-extensibility-principle.550e8400-e29b-41d4-a716-446655440000
+```
+
+This is a logical catalog address, not a physical file path or a newly registered URI scheme. The UUID of the asset remains its logical identity; the base component identifies the catalog to consult, rather than becoming part of the immutable asset ID. A base needs a stable identifier independently of its display name or physical location. A registry can discover the base and locate its manifest/catalog, while direct standalone access remains possible. Uniqueness of a base entry within a registry is required; global uniqueness of identifiers and global dereferenceability are distinct properties. A qualified address is not necessarily a network URL or a universal resolver. A relocation may change the qualified address while preserving the asset UUID; a membership address may refer to a canonical record in another base. Registry qualification, canonical versus membership addresses, direct locators, the candidate separators/escaping rules, and relocation/redirect semantics remain design questions. Do not require a registry for standalone use or introduce a service to resolve these references.
 
 ## Upstream alignment
 
-OKF v0.3 does not define an immutable concept identifier in its core frontmatter. Its extension rules permit additional keys and recommend producer-prefixed names. Avoid conflating the standard's `resource` field with concept identity. Provisionally use `x-formula-id` as the embedded OKF field, carrying the same serialized Formula asset identity as the canonical catalog record. The founder suggested `x-formula-catalog-id` to clarify that the ID is established through cataloging. Retain the provisional name until review settles whether `x-formula-id`, `x-formula-asset-id` or `x-formula-catalog-id` best conveys a shared asset identity rather than the identity of a catalog or a membership entry. This is a local extension, not an upstream standard field. Prefer adoption of a compatible upstream convention when available and evidenced. Do not assume upstream tools have been tested to preserve it.
+OKF v0.3 does not define an immutable concept identifier in its core frontmatter. Its extension rules permit additional keys and recommend producer-prefixed names. Avoid conflating the standard's `resource` field with concept identity. Use `x-formula-asset-id` as the agreed provisional embedded OKF field, carrying the same serialized Formula asset identity as the canonical catalog record. The founder suggested `x-formula-catalog-id` by analogy with a relational foreign key to the originating catalog table. That is a valid design alternative; the selected name emphasizes the referenced logical asset rather than a catalog or membership record that may change on relocation. `x-formula-id` was another plausible generic alternative. The catalog's own asset ID field name remains a catalog schema question (illustratively `id`). This is a local extension, not an upstream standard field. Prefer adoption of a compatible upstream convention when available and evidenced. Do not assume upstream tools have been tested to preserve it.
 
 Relevant discussions (community proposals and implementation experiences, not adopted standard):
 - [Original Google Cloud Knowledge Catalog issue #120 — Keeping OKF bundles healthy as they evolve](https://github.com/GoogleCloudPlatform/knowledge-catalog/issues/120): contributors discuss stable frontmatter IDs, including a bundle-scoped identity approach. Formula needs identity that survives a move between bases, rather than requiring a new identifier on a change of bundle.
@@ -38,4 +54,4 @@ The founder expressed interest in collaborating upstream rather than inventing a
 
 ## Follow-up
 
-Confirm the field name, exact descriptor/UUID grammar, base identity, qualified address syntax and deterministic validation; establish the final contract through feasibility and specification. Test identity preservation on document updates, catalog/document mismatches, and local or cross-base moves; consider reference maintenance and relocation signaling separately. No mandatory resolver, migration service, new dependency, or implementation is approved by this direction.
+Review the candidate descriptor/UUID grammar, base identity, qualified address syntax and deterministic validation; establish the final contract through feasibility and specification. Test identity preservation on document updates, catalog/document mismatches, and local or cross-base moves; consider reference maintenance and relocation signaling separately. No mandatory resolver, migration service, new dependency, or implementation is approved by this direction.
