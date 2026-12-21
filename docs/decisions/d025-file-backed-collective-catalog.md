@@ -2,7 +2,7 @@
 type: Architecture Decision
 title: "D025 — Prefer a collective per-record file-backed catalog"
 description: "Prefer individual record files forming a collective catalog without a mandatory aggregate index."
-x-formula-asset-id: d025-file-backed-collective-catalog.e4d88fc1-089a-43a2-9645-5fe42a090980
+x-formula-source-id: d025-file-backed-collective-catalog-source.301e5f3d-c967-4ace-93e7-0c89d2aebeee
 status: draft
 ---
 
@@ -24,10 +24,10 @@ The first pilot used a single YAML list as a temporary expedient. The founder ex
 
 ## Preferred initial direction
 
-Use a catalog directory located by the base manifest. In the initial file-backed reference layout, each YAML file contains one catalog record, and the files collectively form the authoritative catalog. No monolithic asset list or separate generated index is a mandatory artifact. Record identity, role, source/reference locator and membership semantics remain the same; the identity comes from the record, not its filename. Human-readable descriptor.UUID filenames are the pilot convention, not a new identity constraint, and source paths retain the documented base-relative anchor.
+Use a catalog directory located by the base manifest. In the initial file-backed reference layout, each YAML file contains one catalog record, and the files collectively form the authoritative catalog. No monolithic unit list or separate generated index is a mandatory artifact. Record identity, role, source/reference locator and membership semantics remain the same; the identity comes from the record, not its filename. Human-readable descriptor.UUID filenames are the pilot convention, not a new identity constraint, and source paths retain the documented base-relative anchor.
 
-Start with a flat directory and deterministic enumeration of its record files for feasibility. Additional grouping, recursive discovery rules, exclusions and record filename grammar remain implementation/schema review topics. Validate required fields and per-base asset UUID uniqueness across all record roles regardless of file subdivision, as required by [D015](d015-catalog-record-roles-and-relocation.md). Separately report competing canonical claims across inspected bases. A derived consolidated index, search cache, database or other provider may be useful later under PEP, particularly at large scale, but must not introduce a second competing authoritative catalog. No indexing/synchronization service is required now.
+Start with a flat directory and deterministic enumeration of its record files for feasibility. Additional grouping, recursive discovery rules, exclusions and record filename grammar remain implementation/schema review topics. Validate required fields and per-base unit UUID uniqueness across all record roles regardless of file subdivision, as required by [D015](d015-catalog-record-roles-and-relocation.md). Separately report competing canonical claims across inspected bases. A derived consolidated index, search cache, database or other provider may be useful later under PEP, particularly at large scale, but must not introduce a second competing authoritative catalog. No indexing/synchronization service is required now.
 
 ## Evidence and validation
 
-The [first project base pilot](../validation/dogfood-pilot.md) was revised to two individual YAML records without changing asset identities, source documents or catalog discovery values. Validate/discover both records, compare their UUID and descriptive projections to the embedded OKF concepts, and exercise duplicate detection across files when a shared reusable validator is available. This direction does not claim an implemented Formula validator, performance advantage, finalized schema, or mandatory storage architecture for all future bases.
+The [first project base pilot](../validation/dogfood-pilot.md) was revised to two individual YAML records without changing unit identities, source documents or catalog discovery values. Validate/discover both records, compare their UUID and descriptive projections to the embedded OKF concepts, and exercise duplicate detection across files when a shared reusable validator is available. This direction does not claim an implemented Formula validator, performance advantage, finalized schema, or mandatory storage architecture for all future bases.

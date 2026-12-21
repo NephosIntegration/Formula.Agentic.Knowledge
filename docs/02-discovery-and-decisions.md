@@ -2,7 +2,7 @@
 type: Decision Register
 title: "Discovery review and decision register"
 description: "Discovery synthesis, original architectural decisions and traceability to later decisions."
-x-formula-asset-id: discovery-and-decisions.50469de9-57bc-4b3f-8ac9-05d080674ede
+x-formula-source-id: discovery-and-decisions-source.4e935475-217b-4b3e-a010-59a4c645fc1c
 status: draft
 ---
 
@@ -12,9 +12,9 @@ status: draft
 
 ## Review notes in conversational order
 
-1. Separate the personal Formula.Agentic initiative from other business or organization initiatives. Reuse general lessons, not proprietary assets; retain freedom to explore alternative technologies and agent providers. Adopt the Formula.Agentic.* namespace under Nephos Integration.
+1. Separate the personal Formula.Agentic initiative from other business or organization initiatives. Reuse general lessons, not proprietary material; retain freedom to explore alternative technologies and agent providers. Adopt the Formula.Agentic.* namespace under Nephos Integration.
 2. Reconsider the earlier single organizational repository. Distinguish the framework from maintained knowledge collections; independent knowledge bases can federate without consolidating physically.
-3. Explore heterogeneous sources and representations (Git, files, vector indexes, other systems), canonical versus derived knowledge, governance semantics versus enforcement, and optional services. The top-level discovery list is a registry, not another catalog of assets.
+3. Explore heterogeneous sources and representations (Git, files, vector indexes, other systems), canonical versus derived knowledge, governance semantics versus enforcement, and optional services. The top-level discovery list is a registry, not another catalog of units.
 4. Balance possible futures with demonstrated needs: establish PEP. Distinguish conceptual/logical architecture, solution design and implementation; defer concrete schemas and tool selection.
 5. Establish domain-neutral scope, human and agent consumption, potential publication/export channels, and the founder's reflection on AI/human intellectual engagement (PIE).
 6. Prioritize individuals while making future collaboration and organization possible through metadata and existing tools.
@@ -41,10 +41,10 @@ status: draft
 **Alternatives:** Individual-only system; immediate enterprise multi-tenancy, identity management, RBAC and organizational hierarchy.
 **Rationale:** Individuals create knowledge; sharing makes it more useful. Existing repositories and authorization mechanisms provide an initial collaboration path. Metadata is not an access boundary.
 
-### D003 — Logical asset and contextual integrity (established)
-**Decision:** Assets are meaningful identifiable units, not necessarily physical documents. Preserve their context and potential relationships; not all paragraphs need independent entries.
-**Alternatives:** One file per asset forever; exhaustive document/chunk hierarchy or mandatory knowledge graph.
-**Rationale:** The necessary granularity varies with purpose. MVP can support whole-document references and a minimal contextual reference mechanism; finer selectors/compound assets require feasibility review.
+### D003 — Logical unit and contextual integrity (established)
+**Decision:** Units are meaningful identifiable units, not necessarily physical documents. Preserve their context and potential relationships; not all paragraphs need independent entries.
+**Alternatives:** One file per unit forever; exhaustive document/chunk hierarchy or mandatory knowledge graph.
+**Rationale:** The necessary granularity varies with purpose. MVP can support whole-document references and a minimal contextual reference mechanism; finer selectors/compound units require feasibility review.
 
 ### D004 — Strategic boundaries and mobility (established)
 **Decision:** Knowledge owners choose knowledge base boundaries based on focus, domain, governance, audience, maintenance and other relevant concerns. Allow reorganizing later while retaining identity/provenance.
@@ -57,7 +57,7 @@ status: draft
 **Rationale:** Progressive discovery provides focus without a service. Explicit scope is distinct from permission. Registry metadata freshness and duplicate identities need design review.
 
 ### D006 — Shared knowledge and descriptive metadata (established)
-**Decision:** One canonical maintained asset may be referenced from several bases. Separate identity, membership, maintenance responsibility and location. Minimal core metadata plus extensible attributes with a shared vocabulary; optional maturity/authority. No universal decision policy or governance engine.
+**Decision:** One canonical maintained unit may be referenced from several bases. Separate identity, membership, maintenance responsibility and location. Minimal core metadata plus extensible attributes with a shared vocabulary; optional maturity/authority. No universal decision policy or governance engine.
 **Alternatives:** Duplicated documents; filesystem symbolic links; mandatory many-to-many ownership database; rigid enumerations for every attribute; unstructured arbitrary attributes without shared semantics.
 **Rationale:** Reliable references and understandable metadata maintain consistency while allowing local context. Ingestion should be able to consult vocabulary; consumption interprets descriptors within its objective. Final vocabulary/schema/versioning and reference semantics remain open.
 
@@ -95,7 +95,7 @@ Behavioral decisions are traced to the authoritative [candidate MVP requirements
 | D012 | MVP-01: adopt embedded OKF and discover external native sources |
 | D013 | MVP-01: catalog-only, embedded and mixed bases |
 | D014 | MVP-04 and MVP-07: canonical identity reuse, identifier grammar and identity consistency |
-| D015 | MVP-04, MVP-05 and MVP-07: membership versus redirects, relocation, per-base asset UUID uniqueness, mismatches and cycles |
+| D015 | MVP-04, MVP-05 and MVP-07: membership versus redirects, relocation, per-base unit UUID uniqueness, mismatches and cycles |
 | D016 | MVP-02 and MVP-06: scoped discovery, context resolution and access limitations |
 | D017 | MVP-01, MVP-02, MVP-04 and MVP-07: local/external locators, registry-free resolution and identity checks |
 | D018 | MVP-06 and MVP-07: whole-source and source-specific selectors, contextual limitations and permissive validation |
@@ -106,11 +106,12 @@ Behavioral decisions are traced to the authoritative [candidate MVP requirements
 | D023 | MVP-03 and MVP-07: distinct conformance layers, scoped diagnostics, read-only and versioned contracts |
 | D025 | MVP-01 and MVP-07: collective per-record file-backed discovery and cross-record integrity |
 | D026 | MVP-02, MVP-06 and MVP-07: permitted knowledge scope, authorized hops, untrusted input and returned attribution/provenance |
+| D027 | MVP-01, MVP-04–MVP-07: separate unit and managed source identities, nested typed relationships, shared-source selection, and relocation |
 
 
 - [D012 — Adopt Open Knowledge Format as the initial internal knowledge representation](decisions/d012-okf-adoption.md). The decision is maintained separately to preserve the original discovery baseline.
 - [D013 — A knowledge base is a catalog-centered collection, not an OKF bundle](decisions/d013-catalog-centered-knowledge-base.md).
-- [D014 — Shared asset identity across catalogs and documents](decisions/d014-document-owned-identity.md) (unified identity, descriptor.UUID convention and UUID-only immutability; provisional `x-formula-asset-id`; adopted typed address grammar; resolution under review).
+- [D014 — Stable identifiers and qualified addresses](decisions/d014-document-owned-identity.md) (descriptor.UUID convention and UUID-only immutability; D027 establishes separate source identity and unit-address grammar; resolution under review).
 - [D015 — Distinguish canonical records, membership references and relocation redirects](decisions/d015-catalog-record-roles-and-relocation.md).
 - [D016 — Distinguish discovery scope from dependency resolution scope](decisions/d016-discovery-and-resolution-scope.md).
 - [D017 — Source locators and registry-free reference resolution](decisions/d017-source-locators-and-registry-free-resolution.md).
@@ -124,11 +125,13 @@ Behavioral decisions are traced to the authoritative [candidate MVP requirements
 - [D025 — Prefer a collective per-record file-backed catalog](decisions/d025-file-backed-collective-catalog.md).
 - [D026 — Consumer security responsibilities and returned provenance](decisions/d026-consumer-security-and-provenance.md).
 
+- [D027 — Separate knowledge-unit and source identity; adopt ubiquitous language](decisions/d027-unit-source-identity-and-vocabulary.md) (MVP-01, MVP-04–MVP-07; identity, nested contracts and source selection).
+
 ## Architecture review findings
 
-- The earlier qualified ID example (base:slug) would couple identity to a partition. D011 supersedes it as permanent asset identity; base-qualified paths may still assist locating assets.
+- The earlier qualified ID example (base:slug) would couple identity to a partition. D011 supersedes it as permanent unit identity; base-qualified paths may still assist locating units.
 - Canonical uniqueness is an intended maintenance convention, not a guarantee enforced across every independent repository without a global registry.
-- An immutable identifier alone does not resolve a moved asset. MVP needs an explicit manual procedure or minimal reference-resolution convention with tested behavior when references break.
+- An immutable identifier alone does not resolve a moved unit. MVP needs an explicit manual procedure or minimal reference-resolution convention with tested behavior when references break.
 - Registry metadata can be stale or overly broad. Scoping should not be mistaken for exhaustive discovery or authorization.
 - A vocabulary can preserve extensibility without an enterprise policy engine; see D020 for optional base-advertised descriptive vocabularies and the separation of universal structure from contextual metadata interpretation.
 - Future governance is deliberately deferred, but present access permissions, explicit adoption and separation of unreviewed inputs remain important safeguards.

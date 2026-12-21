@@ -2,13 +2,13 @@
 type: Engineering Standard
 title: "Formula.Agentic engineering conventions"
 description: "TOGAF-inspired architecture, C4 views, documentation ownership and engineering collaboration conventions."
-x-formula-asset-id: engineering-conventions.1c9ac4c4-cbb4-4dcb-807c-2f32391c3bb7
+x-formula-source-id: engineering-conventions-source.54c706f4-9609-41ea-b4b4-39691b99a1e0
 status: draft
 ---
 
 # Formula.Agentic engineering conventions
 
-**Status:** Proposed until approved and merged into `main`; effective upon that maintainer-approved merge as the initial Formula.Agentic engineering conventions for this repository. Intended as ecosystem-wide guidance, with Formula.Agentic.Knowledge as the first adopter. The existing project discovery artifacts and requirements remain intact. These conventions govern developing Formula projects, not the interchange format or governance of knowledge assets.
+**Status:** Proposed until approved and merged into `main`; effective upon that maintainer-approved merge as the initial Formula.Agentic engineering conventions for this repository. Intended as ecosystem-wide guidance, with Formula.Agentic.Knowledge as the first adopter. The existing project discovery artifacts and requirements remain intact. These conventions govern developing Formula projects, not the interchange format or governance of knowledge units.
 
 ## Purpose
 
@@ -74,6 +74,8 @@ See [architecture template](templates/architecture.md), [C4 context DOT](templat
 | README | Durable project purpose, entry points and usage; root `README.md`. No chronological WIP diary. |
 | Principles / vision | Stable motivations and design values; currently `docs/01-foundations.md`. |
 | Requirements | Objectives, constraints and acceptance intent; currently `docs/04-mvp-requirements.md` for candidate MVP behavior. Future maintained behavioral requirements belong in OpenSpec. |
+| Domain vocabulary | Definitions and consistent terms; `docs/domain-vocabulary.md`. |
+| Logical data model | Entity relationships, naming and draft fields; `docs/logical-data-model.md`. |
 | Architecture | Reviewed structural and logical design; currently `docs/03-architecture.md`. Future focused views under `docs/architecture/` as needed. |
 | Decisions | Why a consequential choice was made; currently `docs/02-discovery-and-decisions.md`. Future individual ADRs under `docs/decisions/` when useful. |
 | Specifications | Once initialized, `openspec/specs/` owns maintained behavior; `openspec/changes/` owns proposed deltas until reviewed/implemented and archived according to the adopted workflow. |
@@ -111,7 +113,7 @@ Use the reader's need to guide documentation content. Diátaxis complements our 
 | Documentation type | Reader need | Example |
 |---|---|---|
 | Tutorial | Learn through a guided experience. | Create a first knowledge base. |
-| How-to guide | Accomplish a specific task. | Validate a catalog or move an asset. |
+| How-to guide | Accomplish a specific task. | Validate a catalog or move an unit. |
 | Reference | Find precise, authoritative facts. | Contract fields, allowed values or CLI syntax. |
 | Explanation | Understand concepts, rationale and trade-offs. | Why federation and stable identity matter. |
 

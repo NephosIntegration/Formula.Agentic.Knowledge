@@ -13,3 +13,5 @@ description: Project foundations, architecture, decisions, candidate requirement
 * [Implementation preparation, deferred possibilities and risks](05-roadmap.md) - Architecture review sequence, open questions, deferred possibilities and implementation preparation.
 * [Architectural decisions](decisions/) - Individual architecture decisions and their rationale.
 * [Engineering knowledge](engineering/) - Engineering conventions and standards.
+* [Domain vocabulary and ubiquitous language](domain-vocabulary.md) - Authoritative framework terminology, entity definitions and retired terms.
+* [Logical data model and naming conventions](logical-data-model.md) - Entity attributes, nested relationships, identity, source types and logical cardinalities.

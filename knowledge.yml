@@ -1,6 +1,6 @@
 # Feasibility-only Formula manifest. This is an initial candidate shape, not a released schema.
 # The version identifies the draft contract used in this pilot, not the OKF version in docs/index.md.
-contract_version: "0.1-draft"
+contract_version: "0.2-draft"
 id: formula-knowledge.19e9283e-88ab-4e26-9107-6ca55baec410
 title: Formula.Agentic.Knowledge project knowledge
 description: Selected project knowledge and engineering standards for the project's own dogfooding.

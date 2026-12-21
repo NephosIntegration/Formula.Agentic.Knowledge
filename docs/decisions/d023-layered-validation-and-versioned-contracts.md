@@ -2,7 +2,7 @@
 type: Architecture Decision
 title: "D023 — Layered deterministic validation and versioned contracts"
 description: "Separate native OKF, Formula structural and referential validation with explicit contract versions."
-x-formula-asset-id: d023-layered-validation-and-versioned-contracts.7998b8fc-6029-4f68-b422-79e7389334e6
+x-formula-source-id: d023-layered-validation-and-versioned-contracts-source.c8edda7c-4fdf-4fdc-8caf-a4e64fa08785
 status: draft
 ---
 
@@ -24,7 +24,7 @@ Use reusable, portable, read-only validation capabilities with distinct logical 
 |---|---|---|
 | Native OKF | Validate embedded OKF artifacts against the selected upstream version; reuse appropriate upstream validator/tools | No obligation for external native sources to be OKF |
 | Formula structural contract | Parse declarative records safely, reject duplicate keys, enforce role-specific core fields and adopted identifier/address grammar; use JSON Schema as the initial candidate for portable schemas | No universal vocabulary enforcement or selector interpretation |
-| Referential integrity | Verify applicable base/asset UUIDs, per-base asset UUID uniqueness across all roles (D015), competing canonical claims in inspected scope, local paths and reference/redirect resolution, cycles, missing or inaccessible targets | No global reverse-reference index or network-wide identity search |
+| Referential integrity | Verify applicable base/unit UUIDs, per-base unit UUID uniqueness across all roles (D015), competing canonical claims in inspected scope, local paths and reference/redirect resolution, cycles, missing or inaccessible targets | No global reverse-reference index or network-wide identity search |
 | Knowledge and evidence evaluation | Human/agent workflows assess meaning, relevance, provenance claims, currency, completeness and adoption decisions, with explicit limits | No claim of deterministic truth, governance enforcement, or model correctness |
 
 Use machine-readable schema artifacts and a shared runnable checker for cross-record rules that cannot usefully be expressed in a schema. YAML as a readable authoring serialization and JSON Schema over the parsed data remain the initial design direction, subject to testing of safe parsing and portability. Keep unknown domain attributes permissible under D020; do not interpret extension values as executable instructions. No custom DSL, mandatory agent host or runtime packaging selection yet.
@@ -45,7 +45,7 @@ Default validation must not modify knowledge, automatically resolve arbitrary ex
 
 ### Versioned contracts
 
-Preserve explicit, independently versioned Formula contracts and upstream OKF compatibility. A base manifest and separately distributed registry must identify the Formula contract version applicable to their records; do not require a version repeated on every catalog entry within the same governed artifact. Establish the precise version field, catalog envelope/inheritance and version syntax when authoring schemas. OKF's declared version and Formula's contract version are distinct, as are knowledge asset identity and source revision.
+Preserve explicit, independently versioned Formula contracts and upstream OKF compatibility. A base manifest and separately distributed registry must identify the Formula contract version applicable to their records; do not require a version repeated on every catalog entry within the same governed artifact. Establish the precise version field, catalog envelope/inheritance and version syntax when authoring schemas. OKF's declared version and Formula's contract version are distinct, as are knowledge unit identity and source revision.
 
 Use a pinned, documented upstream version or revision for feasibility and reproducible validation; do not automatically adopt upstream breaking changes. Unknown/unsupported contract versions must be disclosed rather than treated as conformant under guessed rules. Initial compatibility policy and version transition procedures are to be specified; automatic migrations and parallel-version support are not mandatory for MVP.
 

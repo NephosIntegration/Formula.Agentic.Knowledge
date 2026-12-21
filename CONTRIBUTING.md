@@ -15,6 +15,8 @@ Read the [engineering conventions](docs/engineering/README.md) and [current road
 
 ## Documentation review checklist
 
+- [ ] Terms and nested relationship field names follow the [domain vocabulary](docs/domain-vocabulary.md) and [logical data model](docs/logical-data-model.md); change them deliberately alongside affected contracts.
+
 - [ ] Objective, scope and non-goals are clear; changes honor PEP and PIE.
 - [ ] Current architecture, decisions and proposed/maintained specifications agree or explicitly identify differences.
 - [ ] New durable requirements and significant decisions have stable references.

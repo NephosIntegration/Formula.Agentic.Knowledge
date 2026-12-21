@@ -34,6 +34,8 @@ Explore the [foundations](docs/01-foundations.md) to understand the project's pu
 | Resource | Description |
 |---|---|
 | [Foundations](docs/01-foundations.md) | Vision, philosophy and architectural principles, including PEP and PIE. |
+| [Domain vocabulary](docs/domain-vocabulary.md) | Shared definitions and disambiguated framework terms. |
+| [Logical data model](docs/logical-data-model.md) | Entities, identities, nested relationships and draft fields. |
 | [Architecture](docs/03-architecture.md) | Conceptual model, responsibilities, lifecycle and boundaries. |
 | [Requirements](docs/04-mvp-requirements.md) | Candidate MVP capabilities and acceptance scenarios. |
 | [Decisions](docs/02-discovery-and-decisions.md) | Architectural rationale, alternatives and discovery baseline. |

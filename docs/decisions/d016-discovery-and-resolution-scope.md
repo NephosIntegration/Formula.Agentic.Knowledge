@@ -2,7 +2,7 @@
 type: Architecture Decision
 title: "D016 — Distinguish discovery scope from dependency resolution scope"
 description: "Separate goal-oriented discovery from targeted dependency resolution and access permissions."
-x-formula-asset-id: d016-discovery-and-resolution-scope.b81f4ca7-afa5-4be1-8ae1-27f5a72fe6f6
+x-formula-source-id: d016-discovery-and-resolution-scope-source.3d70ac15-5fed-43f9-a01c-560018c755e2
 status: draft
 ---
 
@@ -14,7 +14,7 @@ status: draft
 
 ## Context and alternatives
 
-Goal-oriented discovery deliberately narrows the knowledge bases considered for an objective. An independently maintained asset may be intentionally referenced in a selected catalog, and interpreting it may require relevant surrounding context held elsewhere. A relocation redirect may likewise lead outside the original base.
+Goal-oriented discovery deliberately narrows the knowledge bases considered for an objective. An independently maintained unit may be intentionally referenced in a selected catalog, and interpreting it may require relevant surrounding context held elsewhere. A relocation redirect may likewise lead outside the original base.
 
 - Prohibit all retrieval outside selected bases: simple but can prevent legitimate canonical reuse, relocation and contextual interpretation.
 - Add every referenced base to the discovery scope: convenient but expands the objective into unrelated knowledge and undermines focus.
@@ -22,7 +22,7 @@ Goal-oriented discovery deliberately narrows the knowledge bases considered for 
 
 ## Decision
 
-Discovery scope identifies which bases' collections may be searched and considered for an objective. Resolution scope permits targeted retrieval of relevant, explicitly identified dependencies required for a selected asset: canonical representations, reference/redirect targets and necessary contextual material. A relevant dependency may reside in a base not selected for ordinary discovery. Accessing that dependency does not automatically add the other base or its unrelated assets to discovery scope.
+Discovery scope identifies which bases' collections may be searched and considered for an objective. Resolution scope permits targeted retrieval of relevant, explicitly identified dependencies required for a selected unit: canonical representations, reference/redirect targets and necessary contextual material. A relevant dependency may reside in a base not selected for ordinary discovery. Accessing that dependency does not automatically add the other base or its unrelated units to discovery scope.
 
 A dependency may be resolved only when consistent with the objective, explicit exclusions and existing source access permissions. If a canonical target or context cannot be accessed or verified, disclose the limitation and do not invent the missing content or imply full contextual understanding. Where the task requires a broader search, recommend or request an appropriate scope expansion rather than silently broadening it. A reference, context relationship or redirect is neither an access grant nor a source of action authority.
 

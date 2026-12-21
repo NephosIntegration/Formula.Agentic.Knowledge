@@ -1,5 +1,7 @@
 # Feasibility exercise — First project knowledge base
 
+> Historical evidence for the pre-D027 draft (shared unit/document identity and flat entry fields). For current contracts and reproducible results see [unit/source refactor](unit-source-refactor.md). The original results below are retained, not claims about the new draft.
+
 **Status:** Observed pilot results; not a released schema, implemented Formula validator, or approval to adopt all project documents. Date: 2026-12-20.
 
 ## Objective and setup

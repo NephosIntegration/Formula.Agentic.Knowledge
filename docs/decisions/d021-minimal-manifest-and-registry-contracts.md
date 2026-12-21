@@ -2,7 +2,7 @@
 type: Architecture Decision
 title: "D021 — Minimal knowledge base manifest and optional registry contracts"
 description: "Define minimal standalone base and optional registry responsibilities and fields."
-x-formula-asset-id: d021-minimal-manifest-and-registry-contracts.20ea33ce-7314-471a-b98e-afd4bf3f8429
+x-formula-source-id: d021-minimal-manifest-and-registry-contracts-source.1b36ac02-1cf5-47a0-9426-da4ad707b036
 status: draft
 ---
 
@@ -14,7 +14,7 @@ status: draft
 
 ## Context and rationale
 
-A standalone base has its own identity and discoverable catalog. A registry is optional and supports first-pass discovery of multiple independently maintained bases, not a central asset catalog. Use a common minimal identity and description convention to help humans and agents discover relevant collections. Avoid mandatory membership hierarchies, duplicated detailed metadata, or requirements for a running service.
+A standalone base has its own identity and discoverable catalog. A registry is optional and supports first-pass discovery of multiple independently maintained bases, not a central unit catalog. Use a common minimal identity and description convention to help humans and agents discover relevant collections. Avoid mandatory membership hierarchies, duplicated detailed metadata, or requirements for a running service.
 
 ## Decision
 
@@ -35,7 +35,7 @@ The manifest need not include an OKF bundle, registry association, organizationa
 
 ### Optional registry
 
-If a registry is established, it has an independent descriptor.UUID identity (required for the registry artifact, not required for an environment or base), a human-readable title, and a collection of base discovery entries. Its own description and extensible attributes are optional. An empty explicitly represented collection is permitted during setup. Registry identity is not a prefix of base or asset identity.
+If a registry is established, it has an independent descriptor.UUID identity (required for the registry artifact, not required for an environment or base), a human-readable title, and a collection of base discovery entries. Its own description and extensible attributes are optional. An empty explicitly represented collection is permitted during setup. Registry identity is not a prefix of base or unit identity.
 
 Each registry entry requires:
 
@@ -47,7 +47,7 @@ Each registry entry requires:
 | Base location/access locator | Yes | Identify the target manifest using a supported locator |
 | Grouping, tags and extensible attributes | No | Optional registry-specific discovery context; not governance or source truth |
 
-Base UUIDs are unique within an individual registry's entries; the same base can be independently registered in different registries without changing its identity. An entry describes and locates a base, not its assets. Registry title/description projections of base metadata may become stale; verify the requested base UUID on retrieval, do not silently accept another base, and surface observed stale hints. A registry must not be required to discover a standalone base or to resolve a cross-base reference that has usable direct context (D017).
+Base UUIDs are unique within an individual registry's entries; the same base can be independently registered in different registries without changing its identity. An entry describes and locates a base, not its units. Registry title/description projections of base metadata may become stale; verify the requested base UUID on retrieval, do not silently accept another base, and surface observed stale hints. A registry must not be required to discover a standalone base or to resolve a cross-base reference that has usable direct context (D017).
 
 ### Illustrative shapes, not yet schema
 

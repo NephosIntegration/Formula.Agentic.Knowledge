@@ -1,6 +1,6 @@
 # Optional feasibility registry. All locations are relative to this registry file.
 # Descriptions support preliminary discovery; they are not access grants.
-contract_version: "0.1-draft"
+contract_version: "0.2-draft"
 id: feasibility-registry.9f235283-4861-4c72-952d-0b13735d1016
 title: Formula.Agentic.Knowledge feasibility registry
 bases:

@@ -1,0 +1,9 @@
+# Canonical knowledge unit with a managed source.
+id: domain-vocabulary.d07630f4-7741-429d-a38a-6fac3187c232
+type: canonical
+title: Domain vocabulary and ubiquitous language
+description: Authoritative framework terminology, entity definitions and retired terms.
+source:
+  type: managed
+  id: domain-vocabulary-source.73586321-ac4a-4c70-b7ba-5c36b2d74718
+  location: docs/domain-vocabulary.md

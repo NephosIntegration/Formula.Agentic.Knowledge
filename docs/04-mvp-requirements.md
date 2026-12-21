@@ -2,7 +2,7 @@
 type: Requirements Specification
 title: "Candidate MVP behavioral requirements"
 description: "Candidate MVP requirements and Gherkin acceptance scenarios, including boundary and failure behavior."
-x-formula-asset-id: candidate-mvp-requirements.b0a62fbd-13c9-41a7-a98c-922a0c7a7b22
+x-formula-source-id: candidate-mvp-requirements-source.d8f38fb1-4757-411d-af7f-73271fd8d125
 status: draft
 ---
 
@@ -25,7 +25,7 @@ Scenario: Discover knowledge in an independent base
   Given a conforming manifest identifies a base and locates its catalog
   And the catalog describes an accessible canonical source
   When a consumer is directed at that base for a stated objective
-  Then it can discover and retrieve the relevant asset and its applicable context
+  Then it can discover and retrieve the relevant unit and its applicable context
   And no registry, server or mandatory agent distribution is required
 
 Scenario: Maintain a base for an individual without organizational infrastructure
@@ -35,31 +35,31 @@ Scenario: Maintain a base for an individual without organizational infrastructur
 
 Scenario: Discover knowledge from a catalog directory of individual records
   Given a base manifest locates a file-backed catalog directory
-  And multiple individual record files identify maintained assets
+  And multiple individual record files identify maintained units
   When a consumer discovers knowledge from the catalog
   Then it can consider the records as one logical collection
   And no consolidated asset-list artifact is required
 
 Scenario: Discover a catalog-only knowledge base
   Given a conforming base identifies its catalog
-  And all catalog assets reference external canonical sources
+  And all catalog units reference external canonical sources
   And the base has no embedded OKF documents or bundle
   When applicable validation and discovery inspect the base
   Then the absence of embedded documents is not a conformance failure
-  And the consumer can discover the cataloged external assets
+  And the consumer can discover the cataloged external units
 
 Scenario: Adopt embedded knowledge in the selected internal representation
   Given a maintainer intends to adopt an internal knowledge document
   When applicable contract validation inspects the proposed document and catalog record
-  Then the embedded document conforms to the adopted OKF representation and Formula asset identity contract
+  Then the embedded document conforms to the adopted OKF representation and Formula unit and managed source identity contract
   And a nonconforming embedded document cannot be reported as conformant
   And an external native source is not rejected solely for lacking OKF frontmatter
 
 Scenario: Discover embedded and external knowledge through one catalog
   Given a base contains maintained embedded knowledge in OKF format
-  And its catalog identifies the embedded assets and external references
+  And its catalog identifies the embedded units and external references
   When a consumer inspects the catalog for an objective
-  Then both relevant embedded and external assets are discoverable
+  Then both relevant embedded and external units are discoverable
   And neither source type requires a competing canonical copy
   And an optional embedded collection home document is cataloged if maintained as knowledge
 ```
@@ -75,32 +75,32 @@ Scenario: Scope discovery before retrieving catalogs
   And may use one or multiple relevant bases
   And distinguishes relevance from permission to access a source
 
-Scenario: Select candidate assets from catalog discovery metadata
-  Given a selected base catalogs assets with sufficient descriptive metadata
+Scenario: Select candidate units from catalog discovery metadata
+  Given a selected base catalogs units with sufficient descriptive metadata
   When a consumer selects candidates for an objective
   Then it can use catalog records without retrieving every canonical document
   And it distinguishes candidate selection from source verification
 
 Scenario: Resolve a cross-base reference without a registry
-  Given a selected catalog references an asset in another base
+  Given a selected catalog references an unit in another base
   And an accessible direct base locator is supplied
   And no registry is configured
   When the consumer resolves that qualified reference
   Then it locates the target base and verifies its UUID
-  And it identifies the expected asset record
+  And it identifies the expected unit record
   And no registry service is required
 
 Scenario: Resolve a reference using an available registry
   Given a qualified reference identifies a target base
   And an accessible registry entry locates that base
   When the consumer resolves the target
-  Then it verifies the retrieved base and asset identities
+  Then it verifies the retrieved base and unit identities
 
 Scenario: Recover through an independently authorized direct locator
   Given a base-qualified reference has a stale or unavailable selected registry location
   And the client independently authorizes the target base and direct location
   When the consumer resolves the reference through that location
-  Then it verifies the expected base and asset UUIDs
+  Then it verifies the expected base and unit UUIDs
   And reports the stale route and successful fallback
   And does not expand ordinary discovery
 
@@ -171,7 +171,7 @@ Scenario: Keep document status separate from adoption
   And intentional adoption remains necessary
 
 Scenario: Curate existing knowledge independently
-  Given a maintained asset has an evidenced deficiency
+  Given a maintained unit has an evidenced deficiency
   When curation is requested
   Then the workflow can evaluate and propose correction without new ingestion
   And changes require applicable validation and intentional adoption
@@ -181,8 +181,8 @@ Scenario: Curate existing knowledge independently
 
 ```gherkin
 Scenario: Reference existing canonical knowledge
-  Given a canonical asset is maintained in one location
-  And multiple bases include a discoverable reference to that asset
+  Given a canonical unit is maintained in one location
+  And multiple bases include a discoverable reference to that unit
   When a consumer resolves each authorized reference
   Then the same immutable logical identity is preserved
   And no independent copy of the authoritative content is required
@@ -201,7 +201,7 @@ Scenario: Retrieve externally maintained knowledge through its native location
   And does not require copying it or adding OKF frontmatter
 
 Scenario: Distinguish membership from relocation during discovery
-  Given a catalog contains canonical assets, membership references and relocation redirects
+  Given a catalog contains canonical units, membership references and relocation redirects
   When a consumer discovers maintained knowledge in that base
   Then canonical and membership records participate in relevant discovery
   And redirect records alone do not establish current collection membership
@@ -210,39 +210,39 @@ Scenario: Distinguish membership from relocation during discovery
 ### MVP-05 — Knowledge reorganization (D004, D011, D014, D015, D022)
 
 ```gherkin
-Scenario: Move an asset through a documented manual procedure
-  Given a maintained asset has a stable UUID and known references
+Scenario: Move an unit through a documented manual procedure
+  Given a maintained unit has a stable UUID and known references
   When a maintainer moves it to a different location or base
   And applies the documented reference maintenance procedure
   Then its UUID and relevant provenance are preserved
-  And known references in the validation scope resolve to that same asset
+  And known references in the validation scope resolve to that same unit
   And no migration service or automated migration tool is required
 
 Scenario: Resolve an old canonical address through a relocation redirect
-  Given the canonical record for an asset has moved to another knowledge base
+  Given the canonical record for an unit has moved to another knowledge base
   And the original catalog contains a redirect to the new address
   And the relevant catalogs and source are accessible within permitted resolution scope
   When a consumer resolves a reference to the original canonical address
-  Then the destination asset has the same UUID
+  Then the destination unit has the same UUID
   And the original redirect does not represent another canonical copy
   And it does not itself imply continued membership in the original base
   And no separate membership reference for that UUID exists in the original catalog
 
 Scenario: Retain membership in the former base after canonical relocation
-  Given the canonical record for an asset has moved to another knowledge base
-  And the former base intentionally retains membership of that asset
+  Given the canonical record for an unit has moved to another knowledge base
+  And the former base intentionally retains membership of that unit
   And the relevant catalogs and source are accessible within permitted resolution scope
   When the maintainer replaces the former canonical record with a membership reference
-  Then the former base has exactly one record for that asset UUID
-  And the asset remains discoverable as a member of the former base
-  And the former qualified address resolves to the same immutable asset UUID
+  Then the former base has exactly one record for that unit UUID
+  And the unit remains discoverable as a member of the former base
+  And the former qualified address resolves to the same immutable unit UUID
   And no separate redirect or competing canonical record is required in the former base
 
 Scenario: Reject a mismatched reference chain
-  Given a reference or redirect resolves to a different asset UUID
+  Given a reference or redirect resolves to a different unit UUID
   When applicable validation or consumption attempts resolution
   Then the identity mismatch is reported
-  And the consumer does not accept a substitute asset
+  And the consumer does not accept a substitute unit
 
 Scenario: Detect a circular reference chain
   Given the resolution chain contains a cycle
@@ -251,7 +251,7 @@ Scenario: Detect a circular reference chain
   And the consumer does not repeat the cycle indefinitely
 
 Scenario: Detect unresolved references rather than fabricate resolution
-  Given an asset reference no longer resolves
+  Given an unit reference no longer resolves
   When applicable validation or consumption attempts resolution
   Then the failure or inability to verify is reported
   And knowledge is not invented from the reference alone
@@ -261,17 +261,17 @@ Scenario: Detect unresolved references rather than fabricate resolution
 
 ```gherkin
 Scenario: Interpret an independently identifiable unit in context
-  Given a cataloged asset belongs to a broader body of knowledge
+  Given a cataloged unit belongs to a broader body of knowledge
   And its surrounding context is locatable
-  When the consumer retrieves the asset for a relevant objective
+  When the consumer retrieves the unit for a relevant objective
   Then the consumer can retrieve necessary accessible and permitted context
   And preserves provenance and available revision information
   And does not infer unsupported claims from an isolated excerpt
 
-Scenario: Consume an asset with a source-specific selector
-  Given a catalog identifies an accessible external source and a human-readable selector
+Scenario: Consume an unit with a source-specific selector
+  Given a catalog identifies an accessible managed or native source and a human-readable selection
   And the intended portion can be identified using the source's conventions
-  When a consumer retrieves the asset for a relevant objective
+  When a consumer retrieves the unit for a relevant objective
   Then it identifies the intended portion and its necessary accessible context
   And retains the canonical source and available revision evidence
   And does not require a universal selector language
@@ -283,33 +283,33 @@ Scenario: Report an unverified selector
   And it does not invent a match or silently substitute unrelated material
 
 Scenario: Resolve a relevant dependency without expanding discovery
-  Given a selected knowledge base catalogs an asset requiring context in another base
+  Given a selected knowledge base catalogs an unit requiring context in another base
   And that base is not selected for ordinary discovery
   And the identified material is relevant, accessible and not explicitly excluded
-  When the consumer resolves the selected asset and its necessary dependencies
+  When the consumer resolves the selected unit and its necessary dependencies
   Then it retrieves the necessary specific context or canonical material
   And it does not automatically search the other base for unrelated knowledge
   And it does not treat the reference as action authorization
 
 Scenario: Report inaccessible or excluded context
-  Given an asset needs context that is inaccessible or explicitly excluded
-  When a consumer evaluates the asset for the objective
+  Given an unit needs context that is inaccessible or explicitly excluded
+  When a consumer evaluates the unit for the objective
   Then it respects the limitation
   And reports incomplete context without inventing the missing knowledge
   And it does not bypass underlying source permissions
 
 Scenario: Retrieve canonical content and associated provenance
-  Given a catalog describes a relevant embedded OKF asset
+  Given a catalog describes a relevant embedded OKF unit
   And its canonical document is accessible and includes associated provenance
-  When the consumer retrieves and interprets that asset
+  When the consumer retrieves and interprets that unit
   Then it uses the designated document for knowledge content and document-associated provenance
   And distinguishes catalog discovery or membership information from source evidence
 
-Scenario: Use collection-specific discovery labels for the same logical asset
-  Given distinct knowledge bases catalog the same canonical asset UUID
+Scenario: Use collection-specific discovery labels for the same logical unit
+  Given distinct knowledge bases catalog the same canonical unit UUID
   And their catalog titles and descriptions faithfully reflect their different collection purposes
   When applicable discovery or structural validation inspects the records
-  Then both records preserve the same logical asset identity
+  Then both records preserve the same logical unit identity
   And differing discovery wording alone is not a conformance failure or evidence of staleness
   And canonical source metadata and provenance remain distinct from local labels
 
@@ -336,8 +336,8 @@ Scenario: Consume externally maintained knowledge without embedded OKF provenanc
 
 Scenario: Return attributed knowledge and retrieval provenance
   Given an authorized source provides available authorship and relevant provenance
-  When the consumer returns the retrieved asset or excerpt
-  Then it associates the result with its canonical asset identity, base, source and retrieved location as permitted
+  When the consumer returns the retrieved unit or excerpt
+  Then it associates the result with its canonical unit identity, base, source and retrieved location as permitted
   And it includes the available claimed authorship and observed revision or reference context when known
   And it distinguishes source claims, verification evidence and the client's own observations
   And it does not expose credentials or restricted source details
@@ -351,7 +351,7 @@ Scenario: Return knowledge when source authorship is unavailable
   And missing optional authorship alone is not a structural conformance failure
 
 Scenario: Preserve separate attribution when synthesizing knowledge
-  Given a consumer uses multiple retrieved assets with different authorship or provenance
+  Given a consumer uses multiple retrieved units with different authorship or provenance
   When it returns a combined explanation
   Then it preserves attribution to the relevant sources
   And distinguishes its synthesis from source claims or excerpts
@@ -371,14 +371,14 @@ Scenario: Respect available OKF lifecycle and verification evidence
   And it does not invent missing review evidence or a freshness date
 
 Scenario: Preserve logical identity independently of a revision
-  Given an ordinary revision to a maintained knowledge asset preserves its logical identity
+  Given an ordinary revision to a maintained knowledge unit preserves its logical identity
   And relevant source revision evidence is available
   When a consumer retrieves the revised source
-  Then the same asset UUID identifies the asset
+  Then the same unit UUID identifies the unit
   And available revision evidence distinguishes the representation observed
 
 Scenario: Interpret metadata without imposing universal policy
-  Given an asset carries a defined optional maturity or authority attribute
+  Given an unit carries a defined optional maturity or authority attribute
   When a consumer evaluates it for a particular objective
   Then the attribute meaning is available for contextual interpretation
   And an exploratory idea is not represented as an enforced requirement
@@ -396,7 +396,7 @@ Scenario: Validate maintained declarative artifacts
 
 Scenario: Distinguish native conformance from Formula conformance
   Given an embedded document passes native OKF validation
-  And it lacks the required Formula asset identity
+  And it lacks the required managed source identity
   When applicable Formula validation runs
   Then native OKF conformance and Formula contract failure are reported separately
   And the overall result does not imply complete Formula conformance
@@ -444,8 +444,8 @@ Scenario Outline: Reject deterministically invalid records
   Examples:
     | violation |
     | a required schema constraint violation |
-    | duplicate catalog records for one asset UUID within an inspected base |
-    | competing canonical records for one asset UUID across inspected bases |
+    | duplicate catalog records for one unit UUID within an inspected base |
+    | competing canonical records for one unit UUID across inspected bases |
     | a deterministically broken required local reference |
 
 Scenario Outline: Enforce minimal artifact and catalog role contracts
@@ -465,16 +465,16 @@ Scenario Outline: Enforce minimal artifact and catalog role contracts
     | redirect |
 
 Scenario: Detect duplicate canonical identities across individual record files
-  Given two individual canonical records in an inspected catalog carry the same asset UUID
+  Given two individual canonical records in an inspected catalog carry the same unit UUID
   When deterministic catalog validation checks the records
   Then it reports duplicate canonical identity
   And different filenames or descriptors do not make the identities distinct
 
 Scenario Outline: Reject ambiguous catalog record roles within one base
-  Given two catalog records in one base carry the same asset UUID
+  Given two catalog records in one base carry the same unit UUID
   And their respective roles are <first> and <second>
   When applicable validation or consumption inspects those records
-  Then it reports ambiguity for that base and asset UUID
+  Then it reports ambiguity for that base and unit UUID
   And it does not choose one of the records by role, descriptor, filename or ordering
 
   Examples:
@@ -493,17 +493,17 @@ Scenario: Detect duplicate base registrations
   And a different readable descriptor does not make the registration unique
 
 Scenario: Validate identifiers and qualified address grammar
-  Given the adopted D014 identifier and address grammar
+  Given the adopted D014 and D027 identifier and address grammar
   When the validator checks bare IDs and qualified addresses
   Then well-formed values parse into their expected typed components
   And invalid descriptors, UUIDs, separators and segment orders are reported
   And syntax conformance does not imply resolution or authorization
 
-Scenario: Identify the same asset despite descriptor variation
-  Given an embedded OKF document and its catalog record carry the same asset UUID
+Scenario: Identify the same source despite descriptor variation
+  Given an accessible managed OKF source and the catalog entry source.id carry the same source UUID
   And their readable descriptors differ
-  When applicable validation compares their identities
-  Then they are recognized as the same logical identity
+  When applicable validation compares those source identities
+  Then they are recognized as the same source identity
   And a descriptor difference is distinguished from an identity mismatch
 
 Scenario: Reject a base locator that resolves to the wrong base
@@ -514,15 +514,58 @@ Scenario: Reject a base locator that resolves to the wrong base
   And that base is not accepted as the intended target
 
 Scenario: Detect a mismatched embedded identity
-  Given a catalog record locates an accessible embedded OKF concept
-  And the document carries a different asset UUID
-  When applicable validation compares the identities
+  Given a canonical entry locates an accessible managed OKF source
+  And its source.id UUID differs from the source x-formula-source-id UUID
+  When applicable validation compares the source identities
   Then the mismatch is reported
-  And the source is not accepted as the identified asset
+  And the source is not accepted as the identified source
+
+Scenario: Accept independent units within one managed source
+  Given two canonical catalog entries have distinct unit UUIDs
+  And each has a source relationship with the same managed source UUID and location
+  And each identifies a different intended section using source.selection
+  When applicable validation checks the entries and accessible source
+  Then each unit is independently identified
+  And both source.id values match the single managed source UUID
+  And no unit UUID is required to match the source UUID
+  And conformance does not establish that the selected sections were semantically verified
+
+Scenario: Refuse implicit unit ID fallback for a managed source
+  Given a canonical entry has a managed source relationship without source.id
+  When structural validation checks the entry
+  Then it reports a missing required managed source identity
+  And does not infer source identity from the unit ID
+
+Scenario: Permit native knowledge without Formula identity
+  Given a canonical entry has a native source relationship and a nonempty location
+  And no Formula source identity or OKF frontmatter is supplied
+  When applicable structural validation checks the entry
+  Then the absence of Formula source identity alone is not a failure
+  And no invented identity or source verification is reported
+
+Scenario Outline: Reject contradictory entry relationships
+  Given an entry has type <type>
+  And it contains a <forbidden> relationship
+  When structural validation checks the entry
+  Then the contradictory relationship is reported
+  And no ambiguous resolution is attempted
+
+  Examples:
+    | type      | forbidden |
+    | canonical | target    |
+    | reference | source    |
+    | redirect  | source    |
+
+Scenario: Preserve source and unit identities during shared source relocation
+  Given several canonical entries identify distinct units within one managed source
+  When a maintainer moves the source and updates all known affected source locations
+  Then the source UUID and each unit UUID are preserved
+  And all known accessible mappings in the validation scope resolve to the same source
+  And unresolved or conflicting mappings are reported rather than repaired automatically
 
 Scenario: Accept source-specific selector syntax without claiming resolution
-  Given a structurally conforming record has an optional human-readable selector
-  And the selector uses an unfamiliar source-specific convention
+  Given a structurally conforming record has an optional human-readable source.selection
+  And the selection uses an unfamiliar source-specific convention
   When deterministic structural validation checks the record
   Then unfamiliar selector syntax alone does not make the record nonconforming
   And validation does not claim that the selected portion has been resolved or verified
@@ -539,7 +582,7 @@ Scenario: Accept unknown custom metadata without a vocabulary
 Scenario: Accept an embedded concept without optional provenance families
   Given an embedded OKF concept and catalog record satisfy their required contracts
   And the native optional provenance, verification and freshness families are absent
-  When applicable contract validation checks the asset
+  When applicable contract validation checks the unit
   Then missing optional fields alone are not a conformance failure
   And the absence does not certify the source's verification, provenance or currency
 
@@ -570,7 +613,7 @@ Scenario: Exclude unreviewed feedback from maintained grounding
 
 ## Test strategy
 
-Use small synthetic or personal, non-proprietary fixtures: one standalone base; two or more bases with contrasting domains; one canonical shared asset; a contextual knowledge unit; a deliberately moved asset; a broken reference; invalid schemas; duplicate catalog record UUIDs and competing canonical claims; optional unfamiliar metadata; a feedback issue containing an unreviewed claim. Prefer reproducible validation and realistic behavioral evaluations over elaborate infrastructure.
+Use small synthetic or personal, non-proprietary fixtures: one standalone base; two or more bases with contrasting domains; one canonical shared unit; a contextual knowledge unit; a deliberately moved unit; a broken reference; invalid schemas; duplicate catalog record UUIDs and competing canonical claims; optional unfamiliar metadata; a feedback issue containing an unreviewed claim. Prefer reproducible validation and realistic behavioral evaluations over elaborate infrastructure.
 
 Test D026 access boundaries with harmless synthetic locators and observable no-fetch assertions, including denied fallback, conflicting maps, explicit registry membership policy, copied identity claims and returned attribution. Evaluate prompt-injection behavior separately; passing a structural check or a scripted fixture is not evidence of complete security.
 

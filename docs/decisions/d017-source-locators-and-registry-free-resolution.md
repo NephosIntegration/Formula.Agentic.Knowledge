@@ -2,23 +2,23 @@
 type: Architecture Decision
 title: "D017 — Source locators and registry-free reference resolution"
 description: "Use native source locators and optional direct base locations without requiring a registry."
-x-formula-asset-id: d017-source-locators-and-registry-free-resolution.7487f794-1b20-4031-9e2e-df0f58bfd2a0
+x-formula-source-id: d017-source-locators-and-registry-free-resolution-source.0bfe22d6-a3de-4216-ad9f-3a7467eb0b63
 status: draft
 ---
 
 # D017 — Source locators and registry-free reference resolution
 
-**Status:** Founder agreed to optional direct locations and local/external source locator distinction; effective upon approved merge. Founder-required security boundary recorded in D026; local anchors and resolution policy established for specification. Exact field shapes, supported locator forms and enforcement mechanisms remain design questions.
+**Status:** Founder agreed to optional direct locations and local/external source locator distinction; effective upon approved merge. Founder-required security boundary recorded in D026; local anchors and resolution policy established for specification. D027 adopts nested source/target shapes. Supported locator forms and enforcement mechanisms remain design questions.
 
 **Related:** [D009](../02-discovery-and-decisions.md), [D013](d013-catalog-centered-knowledge-base.md), [D014](d014-document-owned-identity.md), [D015](d015-catalog-record-roles-and-relocation.md), [D016](d016-discovery-and-resolution-scope.md), [MVP-01, MVP-02, MVP-04, MVP-07](../04-mvp-requirements.md).
 
 ## Context and alternatives
 
-A qualified address identifies a base/catalog and logical asset, but does not establish where the base or underlying representation can be retrieved. Requiring a registry for all cross-base references would undermine standalone operation. Using only a location would conflate identity and placement. Embedding mandatory duplicate locators in all cross-base references risks unnecessary maintenance and stale copies.
+A qualified address identifies a base/catalog and logical unit, but does not establish where the base or underlying representation can be retrieved. Requiring a registry for all cross-base references would undermine standalone operation. Using only a location would conflate identity and placement. Embedding mandatory duplicate locators in all cross-base references risks unnecessary maintenance and stale copies.
 
 ## Decision
 
-Support optional direct base location information for a qualified reference or redirect. A known base context, a registry entry, or a supplied direct location can provide the physical base/manifest locator; a registry is not required for federation. Verify the identity of the retrieved base against the requested base UUID, and the identity of the selected catalog record against the requested asset UUID; when an embedded OKF representation is accessible, compare its asset UUID too. A direct locator or registry hint is not an identity proof, an access grant, or permission to broaden discovery.
+Support optional direct base location information for a qualified reference or redirect. A known base context, a registry entry, or a supplied direct location can provide the physical base/manifest locator; a registry is not required for federation. Verify the identity of the retrieved base against the requested base UUID, and the identity of the selected catalog record against the requested unit UUID; when an embedded OKF representation is accessible, compare its unit UUID too. A direct locator or registry hint is not an identity proof, an access grant, or permission to broaden discovery.
 
 Keep two locator responsibilities distinct:
 
@@ -30,15 +30,17 @@ A relative path must have a documented anchor to be deterministic. The local-fir
 Illustrative cross-base reference (field names are not yet schema):
 
 ```yaml
-target: base.general-principles.23b6bc6e-16fd-4d7c-8613-6b22372b6601/asset.pep.550e8400-e29b-41d4-a716-446655440000
-base_location: ../general-principles/knowledge.yml
+target:
+  address: base.general-principles.23b6bc6e-16fd-4d7c-8613-6b22372b6601/unit.pep.550e8400-e29b-41d4-a716-446655440000
+  base:
+    location: ../general-principles/knowledge.yml
 ```
 
-The target identifies the desired asset and base. The optional direct location identifies the manifest's placement. A canonical record for embedded knowledge may carry a path such as `docs/principles/pep.md`; an external source might instead carry a URL or a supported local/Git locator. Source identity, logical asset identity, revision and locator remain separate.
+The target identifies the desired unit and base. The optional direct location identifies the manifest's placement. A canonical record for embedded knowledge may carry a path such as `docs/principles/pep.md`; an external source might instead carry a URL or a supported local/Git locator. Source identity, logical unit identity, revision and locator remain separate.
 
 ## Resolution policy and security boundary
 
-Prefer an already established permitted base context, then the applicable selected registry entry, then an independently permitted direct hint. A base-qualified address may recover from a stale/unavailable registry route through a direct locator only when permitted under [D026](d026-consumer-security-and-provenance.md): authorize the base and destination before retrieval, verify the expected identities afterward, and report the stale route and fallback. Denial or explicit exclusion is not staleness and must not be circumvented. A registry-qualified address respects the specified registry; do not silently substitute another or claim registry verification without that registry. Report demonstrably conflicting usable mappings or competing canonical claims rather than invent authority. Follow reference and redirect chains only for the same asset UUID; track visited base/asset UUID pairs and report cycles. No arbitrary locator probing or discovery expansion.
+Prefer an already established permitted base context, then the applicable selected registry entry, then an independently permitted direct hint. A base-qualified address may recover from a stale/unavailable registry route through a direct locator only when permitted under [D026](d026-consumer-security-and-provenance.md): authorize the base and destination before retrieval, verify the expected identities afterward, and report the stale route and fallback. Denial or explicit exclusion is not staleness and must not be circumvented. A registry-qualified address respects the specified registry; do not silently substitute another or claim registry verification without that registry. Report demonstrably conflicting usable mappings or competing canonical claims rather than invent authority. Follow reference and redirect chains only for the same unit UUID; track visited base/unit UUID pairs and report cycles. No arbitrary locator probing or discovery expansion.
 
 For local files, relative source and direct base locations are anchored at the referencing base manifest directory; registry entry locations at the registry document directory. Embedded paths stay within their intended base/bundle; explicitly external locations require separate permitted access. The anchors follow the pilot convention; exact path normalization, transport forms and supported locator grammar remain OpenSpec design topics. Actual authorization for every local or remote hop is the consuming implementation's responsibility; copied UUIDs, hints and source authorship do not authenticate the destination.
 

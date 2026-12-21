@@ -1,7 +1,9 @@
-# Canonical record for a project knowledge concept; the ID matches its frontmatter.
-# Source paths are relative to knowledge.yml, not this record.
+# Canonical mapping of a knowledge unit to its source. Location is relative to the base manifest for local paths.
 id: d025-file-backed-collective-catalog.e4d88fc1-089a-43a2-9645-5fe42a090980
-role: canonical
-title: "D025 — Prefer a collective per-record file-backed catalog"
-description: "Prefer individual record files forming a collective catalog without a mandatory aggregate index."
-source: docs/decisions/d025-file-backed-collective-catalog.md
+type: canonical
+title: D025 — Prefer a collective per-record file-backed catalog
+description: Prefer individual record files forming a collective catalog without a mandatory aggregate index.
+source:
+  type: managed
+  id: d025-file-backed-collective-catalog-source.301e5f3d-c967-4ace-93e7-0c89d2aebeee
+  location: docs/decisions/d025-file-backed-collective-catalog.md

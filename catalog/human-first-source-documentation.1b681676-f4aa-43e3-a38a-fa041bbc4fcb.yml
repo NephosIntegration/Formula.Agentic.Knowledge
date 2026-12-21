@@ -1,8 +1,9 @@
-# One canonical catalog record in the file-backed feasibility catalog.
-# The asset ID must match the embedded concept; filename is navigation, not identity.
-# Source paths are relative to the directory containing knowledge.yml, not this record.
+# Canonical mapping of a knowledge unit to its source. Location is relative to the base manifest for local paths.
 id: human-first-source-documentation.1b681676-f4aa-43e3-a38a-fa041bbc4fcb
-role: canonical
+type: canonical
 title: Human-first source documentation standard (ENG-DOC-01)
-description: "Required teaching-oriented source documentation and human maintainability review."
-source: docs/engineering/source-documentation.md
+description: Required teaching-oriented source documentation and human maintainability review.
+source:
+  type: managed
+  id: human-first-source-documentation-source.26482730-8433-41b2-853f-366984aa26ec
+  location: docs/engineering/source-documentation.md

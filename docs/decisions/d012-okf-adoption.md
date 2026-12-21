@@ -2,7 +2,7 @@
 type: Architecture Decision
 title: "D012 — Adopt Open Knowledge Format as the initial internal knowledge representation"
 description: "Adopt OKF for internal knowledge representations without equating it with the Formula framework."
-x-formula-asset-id: d012-okf-adoption.519c4d37-c9b6-41d9-a54d-084d73309abd
+x-formula-source-id: d012-okf-adoption-source.1cad9af0-976c-4487-b72b-31454d0a9cc5
 status: draft
 ---
 
@@ -14,7 +14,7 @@ status: draft
 
 ## Context and drivers
 
-Independent discovery established a domain-neutral, service-optional knowledge framework with catalogs, optional registries, logical asset identities, provenance, deliberate adoption and deterministic validation. Subsequent research identified substantial overlap with Open Knowledge Format (OKF), an external standard for representing knowledge in human- and agent-readable Markdown with YAML frontmatter.
+Independent discovery established a domain-neutral, service-optional knowledge framework with catalogs, optional registries, logical unit identities, provenance, deliberate adoption and deterministic validation. Subsequent research identified substantial overlap with Open Knowledge Format (OKF), an external standard for representing knowledge in human- and agent-readable Markdown with YAML frontmatter.
 
 The founder confirmed that Formula.Agentic.Knowledge should adopt OKF for internally authored or ingested knowledge, while keeping the catalog capable of referencing external canonical knowledge that does not conform to OKF. The founder also agreed to dogfood OKF for suitable knowledge-bearing project documents.
 
@@ -25,7 +25,7 @@ PEP favors reusing an appropriate existing standard instead of creating an unnec
 | Option | Benefits | Costs / risks |
 |---|---|---|
 | Define a wholly independent knowledge document format | Full design control | Duplicate an existing standard and associated tooling; interoperability burden |
-| Adopt OKF as the entire framework and eliminate the independent catalog | Minimal initial conventions | Does not establish Formula's required federated discovery, external canonical references and stable asset identity contracts |
+| Adopt OKF as the entire framework and eliminate the independent catalog | Minimal initial conventions | Does not establish Formula's required federated discovery, external canonical references and stable unit identity contracts |
 | Adopt OKF as an internal representation within Formula's broader framework | Reuse a portable standard while preserving the established architectural boundaries | Requires careful fit-gap analysis, narrowly justified extensions and validation of their semantics |
 | Fork or vendor the OKF specification and tools as the maintained source of truth | Direct control over changes | Divergence and maintenance overhead; unnecessary coupling at this stage |
 

@@ -2,7 +2,7 @@
 type: Architecture Decision
 title: "D022 — Reuse OKF provenance and lifecycle; defer additional policy machinery"
 description: "Reuse native OKF provenance and lifecycle semantics and defer richer governance machinery."
-x-formula-asset-id: d022-reuse-okf-provenance-and-lifecycle.08ac9155-fde4-4108-9dc2-4a58e0fe2dbd
+x-formula-source-id: d022-reuse-okf-provenance-and-lifecycle-source.51e57884-9456-4fd3-b096-019707cbf634
 status: draft
 ---
 
@@ -24,14 +24,14 @@ OKF v0.3 already addresses several document-level needs. Reuse upstream semantic
 | Freshness | `stale_after` (§5.5) | Respect recorded freshness signals when present; absence is not proof of currency, stale is a prompt to recheck rather than proof of falsehood |
 | Detailed derivation, source drift, typed relationships | Limited/deferred in v0.3 (§5.1, §12.2) | Leave extensibility and optional vocabulary; no required implementation of these capabilities now |
 
-W3C PROV-DM distinguishes entities, activities, responsible agents, derivations and revision relationships. This is useful architectural guidance for preserving source, activity and actor evidence separately, and distinguishing evolving logical identity from particular versions. Do not adopt PROV serialization, RDF, ontologies or graph tooling in MVP. Formula's immutable asset UUID identifies the evolving logical asset; observed revision evidence (e.g. Git commit or source-provided version) can identify a particular representation when available.
+W3C PROV-DM distinguishes entities, activities, responsible agents, derivations and revision relationships. This is useful architectural guidance for preserving source, activity and actor evidence separately, and distinguishing evolving logical identity from particular versions. Do not adopt PROV serialization, RDF, ontologies or graph tooling in MVP. Formula's immutable unit UUID identifies the evolving logical unit; observed revision evidence (e.g. Git commit or source-provided version) can identify a particular representation when available.
 
 ## Decision direction
 
 - Preserve and reuse present native OKF metadata and semantics; optional upstream families remain optional rather than becoming mandatory Formula attributes. Avoid emitting fabricated creation times, actors, review events or freshness dates. Where a consumer claims OKF conformance, honor upstream consumer rules (including current trust-tier derivation); reuse tools where appropriate instead of duplicating the rules. Native metadata claims are not cryptographic proof, factual correctness, authorization or universal policy.
-- Keep adoption/curation separate from document lifecycle. OKF's default status or verification tier does not itself admit a candidate to a Formula catalog; a maintained asset may be a thought or draft relevant to an explicitly appropriate objective. Do not present draft, deprecated, stale, unverified or unknown-status content as indisputably current or authoritative. Distinguish absent evidence from evidence of failure.
-- Respect D019 for external sources: retain native evidence and allow optional catalog-side observations of adoption, attribution, dates, source version/revision or review, when known and useful. Distinguish what Formula's maintainer observed or did from what the source claims. Do not require an embedded OKF surrogate, standardized provenance record, timestamps or verification on every external asset.
-- D015 catalog redirects remain distinct from OKF document-level supersession. OKF §5.4 also suggests deprecated stubs at old document paths for moves; these may preserve native links where useful. Do not declare a forwarding stub another canonical asset or use a change of logical UUID as a relocation. No mandatory stub generation or migration service. A replacement may have a distinct identity.
+- Keep adoption/curation separate from document lifecycle. OKF's default status or verification tier does not itself admit a candidate to a Formula catalog; a maintained unit may be a thought or draft relevant to an explicitly appropriate objective. Do not present draft, deprecated, stale, unverified or unknown-status content as indisputably current or authoritative. Distinguish absent evidence from evidence of failure.
+- Respect D019 for external sources: retain native evidence and allow optional catalog-side observations of adoption, attribution, dates, source version/revision or review, when known and useful. Distinguish what Formula's maintainer observed or did from what the source claims. Do not require an embedded OKF surrogate, standardized provenance record, timestamps or verification on every external unit.
+- D015 catalog redirects remain distinct from OKF document-level supersession. OKF §5.4 also suggests deprecated stubs at old document paths for moves; these may preserve native links where useful. Do not declare a forwarding stub another canonical unit or use a change of logical UUID as a relocation. No mandatory stub generation or migration service. A replacement may have a distinct identity.
 - D020's optional base-advertised metadata vocabulary is the first extension seam for domain-specific maturity, authority, review conventions, applicability and additional provenance descriptions. Advertise meanings and recommended conventions when useful; do not require universal semantic enforcement or redefine existing OKF field semantics. The vocabulary cannot grant access or execution authority.
 
 ## Returned attribution

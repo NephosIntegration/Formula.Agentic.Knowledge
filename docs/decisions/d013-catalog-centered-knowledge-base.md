@@ -2,7 +2,7 @@
 type: Architecture Decision
 title: "D013 — A knowledge base is a catalog-centered collection, not an OKF bundle"
 description: "Separate the logical catalog-centered knowledge base from any optional OKF bundle."
-x-formula-asset-id: d013-catalog-centered-knowledge-base.629106b7-93be-48e6-8a80-f27f9b7bf1d3
+x-formula-source-id: d013-catalog-centered-knowledge-base-source.cbb4e08f-67d8-4da9-b2b2-44d3542b81ea
 status: draft
 ---
 
@@ -26,13 +26,13 @@ A knowledge base is a strategic scope of maintained knowledge, independent of wh
 
 ## Decision
 
-The catalog is the defining collection of knowledge assets within a base. Preserve the existing logical manifest and independent base identity; physical placement or combination of manifest and catalog remains a serialization decision.
+The catalog is the defining collection of knowledge units within a base. Preserve the existing logical manifest and independent base identity; physical placement or combination of manifest and catalog remains a serialization decision.
 
-- Every maintained asset in a base is discoverable through its Formula catalog, whether embedded locally or referenced externally.
-- Embedded knowledge documents use OKF in accordance with D012. Each intentionally adopted embedded asset has a catalog record or reference identifying that asset and its canonical representation.
+- Every maintained unit in a base is discoverable through its Formula catalog, whether embedded locally or referenced externally.
+- Embedded knowledge documents use OKF in accordance with D012. Each intentionally adopted embedded unit has a catalog record or reference identifying that unit and its canonical representation.
 - A base may consist entirely of catalog references to externally maintained sources, with its necessary base-identification metadata and no internal OKF documents or bundle.
-- A mixed base can catalog both embedded OKF and external native representations. External assets are not copied solely to belong to a base.
-- A base may optionally provide an OKF knowledge document describing the collection itself, analogous to a home page. If maintained as embedded knowledge it is cataloged like any other asset. It is not required for base validity, and does not replace the machine-readable base description or catalog. A direct discovery pointer to this document is a candidate design, not an established field.
+- A mixed base can catalog both embedded OKF and external native representations. External units are not copied solely to belong to a base.
+- A base may optionally provide an OKF knowledge document describing the collection itself, analogous to a home page. If maintained as embedded knowledge it is cataloged like any other unit. It is not required for base validity, and does not replace the machine-readable base description or catalog. A direct discovery pointer to this document is a candidate design, not an established field.
 - OKF-native indexes and navigation serve their upstream representation responsibilities. They are not a second authoritative Formula membership catalog. The exact mapping, metadata ownership and validation are subjects of feasibility work.
 
 ## Consequences

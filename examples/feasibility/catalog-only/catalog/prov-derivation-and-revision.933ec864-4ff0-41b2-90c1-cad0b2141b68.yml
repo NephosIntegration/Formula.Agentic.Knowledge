@@ -1,8 +1,9 @@
-# Canonical Formula identity mapping for native external knowledge; no OKF surrogate.
-# The selector is descriptive source-native context, not a Formula expression language.
+# Canonical mapping of a knowledge unit to its source. Location is relative to the base manifest for local paths.
 id: prov-derivation-and-revision.933ec864-4ff0-41b2-90c1-cad0b2141b68
-role: canonical
+type: canonical
 title: W3C PROV Model Primer — Derivation and Revision
 description: Explains derivation and revision concepts relevant to knowledge provenance.
-source: https://www.w3.org/TR/prov-primer/
-selector: "Section 2.6 — Derivation and Revision"
+source:
+  type: native
+  location: https://www.w3.org/TR/prov-primer/
+  selection: Section 2.6 — Derivation and Revision

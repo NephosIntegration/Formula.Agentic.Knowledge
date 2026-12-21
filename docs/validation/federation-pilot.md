@@ -1,5 +1,7 @@
 # Federation and relocation feasibility pilot
 
+> Historical evidence for the pre-D027 draft (shared unit/document identity and flat entry fields). For current contracts and reproducible results see [unit/source refactor](unit-source-refactor.md). The original results below are retained, not claims about the new draft.
+
 **Date:** 2026-12-20  
 **Status:** Observed local fixture evidence; not an implementation or conformance claim.
 

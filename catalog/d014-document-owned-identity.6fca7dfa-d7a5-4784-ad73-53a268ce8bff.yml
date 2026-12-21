@@ -1,7 +1,9 @@
-# Canonical record for a project knowledge concept; the ID matches its frontmatter.
-# Source paths are relative to knowledge.yml, not this record.
+# Canonical mapping of a knowledge unit to its source. Location is relative to the base manifest for local paths.
 id: d014-document-owned-identity.6fca7dfa-d7a5-4784-ad73-53a268ce8bff
-role: canonical
-title: "D014 — Shared asset identity across catalogs and documents"
-description: "Preserve logical asset UUID identity, readable identifiers and qualified address syntax."
-source: docs/decisions/d014-document-owned-identity.md
+type: canonical
+title: D014 — Stable identifiers and qualified addresses
+description: Preserve independent unit and source UUIDs, readable identifiers and qualified address syntax.
+source:
+  type: managed
+  id: d014-document-owned-identity-source.db2d0be4-06ff-4d3b-a798-10eae23c5f2a
+  location: docs/decisions/d014-document-owned-identity.md

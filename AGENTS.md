@@ -17,6 +17,8 @@ These repository-local instructions apply to work in Formula.Agentic.Knowledge. 
 
 ## Maintain durable artifacts
 
+- Use the [domain vocabulary](docs/domain-vocabulary.md) consistently in architecture, specs, code and examples. Follow the [logical data model and naming conventions](docs/logical-data-model.md); do not equate a source ID with a knowledge-unit ID or introduce implicit foreign key fallbacks.
+
 - Use the [engineering conventions](docs/engineering/README.md) for documentation ownership and TOGAF-inspired architecture/C4 views. Maintain DOT or Mermaid source, not hand-edited generated graphics.
 - Preserve stable requirement, decision and scenario references; link rather than duplicate. In the same reviewed change as any accepted behavioral decision, add/update its canonical requirements and Gherkin-style observable success and relevant failure/boundary scenarios, or identify existing coverage with stable references. Record any intentional gap or non-behavioral decision rationale; do not invent scenarios for editorial/philosophical changes.
 - Use OpenSpec for behavioral changes once installed; do not present candidate requirements as maintained specs or initialize it merely to edit docs.

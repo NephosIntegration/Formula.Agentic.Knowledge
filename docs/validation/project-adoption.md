@@ -1,5 +1,7 @@
 # Project documentation adoption — OKF dogfooding
 
+> Historical evidence for the pre-D027 draft (shared unit/document identity and flat entry fields). For current contracts and reproducible results see [unit/source refactor](unit-source-refactor.md). The original results below are retained, not claims about the new draft.
+
 **Status:** Observed feasibility evidence, not a release, formal schema conformance or implementation approval. Date: 2026-12-20.
 
 ## Inventory and scope

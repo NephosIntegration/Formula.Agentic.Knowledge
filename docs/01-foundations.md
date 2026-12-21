@@ -2,7 +2,7 @@
 type: Project Foundations
 title: "Foundations: vision, philosophy and design principles"
 description: "The project's vision, ecosystem, PEP, PIE and supporting principles."
-x-formula-asset-id: project-foundations.db5f8805-110c-48f1-868e-5a6135ccdb2a
+x-formula-source-id: project-foundations-source.b012f22e-5a18-4c34-a70d-7345b5509c42
 status: draft
 ---
 
@@ -77,7 +77,7 @@ These arise from the discussion; not all were explicitly adopted as formal named
 | Knowledge Mobility | Allow reorganizing, relocating and reclassifying knowledge without losing stable identity, provenance or meaningful relationships. |
 | Goal-Oriented Focus | Scope discovery to the knowledge bases relevant to an objective; progressively narrow from base metadata to catalog to actual knowledge. |
 | Descriptive Metadata, Contextual Interpretation | Make characteristics and vocabulary available without universally prescribing decision policy; authority is contextual, not execution permission. |
-| Canonical Integrity | Reference one maintained logical asset from multiple contexts instead of maintaining competing copies of its authoritative content. |
+| Canonical Integrity | Reference one maintained logical unit from multiple contexts instead of maintaining competing copies of its authoritative content. |
 | [KNP — Knowledge Normalization Principle](#knp--knowledge-normalization-principle) | Normalize authoritative knowledge and relationships; permit intentional, traceable descriptive redundancy and derived representations for discovery and consumption. |
 | Intentional Adoption | Creation, discovery or feedback is not automatic admission into maintained knowledge; curation and validation precede adoption. |
 | [Representation Independence](#representation-independence) | Preserve architectural independence when adopting external standards; keep knowledge identity and interpretation independent of storage, retrieval and publication media. |
@@ -113,13 +113,13 @@ This founder-endorsed supporting principle draws on relational data modeling and
 
 **Implications:**
 
-- Maintain a designated canonical asset and source mapping; reuse the asset UUID across catalogs instead of minting duplicate logical identities simply for membership.
-- Treat a base UUID plus asset UUID as the unique catalog-record identity (D015); separate source identity, location and contextual selection from membership and immutable identity. Reuse resolvable relationships rather than duplicating canonical content or physical locators where doing so is practical.
+- Maintain a designated canonical unit and source mapping; reuse the unit UUID across catalogs instead of minting duplicate logical identities simply for membership.
+- Treat a base UUID plus unit UUID as the unique catalog-record identity (D015); separate source identity, location and contextual selection from membership and immutable identity. Reuse resolvable relationships rather than duplicating canonical content or physical locators where doing so is practical.
 - Preserve referential integrity and expose conflicting claims rather than silently merging them. Authorization and attribution remain independent responsibilities (D026); a matching identifier or valid relationship establishes neither trust nor access.
 - Permit catalog/registry discovery descriptions, local annotations and traceable future caches, indexes and publications to differ appropriately from source content (D019/D020). Do not equate a collection-facing summary with a competing canonical claim; reconcile known stale source projections without automatic rewriting.
 - Use the simplest useful cardinalities and integrity constraints. Do not introduce surrogate record IDs, a normalized physical database schema, mandatory joins, a synchronization service, or an exhaustive metadata ontology merely to emulate relational design.
 
-See the [conceptual cardinality model](03-architecture.md#knowledge-normalization-and-conceptual-cardinalities) for the relational analogy. KNP explains existing D014/D015/D019 and MVP-01/MVP-04/MVP-05/MVP-06/MVP-07 boundaries, and informs the open internal-subunit review (O01/O03). It does not independently adopt new behavior; update the existing decisions and candidate Gherkin when that review is resolved.
+See the [conceptual cardinality model](03-architecture.md#knowledge-normalization-and-conceptual-cardinalities) for the relational analogy. KNP explains existing D014/D015/D019 and MVP-01/MVP-04/MVP-05/MVP-06/MVP-07 boundaries, and informs D027’s adopted unit/source identity distinction, explicit relationships and independently cataloged source selections.
 
 ## Explicit non-claims
 
