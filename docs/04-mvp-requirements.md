@@ -172,7 +172,7 @@ Scenario: Detect unresolved references rather than fabricate resolution
   And knowledge is not invented from the reference alone
 ```
 
-### MVP-06 — Contextual consumption (D003, D006, D016)
+### MVP-06 — Contextual consumption (D003, D006, D016, D018)
 
 ```gherkin
 Scenario: Interpret an independently identifiable unit in context
@@ -182,6 +182,20 @@ Scenario: Interpret an independently identifiable unit in context
   Then the consumer can retrieve necessary accessible and permitted context
   And preserves provenance and available revision information
   And does not infer unsupported claims from an isolated excerpt
+
+Scenario: Consume an asset with a source-specific selector
+  Given a catalog identifies an accessible external source and a human-readable selector
+  And the intended portion can be identified using the source's conventions
+  When a consumer retrieves the asset for a relevant objective
+  Then it identifies the intended portion and its necessary accessible context
+  And retains the canonical source and available revision evidence
+  And does not require a universal selector language
+
+Scenario: Report an unverified selector
+  Given a source selector is ambiguous, stale or unsupported by the consumer
+  When the consumer attempts to identify the intended portion
+  Then it reports that the portion could not be verified
+  And it does not invent a match or silently substitute unrelated material
 
 Scenario: Resolve a relevant dependency without expanding discovery
   Given a selected knowledge base catalogs an asset requiring context in another base
@@ -207,7 +221,7 @@ Scenario: Interpret metadata without imposing universal policy
   And metadata does not confer action authorization
 ```
 
-### MVP-07 — Deterministic conformance (D008, D009, D014, D017)
+### MVP-07 — Deterministic conformance (D008, D009, D014, D017, D018)
 
 ```gherkin
 Scenario: Validate maintained declarative artifacts
@@ -255,6 +269,13 @@ Scenario: Detect a mismatched embedded identity
   When applicable validation compares the identities
   Then the mismatch is reported
   And the source is not accepted as the identified asset
+
+Scenario: Accept source-specific selector syntax without claiming resolution
+  Given a structurally conforming record has an optional human-readable selector
+  And the selector uses an unfamiliar source-specific convention
+  When deterministic structural validation checks the record
+  Then unfamiliar selector syntax alone does not make the record nonconforming
+  And validation does not claim that the selected portion has been resolved or verified
 
 Scenario: Separate unverified sources from valid structure
   Given a structurally conforming record refers to an inaccessible external source
