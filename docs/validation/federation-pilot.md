@@ -41,11 +41,11 @@ Completed fixture exercise; temporary mutations removed.
 
 The original document and its canonical record are moved into a third, scratch-only base; the old canonical record is replaced with a redirect. The chain preserves the asset UUID and the actual document bytes. The test independently checks the alternative of retaining a membership reference in the old base. Wrong identity, unreachable locations, an explicitly excluded dependency, cycles, and duplicate record identities are reported rather than resolved by guessing. All mutations are confined to the temporary copy. A second run compared SHA-256 checksums of the original local fixture inputs before and after execution; no changes were detected.
 
-## Design finding requiring review (O02)
+## Design finding accepted by the founder (O02)
 
 A base-qualified address identifies the combination of a base UUID and an asset UUID. Allowing a redirect and a membership reference for the same asset UUID within a single base would make that address ambiguous, even though both roles may eventually lead to the same canonical record.
 
-**Proposed clarification, not an accepted decision:** allow at most one catalog record per asset UUID within a given base. When a canonical asset moves, replace its former entry with a redirect if the base no longer includes it, or a membership reference if the former base intentionally retains it. Both preserve the old qualified address. D015's wording about separate intentional membership needs reconciliation if accepted. This does not prevent the same asset from being referenced in multiple distinct bases. An alternative would introduce separate record identities or a role-qualified address; neither is needed for the observed use case.
+**Accepted clarification (see [D015](../decisions/d015-catalog-record-roles-and-relocation.md)):** allow at most one catalog record per asset UUID within a given base. When a canonical asset moves, replace its former entry with a redirect if the base no longer includes it, or a membership reference if the former base intentionally retains it. Both preserve the old qualified address. D015 and the candidate MVP requirements now reflect this decision. This does not prevent the same asset from being referenced in multiple distinct bases. An alternative would introduce separate record identities or a role-qualified address; neither is needed for the observed use case.
 
 The pilot detects duplicates as ambiguous rather than choosing a winner. It also demonstrates healthy cross-base relocation without conflating an unchanged asset UUID with a reference cycle (cycles are detected by base UUID plus asset UUID).
 
@@ -58,4 +58,4 @@ The pilot detects duplicates as ambiguous rather than choosing a winner. It also
 - The relocated document was byte-preserved, but native relative link repair and post-move OKF bundle validation were not exercised. The earlier OKF pilot report describes its own separate snapshot.
 - The observed checks inform candidate behavioral specifications, but do not prove all Gherkin scenarios or normative schema conformance.
 
-Review the O02 clarification, reconcile decision and Gherkin language if approved, then inventory project documentation for incremental OKF adoption. Do not convert native tool files or fixtures indiscriminately, and do not use this experiment as a production validator.
+The O02 uniqueness clarification is accepted and recorded in D015 and the Gherkin requirements; locator precedence and chain handling remain open. Next, inventory project documentation for incremental OKF adoption. Do not convert native tool files or fixtures indiscriminately, and do not use this experiment as a production validator.

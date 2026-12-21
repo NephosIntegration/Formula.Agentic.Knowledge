@@ -172,6 +172,17 @@ Scenario: Resolve an old canonical address through a relocation redirect
   Then the destination asset has the same UUID
   And the original redirect does not represent another canonical copy
   And it does not itself imply continued membership in the original base
+  And no separate membership reference for that UUID exists in the original catalog
+
+Scenario: Retain membership in the former base after canonical relocation
+  Given the canonical record for an asset has moved to another knowledge base
+  And the former base intentionally retains membership of that asset
+  And the relevant catalogs and source are accessible within permitted resolution scope
+  When the maintainer replaces the former canonical record with a membership reference
+  Then the former base has exactly one record for that asset UUID
+  And the asset remains discoverable as a member of the former base
+  And the former qualified address resolves to the same immutable asset UUID
+  And no separate redirect or competing canonical record is required in the former base
 
 Scenario: Reject a mismatched reference chain
   Given a reference or redirect resolves to a different asset UUID
@@ -282,7 +293,7 @@ Scenario: Interpret metadata without imposing universal policy
   And metadata does not confer action authorization
 ```
 
-### MVP-07 — Deterministic conformance (D008, D009, D014, D017, D018, D019, D020, D021, D022, D023, D025)
+### MVP-07 — Deterministic conformance (D008, D009, D014, D015, D017, D018, D019, D020, D021, D022, D023, D025)
 
 ```gherkin
 Scenario: Validate maintained declarative artifacts
@@ -326,7 +337,8 @@ Scenario Outline: Reject deterministically invalid records
   Examples:
     | violation |
     | a required schema constraint violation |
-    | a duplicate canonical identity within the inspected catalog scope |
+    | duplicate catalog records for one asset UUID within an inspected base |
+    | competing canonical records for one asset UUID across inspected bases |
     | a deterministically broken required local reference |
 
 Scenario Outline: Enforce minimal artifact and catalog role contracts
@@ -350,6 +362,22 @@ Scenario: Detect duplicate canonical identities across individual record files
   When deterministic catalog validation checks the records
   Then it reports duplicate canonical identity
   And different filenames or descriptors do not make the identities distinct
+
+Scenario Outline: Reject ambiguous catalog record roles within one base
+  Given two catalog records in one base carry the same asset UUID
+  And their respective roles are <first> and <second>
+  When applicable validation or consumption inspects those records
+  Then it reports ambiguity for that base and asset UUID
+  And it does not choose one of the records by role, descriptor, filename or ordering
+
+  Examples:
+    | first     | second    |
+    | canonical | canonical |
+    | canonical | reference |
+    | canonical | redirect  |
+    | reference | reference |
+    | reference | redirect  |
+    | redirect  | redirect  |
 
 Scenario: Detect duplicate base registrations
   Given a registry contains two entries carrying the same base UUID
@@ -435,7 +463,7 @@ Scenario: Exclude unreviewed feedback from maintained grounding
 
 ## Test strategy
 
-Use small synthetic or personal, non-proprietary fixtures: one standalone base; two or more bases with contrasting domains; one canonical shared asset; a contextual knowledge unit; a deliberately moved asset; a broken reference; invalid schemas; duplicate canonical identity; optional unfamiliar metadata; a feedback issue containing an unreviewed claim. Prefer reproducible validation and realistic behavioral evaluations over elaborate infrastructure.
+Use small synthetic or personal, non-proprietary fixtures: one standalone base; two or more bases with contrasting domains; one canonical shared asset; a contextual knowledge unit; a deliberately moved asset; a broken reference; invalid schemas; duplicate catalog record UUIDs and competing canonical claims; optional unfamiliar metadata; a feedback issue containing an unreviewed claim. Prefer reproducible validation and realistic behavioral evaluations over elaborate infrastructure.
 
 Measure deterministic validation separately from agent behavior. Agent workflow tests should assess discovery scope, evidence, context, proper resolution, truthful limitations, treatment of untrusted inputs, gap classifications and approval boundaries. Document failures; do not mark a behavior verified based only on instructions or a passing schema test. Cross-provider consistency is a future evaluation opportunity, not a claim established by the docs.
 

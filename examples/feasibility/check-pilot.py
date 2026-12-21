@@ -268,8 +268,8 @@ def exercise(root):
                    lambda: resolve(second, asset, root))
     (destination / "catalog" / "duplicate.yml").unlink()
     # A redirect and membership in the same base would also compete for
-    # one qualified address. This is evidence for a proposed design rule,
-    # not an already approved framework requirement.
+    # one qualified address. D015 now adopts this uniqueness rule; the
+    # fixture demonstrates the failure but is not a production validator.
     write_mapping(project.parent / "catalog" / "ambiguous-membership.yml", membership)
     expect_failure("redirect plus membership", "ambiguous duplicate record UUID",
                    lambda: resolve(second, asset, root))

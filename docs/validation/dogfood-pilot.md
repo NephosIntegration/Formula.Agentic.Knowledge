@@ -35,7 +35,7 @@ For the manual Formula-specific assertion, parse `knowledge.yml`, follow its `ca
 
 The chosen incremental bundle layout allows selected actual project documents to be OKF concepts while other documentation stays in its native form. The upstream validator tolerates that mixed layout with explicit warnings; the native scanner exposes the selected subset and separates unconverted files. The Formula ID extension is accepted by native validation but not enforced, and the scanner's own path-based `id` is not the Formula UUID. Formula must separately validate its logical identities and projections.
 
-This exercise does not establish finalized schema grammar, registry-assisted or registry-free federation, cross-base redirects, source-specific selectors, external verification, automatic synchronization, or production validator behavior. Next: a small catalog-only fixture with an external source, a registry/reference exercise that reuses a pilot asset, manual relocation/failure cases, and review of the draft schema field choices before OpenSpec. Preserve the two original document bodies; broader OKF conversion is a separate reviewed activity.
+This exercise does not establish finalized schema grammar, registry-assisted or registry-free federation, cross-base redirects, source-specific selectors, external verification, automatic synchronization, or production validator behavior. The subsequent [federation pilot](federation-pilot.md) covers initial catalog-only, registry/reference and relocation/failure exercises separately. Review of draft schema field choices remains necessary before OpenSpec. Preserve the two original document bodies; broader OKF conversion is a separate reviewed activity.
 
 ## Follow-up — Collective catalog layout
 

@@ -87,7 +87,7 @@ Behavioral decisions are traced to the authoritative [candidate MVP requirements
 | D012 | MVP-01: adopt embedded OKF and discover external native sources |
 | D013 | MVP-01: catalog-only, embedded and mixed bases |
 | D014 | MVP-04 and MVP-07: canonical identity reuse, identifier grammar and identity consistency |
-| D015 | MVP-04 and MVP-05: membership versus redirects, relocation, mismatches and cycles |
+| D015 | MVP-04, MVP-05 and MVP-07: membership versus redirects, relocation, per-base asset UUID uniqueness, mismatches and cycles |
 | D016 | MVP-02 and MVP-06: scoped discovery, context resolution and access limitations |
 | D017 | MVP-01, MVP-02, MVP-04 and MVP-07: local/external locators, registry-free resolution and identity checks |
 | D018 | MVP-06 and MVP-07: whole-source and source-specific selectors, contextual limitations and permissive validation |
