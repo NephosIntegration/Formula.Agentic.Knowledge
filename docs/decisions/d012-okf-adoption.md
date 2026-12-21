@@ -18,7 +18,7 @@ Independent discovery established a domain-neutral, service-optional knowledge f
 
 The founder confirmed that Formula.Agentic.Knowledge should adopt OKF for internally authored or ingested knowledge, while keeping the catalog capable of referencing external canonical knowledge that does not conform to OKF. The founder also agreed to dogfood OKF for suitable knowledge-bearing project documents.
 
-PEP favors reusing an appropriate existing standard instead of creating an unnecessarily competing representation. PIE favors human-readable knowledge, deliberate selection and transparent intent.
+PEP favors reusing an appropriate existing standard instead of creating an unnecessarily competing representation. PIE favors human-readable knowledge, deliberate selection and transparent intent. [Representation Independence](../01-foundations.md#representation-independence), endorsed by the founder after the dogfooding exercises, reinforces this decision: reuse OKF while keeping Formula's logical responsibilities distinct from the representation, without introducing speculative adapters.
 
 ## Alternatives
 

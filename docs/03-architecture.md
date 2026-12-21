@@ -14,6 +14,8 @@ status: draft
 
 Balance low operational burden, human readability, focused discovery, portability, stable references, independent knowledge management and collaboration. Preserve room for heterogeneous sources and future automated governance without building their infrastructure. A useful implementation must be possible on an ordinary workstation with static artifacts, reference agent skills and reusable scripts.
 
+[Representation Independence](01-foundations.md#representation-independence) distinguishes the framework's logical responsibilities from the formats and tools that realize them. OKF remains the selected internal document representation; preserving this boundary is not a requirement to build generic adapters or alternative internal formats in MVP.
+
 ## System context
 
 ```mermaid

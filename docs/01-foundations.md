@@ -68,7 +68,7 @@ The founder's reflection is the origin of this named principle in our project. T
 
 ## Supporting principles and design maxims
 
-These arise from the discussion; unlike PEP, they were not all explicitly adopted as formal named principles. Names and concise formulations below are synthesis proposals reflecting agreed architectural directions.
+These arise from the discussion; not all were explicitly adopted as formal named principles. Representation Independence was explicitly endorsed by the founder following the OKF adoption exercise. Other names and concise formulations below are synthesis proposals reflecting agreed architectural directions.
 
 | Principle | Meaning |
 |---|---|
@@ -79,11 +79,28 @@ These arise from the discussion; unlike PEP, they were not all explicitly adopte
 | Descriptive Metadata, Contextual Interpretation | Make characteristics and vocabulary available without universally prescribing decision policy; authority is contextual, not execution permission. |
 | Canonical Integrity | Reference one maintained logical asset from multiple contexts instead of maintaining competing copies of its authoritative content. |
 | Intentional Adoption | Creation, discovery or feedback is not automatic admission into maintained knowledge; curation and validation precede adoption. |
-| Presentation and Storage Independence | Knowledge identity and interpretation should survive changes in representation, storage, retrieval and publication media. |
+| [Representation Independence](#representation-independence) | Preserve architectural independence when adopting external standards; keep knowledge identity and interpretation independent of storage, retrieval and publication media. |
 | Deterministic Conformance | Reuse executable structural validation rather than trusting the LLM to invent or consistently apply checks. |
 | Individual-first, Collaboration-ready | Individuals are fundamental contributors; design to accommodate collaboration through existing tools before adding organizational infrastructure. |
 
 These reinforce other working design values: simplicity, human readability, provider independence, independent evolution, portability, evidence-driven development and progressive complexity.
+
+### Representation Independence
+
+> Adopt standards without surrendering architectural independence. Reuse their capabilities without unnecessarily coupling the fundamental responsibilities of our framework to their internal representations.
+
+This founder-endorsed supporting principle applies PEP to standards adoption and extends the earlier Presentation and Storage Independence maxim. A suitable standard should reduce invention and maintenance effort, not become the definition of the problem our framework solves. Respect the standard's native semantics where it is used; keep our own logical responsibilities and identity contracts distinct from its representation-specific details.
+
+**Rationale:** Standards, formats and tooling can evolve independently of the knowledge and responsibilities they help represent. Preserve the ability to adapt deliberately without requiring a wholesale redesign of the framework or needless duplication of an external specification.
+
+**Implications:**
+
+- Use OKF as the preferred internal knowledge representation, not as the definition of a knowledge base, catalog, registry, immutable identity or discovery scope. External canonical material may remain native to its own source ([D012](decisions/d012-okf-adoption.md), [D013](decisions/d013-catalog-centered-knowledge-base.md)).
+- Reuse applicable native tooling and document conventions rather than duplicating them; keep Formula-specific conformance checks distinct from native format checks ([D023](decisions/d023-layered-validation-and-versioned-contracts.md)).
+- Keep logical identity, membership, relationships and provenance meaningful across changes in format, storage, retrieval or presentation. A representation migration may still require deliberate conversion, link repair and validation; independence is not a guarantee of lossless conversion or automatic compatibility.
+- Under PEP, do not build speculative adapters, generalized provider layers or support for multiple internal formats until a concrete need warrants them. The selected representation can be an explicit MVP requirement without being an inseparable architectural dependency.
+
+This principle clarifies existing design boundaries rather than adding new MVP behavior. Existing candidate acceptance coverage includes MVP-01's *Discover a catalog-only knowledge base*, *Adopt embedded knowledge in the selected internal representation* and *Discover embedded and external knowledge through one catalog*, and MVP-05's relocation behavior. See [candidate MVP requirements](04-mvp-requirements.md).
 
 ## Explicit non-claims
 
