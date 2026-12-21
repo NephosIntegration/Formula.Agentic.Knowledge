@@ -19,7 +19,7 @@ A logical unit has an immutable UUID and may participate in multiple knowledge b
 | Alternative | Trade-off |
 |---|---|
 | Update all known references manually; no forwarding record | Simple but leaves stale external references unresolved and assumes all references are known |
-| Use indistinguishable references and redirects | Common mechanics but obscures whether the old base still intentionally includes an unit |
+| Use indistinguishable references and redirects | Common mechanics but obscures whether the old base still intentionally includes a unit |
 | Distinguish canonical, membership-reference and relocation-redirect roles | Preserves the meaning of a collection and supports static forwarding from a former canonical address |
 | Permit multiple record roles for one unit UUID within a base | Requires additional record identity, role-qualified addressing or precedence; makes existing base/unit addresses ambiguous |
 | Introduce a global identity resolver or migration service | May assist later at scale; unnecessary infrastructure and authority assumptions for MVP |
@@ -46,6 +46,17 @@ For a source move, preserve its source UUID and update all known affected canoni
 
 The UUID identified by a reference or redirect must remain the same along resolution; detect conflicting claims, loops, or unresolved/mismatched targets and report failures or inability to verify. A redirect does not grant access or override scope constraints; [D016](d016-discovery-and-resolution-scope.md) defines the distinction between discovery scope and targeted dependency resolution. No guarantee of resolution is possible if the old catalog/base is unavailable, a redirect has been removed, or the destination cannot be reached. A stable UUID alone is not a locator. No central service, reverse-reference index, automatic repair, or redirect cleanup is required for MVP.
 
+## Manual reference maintenance procedure
+
+For an authorized move, use the following human-maintained procedure; no migration service is assumed.
+
+1. Inventory the affected unit IDs, source IDs (where managed), selections, current locations/addresses, and known references, including optional manifest home/vocabulary relationships. Establish the permitted scope and preserve relevant provenance.
+2. Move the source, catalog entry or both as intended. Preserve identities for unchanged logical units and managed sources. For a shared source move, update all known affected source locations; for a catalog move, re-anchor relative source or target locations to the new declaring manifest. Maintain applicable native OKF indexes and links.
+3. If the canonical entry changes bases, replace the former canonical entry with a same-unit redirect or a membership reference according to whether the origin still includes that unit. Update known references directly where appropriate. Do not retain competing canonical entries.
+4. Validate the affected bases and known accessible references, including identity, source mappings, paths, selection context where interpretable, uniqueness and cycles. Record unavailable or out-of-scope references as unverified rather than promising global repair. Review changes together and preserve the prior state in version control until authorized adoption.
+
+The scratch [federation fixtures](../validation/manifest-dogfood.md) demonstrate several of these steps. They do not automatically move real repositories, repair native links, or audit all possible referencing bases.
+
 ## Follow-up
 
-The [federation pilot](../validation/federation-pilot.md) exercised cross-base relocation, old-address resolution using either replacement role, UUID mismatch, cycles and duplicate-record ambiguity. The founder accepted the one-record-per-base clarification after reviewing this evidence. Same-base moves, full conformance and broader resolution behavior still require validation. Define the minimal qualified-address resolution context, scope mechanics consistent with D016, redirect chain policy and handling of missing targets before freezing the record schema. The pilot is evidence for the exercised fixtures, not a production implementation or general conformance claim.
+The [federation pilot](../validation/federation-pilot.md) exercised cross-base relocation, old-address resolution using either replacement role, UUID mismatch, cycles and duplicate-record ambiguity. The founder accepted the one-record-per-base clarification after reviewing this evidence. The later [manifest dogfood](../validation/manifest-dogfood.md) also exercised a shared-source move and a persistent synthetic redirect. D016, D017 and D026 specify the architectural resolution/scope boundaries; production conformance and broader resolution behavior remain to be specified and tested. The pilot is evidence for the exercised fixtures, not a production implementation or general conformance claim.

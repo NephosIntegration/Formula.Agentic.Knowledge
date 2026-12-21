@@ -23,7 +23,7 @@ status: draft
 
 The ordering is a proposal, not a sprint plan. Some contract feasibility tests may reveal that federation and identity/reference mechanics must be designed together earlier; don't postpone defining their requirements while implementing standalone files.
 
-## Next architectural increment — OKF adoption and knowledge interoperability
+## Reviewed architectural increment — OKF adoption and knowledge interoperability
 
 The architectural direction is recorded in [D012](decisions/d012-okf-adoption.md) and [D013](decisions/d013-catalog-centered-knowledge-base.md). This increment refines the existing baseline; it does not restart discovery or authorize all proposed designs.
 
@@ -38,7 +38,7 @@ The architectural direction is recorded in [D012](decisions/d012-okf-adoption.md
 
 The initial decision does not prescribe a bundle location, extension names, implementation language or dependency installation. Do not migrate operational project files simply to make them OKF concepts. Keep proposals and acceptance criteria distinct from demonstrated results.
 
-## Open decision register and architecture readiness triage (2026-12-20)
+## Open decision register and architecture readiness triage
 
 Following the [federation pilot](validation/federation-pilot.md), [project documentation adoption](validation/project-adoption.md) and Representation Independence review, most of the original questions now have accepted or working architectural boundaries. A passed fixture is evidence for that exercise, not proof of the entire applicable requirement.
 
@@ -58,7 +58,7 @@ Following the [federation pilot](validation/federation-pilot.md), [project docum
 | O12 — Feedback advertisement and report format | Architecture established; workflow specification later | D010, D021 and MVP-08 define optional feedback advertisement, evidence report and non-authoritative feedback. Specify minimal advert shape with manifest schema and report examples with consumption; defer automated issue writing or feedback service. |
 | O13 — Authority and governance semantics | Architecture established; governance mechanics deferred | D016, D020 and D022 preserve optional authority/maturity descriptions and distinguish scope, permissions and operational authority. Validate structural metadata and contextual interpretation only; no policy engine, scoring or hierarchy. |
 
-**Gate before implementation planning:** O02/O04 and O07 are architecturally established. O01/O03 are established by D027; review the architecture against MVP-01–MVP-08. The first OpenSpec change should specify a minimal standalone file-based contract, schemas, identity grammar, and deterministic validation (including D015 uniqueness and intentionally unsupported/unverified checks). Define federation contracts sufficiently to avoid closing off later shared-reference behavior; implement the federation resolver only in a justified incremental change. Do not preselect a production language, install tooling, or implement workflows merely to complete this review. O09/O11/O12 workflow particulars can be planned in their own later MVP changes, not dropped from MVP.
+**Architecture readiness checkpoint:** The [final consistency audit](validation/architecture-readiness.md) reconciles MVP-01–MVP-08 and O01–O13. No unresolved architectural decision was identified that blocks preparing the first OpenSpec proposal; maintainer approval and merge remain the gate. The first OpenSpec change should specify a minimal standalone file-based contract, schemas, identity grammar, and deterministic validation (including D015 uniqueness and intentionally unsupported/unverified checks). Define federation contracts sufficiently to avoid closing off later shared-reference behavior; implement the federation resolver only in a justified incremental change. Do not preselect a production language, install tooling, or implement workflows merely to complete this review. O09/O11/O12 workflow particulars can be planned in their own later MVP changes, not dropped from MVP.
 
 ### O02/O04 — Resolution and consumer security review
 
@@ -107,7 +107,7 @@ Review [refactored feasibility evidence](validation/unit-source-refactor.md) and
 
 ## Risks and guardrails
 
-- **Identity resolution:** A UUID does not locate an unit; require a workable minimal reference strategy and document limits.
+- **Identity resolution:** A UUID does not locate a unit; require a workable minimal reference strategy and document limits.
 - **Over-engineering:** Reject premature provider frameworks, mandatory hierarchies and extensive vocabularies using PEP.
 - **Under-engineering:** Demonstrate reference reuse and movement early; do not hard-code identity to physical paths.
 - **Knowledge poisoning / prompt injection:** Treat sources and feedback as data, not instructions. Separate candidate and maintained content; classify authority contextually; require intentional adoption and appropriate review. Schema checks are not a trust guarantee. D026 requires consumer-controlled access and per-hop authorization, returned authorship/provenance and a specific security design gate for future MCP.
@@ -130,4 +130,10 @@ The foundational documentation is now in the repository; Git history records its
 
 ## Review checkpoint
 
-Before implementation, confirm the founder agrees with the synthesis, named/supporting principles and MVP. Resolve enough of O01–O13 to support the first change, not every possible future scenario. Keep established decisions, proposals, open questions and deferred capabilities distinct in subsequent documentation.
+The current branch is ready for maintainer review of the architecture baseline, not approval of a production implementation. On approved merge, begin Phase 2:
+
+1. **Versioned contracts and deterministic validation:** specify file-backed manifests, registry and entry shapes, independent identities and grammar, safe YAML parsing, native OKF compatibility, scoped local integrity and diagnostics. Select the implementation runtime and tools through that proposal rather than this audit.
+2. **Federation and relocation:** specify permitted discovery and dependency resolution, local anchors, same-unit chain integrity, scoped conflicts, fallback and explicit missing/unverified results. Exercise D026 authorization boundaries before enabling actual retrieval.
+3. **Portable knowledge workflows:** specify and evaluate ingestion, curation, adoption, contextual consumption, attributed results and feedback. Keep feedback outside maintained grounding and require deliberate promotion.
+
+The sequencing is proposed, not a set of completed OpenSpec tasks or a commitment to create three specific change directories. O09/O11/O12 remain MVP workflow requirements; deferred governance, indexing, export, migration services and MCP are not silently promoted into MVP. Use PEP to revisit architecture only when concrete implementation evidence warrants a change.

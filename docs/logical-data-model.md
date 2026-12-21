@@ -11,7 +11,7 @@ status: draft
 
 **Status:** Founder-approved draft direction, pending branch review; not a released schema. The pilot uses `0.2-draft`, distinct from native OKF v0.3.
 
-Read the [domain vocabulary](domain-vocabulary.md) first. [D027](decisions/d027-unit-source-identity-and-vocabulary.md) owns the rationale. [MVP-01, MVP-04–MVP-07](04-mvp-requirements.md) own observable acceptance behavior.
+Read the [domain vocabulary](domain-vocabulary.md) first. [D027](decisions/d027-unit-source-identity-and-vocabulary.md) owns the rationale. [MVP-01–MVP-08](04-mvp-requirements.md) own observable acceptance behavior.
 
 ## Attribute naming
 
@@ -29,7 +29,7 @@ erDiagram
     CATALOG_ENTRY o|--o{ CATALOG_ENTRY : target_of
 ```
 
-A canonical entry has exactly one source relationship; reference/redirect entries have exactly one target relationship and no source. A knowledge unit has one designated canonical mapping; it can have other entries across bases. A source can contain many independently cataloged units, including a whole-source unit and selections. Selection belongs to the relationship. No SQL schema, global resolver, required parent unit, or graph engine is implied.
+A canonical entry has exactly one source relationship; reference/redirect entries have exactly one target relationship and no source. A maintained knowledge unit has one designated canonical mapping across the intended federation; a partial or inaccessible validation scope may not contain it. It can have other entries across bases. A source can contain many independently cataloged units, including a whole-source unit and selections. Selection belongs to the relationship. No SQL schema, global resolver, required parent unit, or graph engine is implied.
 
 ## Catalog entry
 
@@ -105,7 +105,7 @@ A native source has no Formula-required internal attributes. Record the locator 
 
 ## Manifest and registry
 
-D021 retains their independent IDs and minimum responsibilities. Base manifest: `contract_version`, `id`, `title`, `description`, `catalog` (locator); optional home, vocabulary, feedback and descriptive metadata as specified later. Registry: `contract_version`, `id`, `title`, `bases` (collection); each base descriptor has `id`, `title`, `description`, `location`; optional collection metadata. The optional draft shapes exercised by the [project manifest](../knowledge.yml) and [registry example](../examples/feasibility/registry.yml) are:
+D021 retains their independent IDs and minimum responsibilities. Base manifest: `contract_version`, `id`, `title`, `description`, `catalog` (locator); optional home, vocabulary, feedback and descriptive metadata as shown below. Registry: `contract_version`, `id`, `title`, `bases` (collection); each base descriptor has `id`, `title`, `description`, `location`; optional collection metadata. The optional draft shapes exercised by the [project manifest](../knowledge.yml) and [registry example](../examples/feasibility/registry.yml) are:
 
 | Attribute | Draft shape and meaning |
 |---|---|
@@ -124,4 +124,4 @@ An inline source type could explicitly carry content distinct from discovery des
 
 ## Dogfood
 
-Review [catalog](../catalog/), [foundations](01-foundations.md), [catalog-only external and reference examples](../examples/feasibility/catalog-only/catalog/), and [validation evidence](validation/unit-source-refactor.md).
+Review [catalog](../catalog/), [foundations](01-foundations.md), [catalog-only external and reference examples](../examples/feasibility/catalog-only/catalog/), and [validation evidence](validation/manifest-dogfood.md).

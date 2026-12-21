@@ -8,7 +8,7 @@ status: draft
 
 # D014 — Stable identifiers and qualified addresses
 
-**Status:** Founder approved the identity and addressing convention; refined by D027 during branch review, effective upon approved merge. The OKF extension is provisional relative to upstream standardization. Resolution, relocation and executable conformance remain open. Revise this contract deliberately if feasibility demonstrates a need.
+**Status:** Founder approved the identity and addressing convention; refined by D027 during branch review, effective upon approved merge. The OKF extension is provisional relative to upstream standardization. D015–D017 and D026 establish resolution and relocation direction; executable conformance remains open. Revise this contract deliberately if feasibility demonstrates a need.
 
 **Related:** [D004, D006, D011](../02-discovery-and-decisions.md), [D012](d012-okf-adoption.md), [D013](d013-catalog-centered-knowledge-base.md), [O01–O03](../05-roadmap.md).
 
@@ -24,11 +24,11 @@ Assign a knowledge unit identity on intentional adoption; its canonical catalog 
 
 A readable kebab-case descriptor, a literal period, and a standard hyphenated UUID/GUID (lowercase hexadecimal), e.g. `progressive-extensibility-principle.550e8400-e29b-41d4-a716-446655440000`. The UUID is the logical equality key, independent of base, path, title and revision. Use independently generated UUIDs; UUID generation version remains for review; the lexical grammar below is adopted. The UUID is immutable; the readable descriptor is non-authoritative and may evolve without minting a new unit identity. A consumer must not treat different descriptors with the same UUID as different units. A descriptor mismatch may be reported as stale metadata, distinct from a UUID mismatch. Descriptor update and reporting policy details remain for specification.
 
-A stable identifier alone cannot resolve a stale locator, prove authenticity, or express independently identifiable nested units. These are separate design questions.
+A stable identifier alone cannot resolve a stale locator, prove authenticity, or describe a selected portion of a source. D027 separates source identity and selection from unit identity.
 
 ### Adopted identifier and qualified address grammar
 
-The founder identified a separate need for a registry-scoped route to a cataloged unit. A qualified address comprises typed segments that identify a knowledge base and an unit, optionally preceded by a registry segment. The following is the adopted initial grammar:
+The founder identified a separate need for a registry-scoped route to a cataloged unit. A qualified address comprises typed segments that identify a knowledge base and a unit, optionally preceded by a registry segment. The following is the adopted initial grammar:
 
 ```text
 id              = descriptor "." uuid
@@ -37,7 +37,7 @@ registry-address = "registry." id "/" base-address
 qualified-address = base-address | registry-address
 ```
 
-Lexical constraints: descriptor matches `[a-z0-9]+(?:-[a-z0-9]+)*`; UUID is lowercase, canonical 8-4-4-4-12 hexadecimal text, parsed and validated as a UUID. The literal dot separates the entity kind, descriptor and UUID where applicable; the literal slash separates complete typed address segments. No spaces, empty segments, trailing separators, percent encoding, query strings or fragments in this initial grammar. The convention applies the same identifier construction to base, unit and managed source IDs; a registry remains optional, but an established registry has an independent identifier under [D021](d021-minimal-manifest-and-registry-contracts.md). A base address needs an explicit environment or registry context for resolution; a bare unit ID needs a known catalog context. Neither asserts global network dereferenceability. UUID equality applies to the corresponding entity identity; display descriptors are not equality keys. These are current architecture-level constraints, not a claim that a machine-readable schema, parser or resolver has been implemented.
+Lexical constraints: descriptor matches `[a-z0-9]+(?:-[a-z0-9]+)*`; UUID is lowercase, canonical 8-4-4-4-12 hexadecimal text, parsed and validated as a UUID. The literal dot separates the entity kind, descriptor and UUID where applicable; the literal slash separates complete typed address segments. No spaces, empty segments, trailing separators, percent encoding, query strings or fragments in this initial grammar. The convention applies the same identifier construction to base, unit, managed source and registry IDs; a registry remains optional, but an established registry has an independent identifier under [D021](d021-minimal-manifest-and-registry-contracts.md). A base address needs an explicit environment or registry context for resolution; a bare unit ID needs a known catalog context. Neither asserts global network dereferenceability. UUID equality applies to the corresponding entity identity; display descriptors are not equality keys. These are current architecture-level constraints, not a claim that a machine-readable schema, parser or resolver has been implemented.
 
 Illustrative base-qualified address:
 
@@ -45,7 +45,7 @@ Illustrative base-qualified address:
 base.formula-architecture.23b6bc6e-16fd-4d7c-8613-6b22372b6601/unit.progressive-extensibility-principle.550e8400-e29b-41d4-a716-446655440000
 ```
 
-This is a logical catalog address, not a physical file path or a newly registered URI scheme. The UUID of the unit remains its logical identity; the base component identifies the catalog to consult, rather than becoming part of the immutable unit ID. A base needs a stable identifier independently of its display name or physical location. A registry can discover the base and locate its manifest/catalog, while direct standalone access remains possible. Uniqueness of a base entry within a registry is required; global uniqueness of identifiers and global dereferenceability are distinct properties. A qualified address is not necessarily a network URL or a universal resolver. A relocation may change the qualified address while preserving the unit UUID; a membership address may refer to a canonical record in another base. Each base/unit UUID pair addresses at most one catalog record, irrespective of role (see [D015](d015-catalog-record-roles-and-relocation.md)). Registry discovery and identity details, canonical versus membership addresses, direct locators, and relocation/redirect semantics remain design questions. Do not require a registry for standalone use or introduce a service to resolve these references.
+This is a logical catalog address, not a physical file path or a newly registered URI scheme. The UUID of the unit remains its logical identity; the base component identifies the catalog to consult, rather than becoming part of the immutable unit ID. A base needs a stable identifier independently of its display name or physical location. A registry can discover the base and locate its manifest/catalog, while direct standalone access remains possible. Uniqueness of a base entry within a registry is required; global uniqueness of identifiers and global dereferenceability are distinct properties. A qualified address is not necessarily a network URL or a universal resolver. A relocation may change the qualified address while preserving the unit UUID; a membership address may refer to a canonical record in another base. Each base/unit UUID pair addresses at most one catalog record, irrespective of role (see [D015](d015-catalog-record-roles-and-relocation.md)). D015–D017, D021 and D026 establish the architectural boundaries for registry discovery, direct locators, membership addresses, relocation and authorized resolution; exact production mechanisms remain specification work. Do not require a registry for standalone use or introduce a service to resolve these references.
 
 ### Illustrative parsing and conformance examples
 

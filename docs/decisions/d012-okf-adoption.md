@@ -42,7 +42,7 @@ This is an architectural adoption decision, not approval of a final interchange 
 ## Consequences and follow-up
 
 - Reconcile OKF bundles, indexes and concepts with Formula knowledge bases, catalogs and registries. Avoid duplicated discovery metadata or competing sources of truth.
-- Resolve immutable logical identity and canonical reference syntax, including cross-base references and relocation. Evaluate OKF's documented deprecated-concept and `superseded_by` convention before creating a separate redirect mechanism; distinguish a move from substantive replacement. Respect scope and local bundle boundaries.
+- D014, D015, D017 and D027 establish stable unit/source identity, qualified references and relocation. D022 distinguishes native OKF document supersession from a Formula catalog redirect; both may be relevant to a move. Respect scope and local bundle boundaries.
 - Compare OKF provenance, trust, freshness and lifecycle semantics with Formula's requirements. Consider W3C SKOS and PROV as architectural references, not MVP dependencies; distinguish revision and source evidence from stable identity, applicability and execution permission.
 - Determine the minimum additional conformance checks. OKF conformance alone is not proof of all Formula requirements, factual truth or authorization.
 - Validate the selected approach with small representative fixtures and incremental dogfooding before broad conversion. Record the actual version or revision of OKF used in that work and test interoperability. A particular upstream release has not yet been pinned for implementation.

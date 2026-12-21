@@ -18,7 +18,7 @@ A person can maintain, intentionally adopt, discover, reference, reorganize and 
 
 The current scenario owners are MVP-01–MVP-08. The decision references in their headings associate the behavioral requirements with their architectural rationale. Stable descriptive scenario names identify individual acceptance cases. These requirements and scenarios are the working specification until OpenSpec is initialized; ADRs should link here rather than duplicate them.
 
-### MVP-01 — Standalone knowledge base (D001, D002, D009, D012, D013, D017, D021, D025)
+### MVP-01 — Standalone knowledge base (D001, D002, D009, D012, D013, D017, D021, D025, D027)
 
 ```gherkin
 Scenario: Discover knowledge in an independent base
@@ -38,7 +38,7 @@ Scenario: Discover knowledge from a catalog directory of individual records
   And multiple individual record files identify maintained units
   When a consumer discovers knowledge from the catalog
   Then it can consider the records as one logical collection
-  And no consolidated asset-list artifact is required
+  And no consolidated catalog-list artifact is required
 
 Scenario: Discover a catalog-only knowledge base
   Given a conforming base identifies its catalog
@@ -51,7 +51,8 @@ Scenario: Discover a catalog-only knowledge base
 Scenario: Adopt embedded knowledge in the selected internal representation
   Given a maintainer intends to adopt an internal knowledge document
   When applicable contract validation inspects the proposed document and catalog record
-  Then the embedded document conforms to the adopted OKF representation and Formula unit and managed source identity contract
+  Then the embedded document conforms to the adopted OKF representation and managed source identity contract
+  And its catalog entry separately conforms to the Formula unit identity contract
   And a nonconforming embedded document cannot be reported as conformant
   And an external native source is not rejected solely for lacking OKF frontmatter
 
@@ -96,7 +97,7 @@ Scenario: Select candidate units from catalog discovery metadata
   And it distinguishes candidate selection from source verification
 
 Scenario: Resolve a cross-base reference without a registry
-  Given a selected catalog references an unit in another base
+  Given a selected catalog references a unit in another base
   And an accessible direct base locator is supplied
   And no registry is configured
   When the consumer resolves that qualified reference
@@ -191,7 +192,7 @@ Scenario: Curate existing knowledge independently
   And changes require applicable validation and intentional adoption
 ```
 
-### MVP-04 — Shared knowledge (D004, D006, D011, D014, D015, D017)
+### MVP-04 — Shared knowledge (D004, D006, D011, D014, D015, D017, D027)
 
 ```gherkin
 Scenario: Reference existing canonical knowledge
@@ -206,6 +207,7 @@ Scenario: Resolve the designated representation through its source locator
   Given a canonical record identifies an accessible embedded document by a portable base-relative path
   When the consumer retrieves the representation
   Then the expected source is located
+  And the managed source UUID is checked against source.id, not the unit ID
   And logical identity remains independent of its location
 
 Scenario: Retrieve externally maintained knowledge through its native location
@@ -221,7 +223,7 @@ Scenario: Distinguish membership from relocation during discovery
   And redirect records alone do not establish current collection membership
 ```
 
-### MVP-05 — Knowledge reorganization (D004, D011, D014, D015, D022)
+### MVP-05 — Knowledge reorganization (D004, D011, D014, D015, D022, D027)
 
 ```gherkin
 Scenario: Move an unit through a documented manual procedure
@@ -233,7 +235,7 @@ Scenario: Move an unit through a documented manual procedure
   And no migration service or automated migration tool is required
 
 Scenario: Resolve an old canonical address through a relocation redirect
-  Given the canonical record for an unit has moved to another knowledge base
+  Given the canonical record for a unit has moved to another knowledge base
   And the original catalog contains a redirect to the new address
   And the relevant catalogs and source are accessible within permitted resolution scope
   When a consumer resolves a reference to the original canonical address
@@ -243,7 +245,7 @@ Scenario: Resolve an old canonical address through a relocation redirect
   And no separate membership reference for that UUID exists in the original catalog
 
 Scenario: Retain membership in the former base after canonical relocation
-  Given the canonical record for an unit has moved to another knowledge base
+  Given the canonical record for a unit has moved to another knowledge base
   And the former base intentionally retains membership of that unit
   And the relevant catalogs and source are accessible within permitted resolution scope
   When the maintainer replaces the former canonical record with a membership reference
@@ -265,13 +267,13 @@ Scenario: Detect a circular reference chain
   And the consumer does not repeat the cycle indefinitely
 
 Scenario: Detect unresolved references rather than fabricate resolution
-  Given an unit reference no longer resolves
+  Given a unit reference no longer resolves
   When applicable validation or consumption attempts resolution
   Then the failure or inability to verify is reported
   And knowledge is not invented from the reference alone
 ```
 
-### MVP-06 — Contextual consumption (D003, D006, D016, D018, D019, D020, D022, D026)
+### MVP-06 — Contextual consumption (D003, D006, D016, D018, D019, D020, D022, D026, D027)
 
 ```gherkin
 Scenario: Interpret an independently identifiable unit in context
@@ -297,7 +299,7 @@ Scenario: Report an unverified selector
   And it does not invent a match or silently substitute unrelated material
 
 Scenario: Resolve a relevant dependency without expanding discovery
-  Given a selected knowledge base catalogs an unit requiring context in another base
+  Given a selected knowledge base catalogs a unit requiring context in another base
   And that base is not selected for ordinary discovery
   And the identified material is relevant, accessible and not explicitly excluded
   When the consumer resolves the selected unit and its necessary dependencies
@@ -306,7 +308,7 @@ Scenario: Resolve a relevant dependency without expanding discovery
   And it does not treat the reference as action authorization
 
 Scenario: Report inaccessible or excluded context
-  Given an unit needs context that is inaccessible or explicitly excluded
+  Given a unit needs context that is inaccessible or explicitly excluded
   When a consumer evaluates the unit for the objective
   Then it respects the limitation
   And reports incomplete context without inventing the missing knowledge
@@ -392,14 +394,14 @@ Scenario: Preserve logical identity independently of a revision
   And available revision evidence distinguishes the representation observed
 
 Scenario: Interpret metadata without imposing universal policy
-  Given an unit carries a defined optional maturity or authority attribute
+  Given a unit carries a defined optional maturity or authority attribute
   When a consumer evaluates it for a particular objective
   Then the attribute meaning is available for contextual interpretation
   And an exploratory idea is not represented as an enforced requirement
   And metadata does not confer action authorization
 ```
 
-### MVP-07 — Deterministic conformance (D008, D009, D014, D015, D017, D018, D019, D020, D021, D022, D023, D025, D026)
+### MVP-07 — Deterministic conformance (D008, D009, D014, D015, D017, D018, D019, D020, D021, D022, D023, D025, D026, D027)
 
 ```gherkin
 Scenario: Validate maintained declarative artifacts
@@ -619,7 +621,7 @@ Scenario: Separate unverified sources from valid structure
   Then it reports that limitation without claiming factual or source validation
 ```
 
-### MVP-08 — Feedback without a service (D010)
+### MVP-08 — Feedback without a service (D010, D021)
 
 ```gherkin
 Scenario: Discover an existing feedback channel without submitting

@@ -8,7 +8,7 @@ status: draft
 
 # D021 — Minimal knowledge base manifest and optional registry contracts
 
-**Status:** Architectural minimum established under the founder's delegated direction; proposed for repository review and effective upon approved merge. Field names and serialized shapes below are illustrative, not a final schema.
+**Status:** Architectural minimum established under the founder's delegated direction; proposed for repository review and effective upon approved merge. The core and demonstrated optional fields follow the approved draft logical model, not a final production schema.
 
 **Related:** [D005, D009](../02-discovery-and-decisions.md), [D013](d013-catalog-centered-knowledge-base.md), [D014](d014-document-owned-identity.md), [D017](d017-source-locators-and-registry-free-resolution.md), [D019](d019-catalog-discovery-and-provenance-ownership.md), [D020](d020-minimal-core-and-extensible-vocabulary.md), [MVP-01, MVP-02 and MVP-07](../04-mvp-requirements.md).
 
@@ -54,6 +54,7 @@ Base UUIDs are unique within an individual registry's entries; the same base can
 Base manifest:
 
 ```yaml
+contract_version: "0.2-draft"
 id: general-principles.23b6bc6e-16fd-4d7c-8613-6b22372b6601
 title: General Principles
 description: Reusable principles for purposeful human and AI collaboration.
@@ -75,6 +76,7 @@ attributes:
 Registry:
 
 ```yaml
+contract_version: "0.2-draft"
 id: personal-knowledge.670e8400-e29b-41d4-a716-446655440000
 title: Personal Knowledge
 bases:
@@ -92,4 +94,4 @@ Registry membership describes discovery, not permission. [D026](d026-consumer-se
 
 ## Consequences and follow-up
 
-These are semantic minimums for structural validation; exact field names, data/locator types, serialization layout, versioning fields and relative anchors are separate contract design decisions. Validate required fields, UUID identity and registry uniqueness; permit optional/unknown descriptive attributes. Rich registry hierarchies, registry chaining, mandatory object ownership/governance and automated synchronization are deferred. Test standalone discovery, registry entry relevance without retrieving all catalogs, base identity verification and duplicate registration. No machine-readable schema, validation runtime or registry service has been implemented.
+These are semantic minimums for structural validation. The logical model establishes the draft names, shapes and version field; D017 establishes local anchors. Exact production constraints, locator normalization and compatibility policy remain contract specification work. Validate required fields, UUID identity and registry uniqueness; permit optional/unknown descriptive attributes. Rich registry hierarchies, registry chaining, mandatory object ownership/governance and automated synchronization are deferred. Test standalone discovery, registry entry relevance without retrieving all catalogs, base identity verification and duplicate registration. No machine-readable schema, validation runtime or registry service has been implemented.
