@@ -50,6 +50,8 @@ def check_project(root):
     seen_ids = set()
     seen_sources = Counter()
     source_uuids = {}
+    entries_by_id = {}
+    native_count = 0
     # Each OKF source owns one UUID. A source path is not its identity;
     # record this mapping only for this bounded, local project inventory.
     for path, metadata in concepts.items():
@@ -63,12 +65,21 @@ def check_project(root):
         require("target" not in record, f"{file.name}: canonical entry has a target")
         # The UUID is the immutable suffix of the unit ID. Source UUIDs
         # belong to a different entity and are independently generated.
+        require("id" in record, f"{file.name}: missing required knowledge unit ID")
         unit_uuid = UUID(record["id"].rsplit(".", 1)[1])
         require(unit_uuid not in seen_ids, f"{file.name}: duplicate unit UUID")
         seen_ids.add(unit_uuid)
+        entries_by_id[unit_uuid] = record
         relationship = record.get("source")
-        require(isinstance(relationship, dict) and relationship.get("type") == "managed",
-                f"{file.name}: expected a managed source relationship")
+        require(isinstance(relationship, dict) and relationship.get("type") in ("managed", "native"),
+                f"{file.name}: expected a managed or native source relationship")
+        # Native sources participate through the unit ID and locator, not a
+        # fabricated Formula source ID. Do not fetch external content here.
+        if relationship["type"] == "native":
+            require("id" not in relationship and relationship.get("location"),
+                    f"{file.name}: invalid native fixture relationship")
+            native_count += 1
+            continue
         require("id" in relationship, f"{file.name}: missing managed source ID")
         source_uuid = UUID(relationship["id"].rsplit(".", 1)[1])
         source = (root / relationship["location"]).resolve()
@@ -90,6 +101,30 @@ def check_project(root):
     require(not (seen_ids & set(source_uuids)), "pilot unit/source UUIDs must be independent")
     require(any(count > 1 for count in seen_sources.values()), "missing shared-source example")
 
+    # The populated project fixture intentionally exercises optional fields.
+    # Resolve advertised unit IDs through the existing catalog rather than
+    # treating the source ID or filename as an implicit foreign key.
+    for name, expected in (("home", "docs/knowledge-base-home.md"),
+                           ("vocabulary", "docs/metadata-vocabulary.md")):
+        relationship = manifest[name]
+        key = UUID(relationship["id"].rsplit(".", 1)[1])
+        require(key in entries_by_id, f"manifest {name}: unknown unit UUID")
+        require(entries_by_id[key]["source"]["location"] == expected,
+                f"manifest {name}: wrong project fixture document")
+    feedback = manifest["feedback"]
+    require(feedback["location"] == "https://github.com/NephosIntegration/Formula.Agentic.Knowledge/issues"
+            and bool(feedback["guidance"].strip()), "missing project feedback advertisement")
+    require(bool(manifest["attribution"]["organization"]) and bool(manifest["attributes"]),
+            "missing descriptive project attribution/attributes")
+    require(native_count > 0, "missing native project example")
+    feedback_example = root / "examples/feasibility/feedback-example.md"
+    require(feedback_example.is_file(), "missing unreviewed feedback fixture")
+    # Ensure the example is not adopted by this catalog. This does not
+    # establish that a real agent will ignore a malicious issue or passage.
+    require(all(row["source"]["location"] != str(feedback_example.relative_to(root))
+                for row in entries_by_id.values()), "unreviewed feedback was cataloged")
+    print("PASS populated home, vocabulary, feedback, attribution, attributes and native source")
+
     # The native OKF indexes are human-facing directory navigation, not a
     # competing Formula catalog. Check their simple Markdown link convention
     # here rather than inventing a general Markdown index parser.
@@ -105,7 +140,7 @@ def check_project(root):
         require(len(re.findall(r"\]\(" + re.escape(relative) + r"\)", root_index)) == 1,
                 f"root index: missing or duplicate directory {relative}")
     print(f"PASS {len(concepts)} embedded sources, {len(seen_ids)} distinct unit UUIDs, "
-          f"{len(source_uuids)} source UUIDs, shared source and matching native indexes")
+          f"{len(source_uuids)} source UUIDs, {native_count} native entries, shared source and matching native indexes")
 
 
 if __name__ == "__main__":

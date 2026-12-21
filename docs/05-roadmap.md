@@ -86,7 +86,7 @@ D019, D020, architecture and candidate Gherkin now distinguish valid collection-
 
 Founder approved [D027](decisions/d027-unit-source-identity-and-vocabulary.md), the [domain vocabulary](domain-vocabulary.md), and [logical data model](logical-data-model.md). The earlier implicit self-reference or containing-unit alternative was rejected. Unit IDs remain unchanged; managed sources receive separate source UUIDs; explicit nested source/target relationships and source selection support independently identified units within a single managed or native source. The draft qualified address uses `unit.` rather than `asset.`. D015's uniqueness, D019's tailored discovery descriptions and D026's security boundaries are unchanged. The dogfood example catalogs PEP and KNP individually in the existing foundations document.
 
-Review [refactored feasibility evidence](validation/unit-source-refactor.md) and the updated candidate scenarios. No production validator, resolver, selector language, migration utility, separate source catalog or inline content is introduced. Reconsider shared locator descriptors only when maintenance warrants it. OpenSpec remains the next specification gate.
+Review [refactored feasibility evidence](validation/unit-source-refactor.md) and [expanded base-manifest dogfooding](validation/manifest-dogfood.md) and the updated candidate scenarios. No production validator, resolver, selector language, migration utility, separate source catalog or inline content is introduced. Reconsider shared locator descriptors only when maintenance warrants it. OpenSpec remains the next specification gate.
 
 ## Deferred possibilities (not a backlog commitment)
 

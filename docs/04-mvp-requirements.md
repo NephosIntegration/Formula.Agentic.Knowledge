@@ -64,6 +64,20 @@ Scenario: Discover embedded and external knowledge through one catalog
   And an optional embedded collection home document is cataloged if maintained as knowledge
 ```
 
+```gherkin
+Scenario: Discover a base home and metadata vocabulary by catalog identity
+  Given a base manifest advertises optional home and vocabulary unit IDs
+  When a consumer inspects the base for context
+  Then it can locate both through the declaring catalog without a duplicate source locator
+  And retrieval remains subject to the consumer's permission boundary
+
+Scenario: Omit optional manifest advertisements
+  Given a base satisfies its required manifest and catalog contracts
+  And home, vocabulary, feedback, attribution and attributes are omitted
+  When applicable validation checks the base
+  Then omission alone does not cause failure
+```
+
 ### MVP-02 — Goal-oriented federation (D005, D016, D017, D019, D021, D026)
 
 ```gherkin
@@ -570,6 +584,19 @@ Scenario: Accept source-specific selector syntax without claiming resolution
   Then unfamiliar selector syntax alone does not make the record nonconforming
   And validation does not claim that the selected portion has been resolved or verified
 
+Scenario: Detect missing advertised home or vocabulary unit
+  Given a manifest advertises a home or vocabulary unit ID
+  And that ID does not resolve within the declaring catalog
+  When applicable validation checks the advertised relationship
+  Then it reports the unresolved unit
+  And does not fabricate content or infer a replacement
+
+Scenario: Reject a catalog entry without the knowledge unit identity
+  Given a canonical, reference or redirect entry lacks its own id
+  When applicable structural validation checks the entry
+  Then it reports the required unit identity is missing
+  And does not infer it from the filename, source ID or target address
+
 Scenario: Accept unknown custom metadata without a vocabulary
   Given a base and catalog record satisfy the required core contract
   And the record carries custom attributes not standardized by Formula
@@ -595,6 +622,12 @@ Scenario: Separate unverified sources from valid structure
 ### MVP-08 — Feedback without a service (D010)
 
 ```gherkin
+Scenario: Discover an existing feedback channel without submitting
+  Given a base manifest advertises a feedback location and guidance
+  When a consumer prepares an evidence-based gap report
+  Then it can identify the intended channel and guidance
+  And does not automatically submit or include unreviewed feedback as maintained knowledge
+
 Scenario: Identify and communicate a potential knowledge gap
   Given a consumer has inspected a defined scope
   When it identifies a missing record, inaccessible source or evidenced inconsistency

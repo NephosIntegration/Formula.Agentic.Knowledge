@@ -58,7 +58,18 @@ id: general-principles.23b6bc6e-16fd-4d7c-8613-6b22372b6601
 title: General Principles
 description: Reusable principles for purposeful human and AI collaboration.
 catalog: catalog/
-# Optional: home, vocabulary, feedback, attributes, attribution
+# Optional: explicit relationships to local cataloged knowledge units
+home:
+  id: collection-home.550e8400-e29b-41d4-a716-446655440001
+vocabulary:
+  id: collection-vocabulary.550e8400-e29b-41d4-a716-446655440002
+feedback:
+  location: https://example.org/issues
+  guidance: Describe the concern, evidence and limitations; do not include secrets.
+attribution:
+  organization: Example maintainer
+attributes:
+  purpose: project-knowledge
 ```
 
 Registry:
@@ -72,6 +83,8 @@ bases:
     description: Reusable principles for purposeful human and AI collaboration.
     location: ../general-principles/knowledge.yml
 ```
+
+The [logical data model](../logical-data-model.md#manifest-and-registry) describes the optional draft fields now exercised in the project manifest, with concrete unit IDs. MVP-01, MVP-07 and MVP-08 describe their acceptance boundaries. The minimal catalog-only example intentionally omits them.
 
 ## Registry and client permission boundary
 

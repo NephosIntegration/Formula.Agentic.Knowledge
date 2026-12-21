@@ -71,6 +71,10 @@ def records(manifest_path):
     result = {}
     for path in sorted(directory.glob("*.yml")):
         record = read_mapping(path)
+        # Do not derive missing unit identity from a filename or target.
+        # The same invariant applies to every entry type, including native.
+        if not record.get("id"):
+            raise FixtureError("missing required unit ID")
         key = identity(record["id"])
         if key in result:
             raise FixtureError("ambiguous duplicate record UUID")
@@ -222,6 +226,46 @@ def exercise(root):
                    lambda: resolve(second, unit, root))
     write_mapping(ref_path, ref)
 
+    # Exercise every entry type as a persisted fixture, rather than
+    # asserting redirects only after creating them in a scratch copy.
+    redirect, redirect_path = next(pair for pair in second_entries.values()
+                                   if pair[0]["type"] == "redirect")
+    target_entry, target_path = resolve(second, redirect["id"], root)
+    assert target_entry["id"] == redirect["id"] and target_path == Path("docs/01-foundations.md")
+    assert redirect["type"] not in ("canonical", "reference")  # no membership
+    print("PASS persisted synthetic redirect preserves unit identity")
+    for entry, path in (second_entries[identity(external["id"])],
+                        (ref, ref_path), (redirect, redirect_path)):
+        write_mapping(path, {k: v for k, v in entry.items() if k != "id"})
+        expect_failure(f"{entry['type']} missing unit identity", "missing required unit ID",
+                       lambda: records(second))
+        write_mapping(path, entry)
+
+    # A catalog-only base is valid without the optional advertisements;
+    # this is only a fixture assertion, not full structural validation.
+    minimal = read_mapping(second)
+    assert not any(k in minimal for k in ("home", "vocabulary", "feedback", "attribution", "attributes"))
+    assert records(second)[1]
+    print("PASS minimal base omits optional advertisements")
+
+    # The optional home and vocabulary point to catalog unit IDs, not
+    # paths or source IDs. Use the same resolver as for an ordinary unit.
+    project_manifest = read_mapping(project)
+    for field, expected in (("home", "docs/knowledge-base-home.md"),
+                            ("vocabulary", "docs/metadata-vocabulary.md")):
+        requested = project_manifest[field]["id"]
+        resolved, actual_path = resolve(project, requested, root)
+        assert resolved["id"] == requested and actual_path == Path(expected)
+        print(f"PASS advertised {field} resolves through the catalog")
+        # A syntactically valid but absent unit is not silently replaced by
+        # another record, even if the manifest's other fields are valid.
+        absent = "absent-unit.00000000-0000-4000-8000-000000000001"
+        changed = dict(project_manifest, **{field: {"id": absent}})
+        write_mapping(project, changed)
+        expect_failure(f"unresolved advertised {field}", "unit not found",
+                       lambda: resolve(project, read_mapping(project)[field]["id"], root))
+        write_mapping(project, project_manifest)
+
     # Move the chosen real document and its canonical catalog record in the
     # temporary tree. This tests catalog resolution and UUID preservation;
     # a full native OKF move would also require checking document-relative links.
@@ -229,7 +273,7 @@ def exercise(root):
     # The dogfood foundations file is used by two independently adopted
     # principles and a whole-source entry; the selections are carried as text.
     selected = [(entry, path) for entry, path in project_entries.values()
-                if entry["source"].get("selection")]
+                if entry.get("source", {}).get("type") == "managed" and entry["source"].get("selection")]
     assert len(selected) >= 2
     first, first_path = selected[0]
     other, _ = selected[1]
@@ -256,7 +300,7 @@ def exercise(root):
     moved_shared = shared_path.with_name("moved-foundations.md")
     shared_path.rename(moved_shared)
     affected = [(entry, path) for entry, path in project_entries.values()
-                if entry["source"]["location"] == shared_location]
+                if entry.get("source", {}).get("location") == shared_location]
     expect_failure("stale shared locator", "unavailable local source",
                    lambda: resolve(project, first["id"], root))
     for entry, path in affected:

@@ -15,3 +15,5 @@ description: Project foundations, architecture, decisions, candidate requirement
 * [Engineering knowledge](engineering/) - Engineering conventions and standards.
 * [Domain vocabulary and ubiquitous language](domain-vocabulary.md) - Authoritative framework terminology, entity definitions and retired terms.
 * [Logical data model and naming conventions](logical-data-model.md) - Entity attributes, nested relationships, identity, source types and logical cardinalities.
+* [Formula.Agentic.Knowledge — Knowledge base home](knowledge-base-home.md) - Scope, navigation, use and maintenance of the project knowledge base.
+* [Project knowledge metadata vocabulary](metadata-vocabulary.md) - Optional project-specific descriptive metadata meanings and examples.

@@ -4,7 +4,8 @@ These are design experiments, not supported framework tooling or published schem
 
 - `registry.yml`: locates both bases.
 - `catalog-only/knowledge.yml`: describes the second base, its catalog and purpose.
-- `catalog-only/catalog/`: contains a shared reference to an existing project concept and a canonical entry for the external W3C PROV Primer.
+- `catalog-only/catalog/`: contains a shared reference to an existing project concept a canonical entry for the external W3C PROV Primer and an explicitly synthetic relocation redirect to PEP.
+- [feedback-example.md](feedback-example.md): synthetic unreviewed report, not submitted or cataloged.
 - `check-pilot.py`: exercises the local fixture contracts and temporary relocation cases.
 
 ## Reproduce
@@ -21,3 +22,5 @@ The script copies its inputs to a temporary directory before changing anything, 
 See the [federation pilot report](../../docs/validation/federation-pilot.md) for observed results, open questions and limitations. See the [first dogfood pilot](../../docs/validation/dogfood-pilot.md) for native OKF validation evidence.
 
 The [D027 refactor report](../../docs/validation/unit-source-refactor.md) records the current nested format, independent source IDs, shared-source selection and relocation checks; the earlier reports are historical.
+
+The [expanded manifest dogfood report](../../docs/validation/manifest-dogfood.md) records current inventory, feedback advertisement and persistent redirect evidence.

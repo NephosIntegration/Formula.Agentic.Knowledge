@@ -43,7 +43,7 @@ A canonical entry has exactly one source relationship; reference/redirect entrie
 | `target` | Mapping | Forbidden | Required | Required |
 | `attributes` | Extensible mapping | Optional | Optional | Optional |
 
-The entry's ID identifies the unit; reference and redirect reuse its UUID. Within a base the UUID must be unique across types. Descriptors are human-readable, not equality keys. Titles/descriptions are collection-facing discovery information; they do not substitute for source content.
+The entry's ID identifies the unit; reference and redirect reuse its UUID. This is required even for native sources: the cataloged unit needs stable identity independent of its locator so consumers can address it, share it, relocate it and detect conflicts. It is not a separately minted catalog-entry/membership UUID. Only the managed source relationship requires a source ID. Within a base the UUID must be unique across types. Descriptors are human-readable, not equality keys. Titles/descriptions are collection-facing discovery information; they do not substitute for source content.
 
 ### Source relationship
 
@@ -105,7 +105,18 @@ A native source has no Formula-required internal attributes. Record the locator 
 
 ## Manifest and registry
 
-D021 retains their independent IDs and minimum responsibilities. Base manifest: `contract_version`, `id`, `title`, `description`, `catalog` (locator); optional home, vocabulary, feedback and descriptive metadata as specified later. Registry: `contract_version`, `id`, `title`, `bases` (collection); each base descriptor has `id`, `title`, `description`, `location`; optional collection metadata. Exact optional shapes and production schema remain OpenSpec work.
+D021 retains their independent IDs and minimum responsibilities. Base manifest: `contract_version`, `id`, `title`, `description`, `catalog` (locator); optional home, vocabulary, feedback and descriptive metadata as specified later. Registry: `contract_version`, `id`, `title`, `bases` (collection); each base descriptor has `id`, `title`, `description`, `location`; optional collection metadata. The optional draft shapes exercised by the [project manifest](../knowledge.yml) and [registry example](../examples/feasibility/registry.yml) are:
+
+| Attribute | Draft shape and meaning |
+|---|---|
+| `home.id` | Local catalog unit ID; resolves through its entry rather than a second source locator. |
+| `vocabulary.id` | Local catalog unit ID for the advertised metadata vocabulary. |
+| `feedback.location` | Existing feedback channel locator; not a grounding source. |
+| `feedback.guidance` | Human/agent-readable submission guidance; no submission or execution permission. |
+| `attribution.organization`, `attribution.maintainer` | Optional descriptive base maintainership; not source authorship or access control. |
+| `attributes` | Optional extensible descriptive map on the base, registry and base descriptors. |
+
+Home and vocabulary are optional relationships; if advertised, their explicit ID must resolve in the declaring catalog or the limitation is reported. The draft uses local catalog IDs for these examples; broader locator forms and precise production schemas remain OpenSpec work. Feedback is optional; a missing optional advertisement is not a failure, and a present advertisement never automatically submits or ingests a report.
 
 ## Deferred options
 

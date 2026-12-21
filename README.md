@@ -27,6 +27,8 @@ These are the architectural objectives, not a claim that the capabilities are im
 
 ## Getting started
 
+This repository also serves as a [working knowledge base](docs/knowledge-base-home.md). Its [manifest](knowledge.yml) advertises its home, metadata vocabulary and [GitHub Issues feedback channel](https://github.com/NephosIntegration/Formula.Agentic.Knowledge/issues).
+
 Explore the [foundations](docs/01-foundations.md) to understand the project's purpose, philosophy and place within the Formula.Agentic ecosystem, then the [conceptual architecture](docs/03-architecture.md) to see how the framework is intended to work.
 
 ## Documentation
