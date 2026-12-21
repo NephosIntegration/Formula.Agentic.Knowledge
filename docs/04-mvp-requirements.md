@@ -10,7 +10,7 @@ A person can maintain, intentionally adopt, discover, reference, reorganize and 
 
 The current scenario owners are MVP-01–MVP-08. The decision references in their headings associate the behavioral requirements with their architectural rationale. Stable descriptive scenario names identify individual acceptance cases. These requirements and scenarios are the working specification until OpenSpec is initialized; ADRs should link here rather than duplicate them.
 
-### MVP-01 — Standalone knowledge base (D001, D002, D009, D012, D013, D017, D021)
+### MVP-01 — Standalone knowledge base (D001, D002, D009, D012, D013, D017, D021, D025)
 
 ```gherkin
 Scenario: Discover knowledge in an independent base
@@ -24,6 +24,13 @@ Scenario: Maintain a base for an individual without organizational infrastructur
   Given an individual maintains a local conforming manifest, catalog and accessible source
   When applicable validation and consumption inspect the base
   Then the base can be maintained and consumed without a user management or organizational hierarchy service
+
+Scenario: Discover knowledge from a catalog directory of individual records
+  Given a base manifest locates a file-backed catalog directory
+  And multiple individual record files identify maintained assets
+  When a consumer discovers knowledge from the catalog
+  Then it can consider the records as one logical collection
+  And no consolidated asset-list artifact is required
 
 Scenario: Discover a catalog-only knowledge base
   Given a conforming base identifies its catalog
@@ -275,7 +282,7 @@ Scenario: Interpret metadata without imposing universal policy
   And metadata does not confer action authorization
 ```
 
-### MVP-07 — Deterministic conformance (D008, D009, D014, D017, D018, D019, D020, D021, D022, D023)
+### MVP-07 — Deterministic conformance (D008, D009, D014, D017, D018, D019, D020, D021, D022, D023, D025)
 
 ```gherkin
 Scenario: Validate maintained declarative artifacts
@@ -337,6 +344,12 @@ Scenario Outline: Enforce minimal artifact and catalog role contracts
     | canonical catalog record |
     | membership reference |
     | redirect |
+
+Scenario: Detect duplicate canonical identities across individual record files
+  Given two individual canonical records in an inspected catalog carry the same asset UUID
+  When deterministic catalog validation checks the records
+  Then it reports duplicate canonical identity
+  And different filenames or descriptors do not make the identities distinct
 
 Scenario: Detect duplicate base registrations
   Given a registry contains two entries carrying the same base UUID

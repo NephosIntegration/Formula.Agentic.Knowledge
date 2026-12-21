@@ -1,0 +1,25 @@
+# D025 — Prefer a collective per-record file-backed catalog
+
+**Status:** Preferred file-backed reference layout following maintainer feedback during feasibility; proposed for repository review. Other future storage representations remain possible.
+
+**Related:** [D013](d013-catalog-centered-knowledge-base.md), [D019](d019-catalog-discovery-and-provenance-ownership.md), [D020](d020-minimal-core-and-extensible-vocabulary.md), [D021](d021-minimal-manifest-and-registry-contracts.md), [MVP-01 and MVP-07](../04-mvp-requirements.md).
+
+## Context and alternatives
+
+The first pilot used a single YAML list as a temporary expedient. The founder expected a collective catalog of individual record files and identified the potential for a very large monolithic YAML file.
+
+| Alternative | Trade-off |
+|---|---|
+| Single YAML list | Simple to load for a small base, but grows as a single file and creates a larger editing, diff and concurrent-change surface |
+| Directory of individual YAML records | Small independent artifacts, focused changes and human-readable navigation; scanning many files may eventually need acceleration |
+| Directory plus mandatory consolidated index | Faster initial bulk scan in some cases, but creates a second maintained discovery representation and synchronization risk |
+
+## Preferred initial direction
+
+Use a catalog directory located by the base manifest. In the initial file-backed reference layout, each YAML file contains one catalog record, and the files collectively form the authoritative catalog. No monolithic asset list or separate generated index is a mandatory artifact. Record identity, role, source/reference locator and membership semantics remain the same; the identity comes from the record, not its filename. Human-readable descriptor.UUID filenames are the pilot convention, not a new identity constraint, and source paths retain the documented base-relative anchor.
+
+Start with a flat directory and deterministic enumeration of its record files for feasibility. Additional grouping, recursive discovery rules, exclusions and record filename grammar remain implementation/schema review topics. Validate required fields and canonical UUID uniqueness across the inspected collection regardless of file subdivision. A derived consolidated index, search cache, database or other provider may be useful later under PEP, particularly at large scale, but must not introduce a second competing authoritative catalog. No indexing/synchronization service is required now.
+
+## Evidence and validation
+
+The [first project base pilot](../validation/dogfood-pilot.md) was revised to two individual YAML records without changing asset identities, source documents or catalog discovery values. Validate/discover both records, compare their UUID and descriptive projections to the embedded OKF concepts, and exercise duplicate detection across files when a shared reusable validator is available. This direction does not claim an implemented Formula validator, performance advantage, finalized schema, or mandatory storage architecture for all future bases.

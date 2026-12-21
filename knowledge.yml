@@ -4,5 +4,5 @@ contract_version: "0.1-draft"
 id: formula-knowledge.19e9283e-88ab-4e26-9107-6ca55baec410
 title: Formula.Agentic.Knowledge project knowledge
 description: Selected project knowledge and engineering standards for the project's own dogfooding.
-# Resolve the catalog relative to this manifest; the pilot uses one YAML file for two records.
-catalog: catalog/assets.yml
+# Resolve the catalog directory relative to this manifest; each YAML file is one record.
+catalog: catalog/

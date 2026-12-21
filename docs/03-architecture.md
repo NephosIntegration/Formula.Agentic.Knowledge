@@ -60,7 +60,7 @@ flowchart LR
 
 ### Catalog-centered collection
 
-See [D013](decisions/d013-catalog-centered-knowledge-base.md) for the rationale. A base retains its identity, manifest and catalog even when all canonical content is external. A base with embedded content uses OKF and includes catalog records or references for its maintained assets. Internal and external sources participate through the same logical discovery contract. An optional cataloged OKF home document may describe the collection for human and agent readers; it does not replace the manifest or catalog. No bundle is necessary for a catalog-only base. The exact bundle location, index integration and serialization remain open.
+See [D013](decisions/d013-catalog-centered-knowledge-base.md) for the rationale. A base retains its identity, manifest and catalog even when all canonical content is external. A base with embedded content uses OKF and includes catalog records or references for its maintained assets. Internal and external sources participate through the same logical discovery contract. An optional cataloged OKF home document may describe the collection for human and agent readers; it does not replace the manifest or catalog. No bundle is necessary for a catalog-only base. [D025](decisions/d025-file-backed-collective-catalog.md) prefers a directory of individual YAML records as the initial file-backed catalog, collectively authoritative without a second maintained master list. Bundle location and exact serialization remain subject to feasibility.
 
 ### Identity, context and mobility
 
