@@ -2,7 +2,7 @@
 type: Architecture Decision
 title: "D025 — Prefer a collective per-record file-backed catalog"
 description: "Prefer individual record files forming a collective catalog without a mandatory aggregate index."
-x-formula-source-id: d025-file-backed-collective-catalog-source.301e5f3d-c967-4ace-93e7-0c89d2aebeee
+x-fak-source-id: d025-file-backed-collective-catalog-source.301e5f3d-c967-4ace-93e7-0c89d2aebeee
 status: draft
 ---
 

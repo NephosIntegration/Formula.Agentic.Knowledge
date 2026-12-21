@@ -2,7 +2,7 @@
 type: Reference
 title: Formula.Agentic.Knowledge — Knowledge base home
 description: Scope, navigation, use and maintenance of the project knowledge base.
-x-formula-source-id: knowledge-base-home-source.c63e2281-b9f5-4779-b2f8-2363f8c71fc4
+x-fak-source-id: knowledge-base-home-source.c63e2281-b9f5-4779-b2f8-2363f8c71fc4
 status: draft
 ---
 
@@ -12,7 +12,7 @@ This knowledge base maintains the shared project understanding required to devel
 
 ## Scope and navigation
 
-- [Foundations](01-foundations.md): vision, PEP, PIE, KNP and representation independence.
+- [Foundations](01-foundations.md): vision, PEP, PIE, KNP, PND and representation independence.
 - [Domain vocabulary](domain-vocabulary.md) and [logical model](logical-data-model.md): common language, identities, relationships and draft contracts.
 - [Architecture](03-architecture.md), [decisions](02-discovery-and-decisions.md), [candidate requirements](04-mvp-requirements.md) and [roadmap](05-roadmap.md): current design and implementation boundaries.
 - [Engineering conventions](engineering/README.md): project maintenance and human-first documentation.

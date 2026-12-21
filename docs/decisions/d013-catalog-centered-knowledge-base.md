@@ -2,7 +2,7 @@
 type: Architecture Decision
 title: "D013 — A knowledge base is a catalog-centered collection, not an OKF bundle"
 description: "Separate the logical catalog-centered knowledge base from any optional OKF bundle."
-x-formula-source-id: d013-catalog-centered-knowledge-base-source.cbb4e08f-67d8-4da9-b2b2-44d3542b81ea
+x-fak-source-id: d013-catalog-centered-knowledge-base-source.cbb4e08f-67d8-4da9-b2b2-44d3542b81ea
 status: draft
 ---
 

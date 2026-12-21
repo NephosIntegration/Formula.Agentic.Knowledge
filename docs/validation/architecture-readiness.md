@@ -1,5 +1,7 @@
 # Final architecture consistency and readiness review
 
+**Historical evidence:** this report retains the field names used during that exercise. D028 subsequently adopted `x-fak-source-id` in active drafts; see the current logical model and feasibility scripts, not the old manual identity procedure, for present checks.
+
 **Date:** 2026-12-21. **Scope:** Architecture branch after the founder's home/manifest review, starting at published commit `50ea7bad3f7dbe841424dbf67e4af362a56bd308`, plus the targeted corrections in this review. **Disposition:** Recommend maintainer-approved merge as an architecture baseline, then Phase 2 specification planning. No production conformance or implementation approval.
 
 ## Review method and coverage

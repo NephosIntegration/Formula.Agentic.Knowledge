@@ -1,8 +1,8 @@
 ---
 type: Project Foundations
 title: "Foundations: vision, philosophy and design principles"
-description: "The project's vision, ecosystem, PEP, PIE and supporting principles."
-x-formula-source-id: project-foundations-source.b012f22e-5a18-4c34-a70d-7345b5509c42
+description: "The project's vision, ecosystem, PEP, PIE, KNP, PND and supporting principles."
+x-fak-source-id: project-foundations-source.b012f22e-5a18-4c34-a70d-7345b5509c42
 status: draft
 ---
 
@@ -12,7 +12,7 @@ status: draft
 
 ## Vision
 
-Formula.Agentic.Knowledge is a domain-neutral framework for organizing, governing, discovering, managing and consuming knowledge in human and agentic environments. Here "governing" means providing conventions and information that support governance; it does not imply a mandatory governance engine or centralized authority.
+Formula for Agentic Knowledge (FAK), developed in the Formula.Agentic.Knowledge repository, is a domain-neutral framework for organizing, governing, discovering, managing and consuming knowledge in human and agentic environments. Here "governing" means providing conventions and information that support governance; it does not imply a mandatory governance engine or centralized authority.
 
 Engineering is the founder's primary initial application. As Joshua Williams put it during discovery, "I am an engineer and I engineer my way through the world." The project applies engineering discipline to agentic assistance rather than restricting the knowledge itself to engineering.
 
@@ -50,7 +50,7 @@ This need for intellectual focus is a fundamental motivation for Formula.Agentic
 
 One technical clarification: focusing or grounding an agent through retrieved context is distinct from retraining model weights. The framework does not require model training.
 
-## Two named foundational principles
+## Foundational principles
 
 ### PEP — Progressive Extensibility Principle
 
@@ -66,9 +66,19 @@ When evaluating a new abstraction, ask: what present problem does it solve; what
 
 The founder's reflection is the origin of this named principle in our project. The terminology was proposed collaboratively during discovery. PIE motivates focused retrieval, explicit provenance, intentional knowledge adoption, transparent uncertainty and human-agent feedback loops. An engineering application of PIE is [ENG-DOC-01 — human-first source documentation](engineering/source-documentation.md): AI-assisted source and scripts must teach human maintainers rather than leave them dependent on the agent that produced them.
 
+### PND — Principle of Necessary Determinism
+
+> Enforce determinism where it is necessary to establish interoperability, integrity, security and predictable cooperation, while preserving interpretive flexibility where humans and intelligent agents can effectively reason through ambiguity. Constraints should solve demonstrated problems rather than merely eliminate variability.
+
+**Founder's reflection — editorial synthesis of Joshua Williams's discussion, not a verbatim quotation or a claim of world-first invention.** Traditional deterministic software often needs rigid contracts because it cannot reliably interpret variation or ambiguity. Humans and probabilistic AI agents can work with context, variation and incomplete information, creating freedom to use fewer constraints. Organization still matters: we need enough shared structure and tooling to cooperate predictably and prevent chaos, while distinguishing incompatibility from harmless diversity. Overly restrictive rules may actively discourage adoption. The opportunity is to constrain what must be interoperable, rather than every detail an intelligent participant could reasonably interpret.
+
+PND complements PEP: PEP limits speculative capabilities; PND limits unnecessary constraints. KNP governs authoritative relationships and redundancy; Representation Independence preserves freedom of representation. Neither human nor AI interpretation is infallible; report uncertainty rather than fabricating resolution.
+
+Apply strict required fields, identity grammar, role relationships and applicable referential checks. Keep domain metadata, selectors, relevance, descriptions and categorization flexible; preserve unknown permitted attributes. Security and permissions remain explicit consumer responsibilities, not fuzzy judgments delegated to untrusted content. See [D030](decisions/d030-conformance-roles-and-extension-boundaries.md) and existing D018/D020/D023/D026. PND is a design principle, not a separate executable capability.
+
 ## Supporting principles and design maxims
 
-These arise from the discussion; not all were explicitly adopted as formal named principles. Representation Independence and the Knowledge Normalization Principle (KNP) were explicitly endorsed by the founder following the OKF adoption and identity/cardinality reviews. Other names and concise formulations below are synthesis proposals reflecting agreed architectural directions.
+These arise from the discussion; not all were explicitly adopted as formal named principles. Representation Independence, the Principle of Necessary Determinism (PND) and the Knowledge Normalization Principle (KNP) were explicitly endorsed by the founder following the OKF adoption and identity/cardinality reviews. Other names and concise formulations below are synthesis proposals reflecting agreed architectural directions.
 
 | Principle | Meaning |
 |---|---|

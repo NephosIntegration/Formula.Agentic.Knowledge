@@ -2,7 +2,7 @@
 type: Architecture Decision
 title: "D019 — Catalog discovery and canonical knowledge/provenance ownership"
 description: "Distinguish catalog discovery metadata from canonical content and associated provenance."
-x-formula-source-id: d019-catalog-discovery-and-provenance-ownership-source.735b0169-7a35-4edd-aeb1-c8ee526d8a5d
+x-fak-source-id: d019-catalog-discovery-and-provenance-ownership-source.735b0169-7a35-4edd-aeb1-c8ee526d8a5d
 status: draft
 ---
 

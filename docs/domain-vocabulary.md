@@ -2,7 +2,7 @@
 type: Reference
 title: Domain vocabulary and ubiquitous language
 description: Authoritative framework terminology, entity definitions and retired terms.
-x-formula-source-id: domain-vocabulary-source.73586321-ac4a-4c70-b7ba-5c36b2d74718
+x-fak-source-id: domain-vocabulary-source.73586321-ac4a-4c70-b7ba-5c36b2d74718
 status: draft
 ---
 
@@ -14,6 +14,10 @@ Use these terms in contracts, architecture, specifications, examples, code and d
 
 | Term | Definition |
 |---|---|
+| FAK (Formula for Agentic Knowledge) | The technology-independent knowledge framework and its public specification; Formula.Agentic.Knowledge is the repository/project name. |
+| Producer | Creates or maintains FAK artifacts. |
+| Consumer | Discovers, resolves or interprets knowledge within permitted scope. |
+| Validator | Evaluates applicable conformance constraints and reports evidence and limits. |
 | Knowledge | Information, understanding, observations, facts, principles, decisions, requirements or other intellectual material. |
 | Knowledge Unit | An independently identifiable and discoverable unit of knowledge, at a granularity intentionally chosen by its maintainer. Not necessarily an entire source or an atomic fact. |
 | Knowledge Source | A document, resource or other representation containing one or more knowledge units. |

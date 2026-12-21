@@ -2,7 +2,7 @@
 type: Architecture Decision
 title: "D020 — Minimal universal contract and extensible metadata vocabulary"
 description: "Define a minimal role-specific field boundary and optional extensible metadata vocabularies."
-x-formula-source-id: d020-minimal-core-and-extensible-vocabulary-source.0240f6c0-a701-4a23-95d4-0cd8038a26ec
+x-fak-source-id: d020-minimal-core-and-extensible-vocabulary-source.0240f6c0-a701-4a23-95d4-0cd8038a26ec
 status: draft
 ---
 
@@ -20,7 +20,7 @@ Alternatives: a closed schema of many universal domain fields imposes exceptions
 
 ## Decision
 
-Enforce shared structural contracts, required role-specific fields, identifiers and applicable reference integrity checks deterministically. Allow flexibility in descriptive and domain-specific metadata. Unknown or locally customized metadata must not by itself invalidate an otherwise conforming record; preserve it where supported and do not silently assign unknown attributes a universal meaning. Semantic interpretation, relevance, maturity, authority, applicability and judgment remain contextual responsibilities of human and agent consumers. A schema pass does not prove truth, trust or authorization.
+Enforce shared structural contracts, required role-specific fields, identifiers and applicable reference integrity checks deterministically. Allow flexibility in descriptive and domain-specific metadata. Unknown or locally customized metadata in designated extension areas such as `attributes` must not by itself invalidate an otherwise conforming record; reject unfamiliar core keys under the declared contract and preserve permitted metadata when rewriting unless explicitly directed otherwise (D030) and do not silently assign unknown attributes a universal meaning. Semantic interpretation, relevance, maturity, authority, applicability and judgment remain contextual responsibilities of human and agent consumers. A schema pass does not prove truth, trust or authorization.
 
 A knowledge base may advertise a vocabulary that describes its custom attributes, their meanings, recommended values or conventions and relevant examples. The vocabulary is optional, and absence of a vocabulary does not prevent a conforming base or unit. Prefer understandable documentation and simple key/value attributes over mandatory per-domain validators, exhaustive enumerations, inheritance graphs or a central vocabulary registry. Later shared or reusable vocabularies and stronger opt-in constraints can be explored under PEP; no mandatory domain-semantic enforcement follows from vocabulary publication in MVP.
 

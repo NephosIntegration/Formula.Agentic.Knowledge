@@ -2,7 +2,7 @@
 type: Architecture Decision
 title: "D022 — Reuse OKF provenance and lifecycle; defer additional policy machinery"
 description: "Reuse native OKF provenance and lifecycle semantics and defer richer governance machinery."
-x-formula-source-id: d022-reuse-okf-provenance-and-lifecycle-source.51e57884-9456-4fd3-b096-019707cbf634
+x-fak-source-id: d022-reuse-okf-provenance-and-lifecycle-source.51e57884-9456-4fd3-b096-019707cbf634
 status: draft
 ---
 

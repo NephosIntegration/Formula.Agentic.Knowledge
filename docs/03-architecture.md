@@ -2,7 +2,7 @@
 type: Architecture
 title: "Foundational conceptual and logical architecture"
 description: "Conceptual and logical architecture, responsibilities, lifecycle, scope and system boundaries."
-x-formula-source-id: conceptual-and-logical-architecture-source.51a8399f-1eaf-4d12-8805-f9cf3d9b1ac2
+x-fak-source-id: conceptual-and-logical-architecture-source.51a8399f-1eaf-4d12-8805-f9cf3d9b1ac2
 status: draft
 ---
 
@@ -64,7 +64,7 @@ See [D013](decisions/d013-catalog-centered-knowledge-base.md) for the rationale.
 
 ### Identity, context and mobility
 
-[D014](decisions/d014-document-owned-identity.md) and [D027](decisions/d027-unit-source-identity-and-vocabulary.md) establish separate knowledge-unit and managed-source UUIDs. A canonical entry maintains the unit's identity and nested `source` relationship, including `source.id` for a managed OKF source. The source's `x-formula-source-id` must match that relationship by UUID, not the unit ID. Native sources need not be modified. All IDs use human-readable descriptor.UUID; descriptors are not equality keys.
+[D014](decisions/d014-document-owned-identity.md) and [D027](decisions/d027-unit-source-identity-and-vocabulary.md) establish separate knowledge-unit and managed-source UUIDs. A canonical entry maintains the unit's identity and nested `source` relationship, including `source.id` for a managed OKF source. The source's `x-fak-source-id` must match that relationship by UUID, not the unit ID. Native sources need not be modified. All IDs use human-readable descriptor.UUID; descriptors are not equality keys.
 
 A quotation may be part of a paragraph, chapter, book and collection. Catalog meaningful units without forcibly splitting documents. [D018](decisions/d018-permissive-context-selectors.md) permits human- and agent-readable `source.selection` for a selected portion of any source, without a universal selector grammar. Multiple entries may use the same source and differing selections; the existing source identifier can be verified independently. Multiple-source composition remains deferred.
 

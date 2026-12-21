@@ -155,7 +155,7 @@ def resolve(start, unit_id, allowed_root, registry=None, excluded=()):
             frontmatter = yaml.safe_load(text.split("---\n", 2)[1])
             # Compare source identity to the explicit relationship, not the
             # requested unit UUID. Native local files need no frontmatter.
-            if not frontmatter.get("x-formula-source-id") or identity(frontmatter["x-formula-source-id"]) != identity(relationship["id"]):
+            if not frontmatter.get("x-fak-source-id") or identity(frontmatter["x-fak-source-id"]) != identity(relationship["id"]):
                 raise FixtureError("managed source UUID mismatch")
             return record, path.relative_to(allowed_root)
         if "source" in record:

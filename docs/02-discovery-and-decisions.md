@@ -2,7 +2,7 @@
 type: Decision Register
 title: "Discovery review and decision register"
 description: "Discovery synthesis, original architectural decisions and traceability to later decisions."
-x-formula-source-id: discovery-and-decisions-source.4e935475-217b-4b3e-a010-59a4c645fc1c
+x-fak-source-id: discovery-and-decisions-source.4e935475-217b-4b3e-a010-59a4c645fc1c
 status: draft
 ---
 
@@ -108,6 +108,9 @@ Behavioral decisions are traced to the authoritative [candidate MVP requirements
 | D025 | MVP-01 and MVP-07: collective per-record file-backed discovery and cross-record integrity |
 | D026 | MVP-02, MVP-06 and MVP-07: permitted knowledge scope, authorized hops, untrusted input and returned attribution/provenance |
 | D027 | MVP-01, MVP-04–MVP-07: separate unit and managed source identities, nested typed relationships, shared-source selection, and relocation |
+| D028 | Public FAK specification, extension namespace and versioning; MVP-01/MVP-07. |
+| D029 | Reference implementation technology and repository boundaries; no new behavioral requirement. |
+| D030 | MVP-01/MVP-06/MVP-07: independent roles, strict core and flexible metadata. |
 
 
 - [D012 — Adopt Open Knowledge Format as the initial internal knowledge representation](decisions/d012-okf-adoption.md). The decision is maintained separately to preserve the original discovery baseline.
@@ -139,3 +142,11 @@ Behavioral decisions are traced to the authoritative [candidate MVP requirements
 - These decisions are not approval of a detailed schema, file format grammar, programming language, CLI interface, agent package or capability to enforce rules across hosts.
 
 See the [architecture](03-architecture.md) and [roadmap](05-roadmap.md) for proposed realizations and remaining questions.
+
+## FAK specification preparation decisions
+
+- [D028 — FAK naming, public specification and versioning](decisions/d028-fak-specification-and-versioning.md).
+- [D029 — Technology-independent contracts and reference tooling boundaries](decisions/d029-reference-tooling-and-repository-boundaries.md).
+- [D030 — Conformance roles and necessary determinism](decisions/d030-conformance-roles-and-extension-boundaries.md).
+
+The preparation decisions do not publish the standard or initialize OpenSpec.

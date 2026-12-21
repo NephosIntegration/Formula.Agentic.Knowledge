@@ -1,6 +1,6 @@
 # Formula.Agentic.Knowledge
 
-A domain-neutral, service-optional knowledge management framework for human and AI agent collaboration.
+**Formula for Agentic Knowledge (FAK)** is a domain-neutral, technology-independent knowledge framework for human and AI agent collaboration. It is being developed as an open specification, with optional reference tooling and no required service.
 
 Formula.Agentic.Knowledge is designed to help people organize, curate, discover and selectively apply knowledge across independently maintained collections. It provides a common architectural foundation for focusing agentic assistance on specific objectives without requiring a particular model, agent platform or centralized knowledge service.
 
@@ -19,7 +19,7 @@ This project approaches knowledge management as a means of empowering human inte
 - Support intentional ingestion, curation, consumption and feedback.
 - Validate knowledge contracts deterministically.
 
-These are the architectural objectives, not a claim that the capabilities are implemented. The project is currently in architectural design; no executable framework or finalized interchange schema is available yet.
+These are the architectural objectives, not a claim that the capabilities are implemented. The project is preparing its first formal FAK Specification; no production validator or finalized interchange schema is available yet.
 
 ## Security notice for consumers
 
@@ -35,7 +35,7 @@ Explore the [foundations](docs/01-foundations.md) to understand the project's pu
 
 | Resource | Description |
 |---|---|
-| [Foundations](docs/01-foundations.md) | Vision, philosophy and architectural principles, including PEP and PIE. |
+| [Foundations](docs/01-foundations.md) | Vision, philosophy and architectural principles, including PEP, PIE, KNP and PND. |
 | [Domain vocabulary](docs/domain-vocabulary.md) | Shared definitions and disambiguated framework terms. |
 | [Logical data model](docs/logical-data-model.md) | Entities, identities, nested relationships and draft fields. |
 | [Architecture](docs/03-architecture.md) | Conceptual model, responsibilities, lifecycle and boundaries. |

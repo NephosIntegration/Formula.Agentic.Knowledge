@@ -2,7 +2,7 @@
 type: Architecture Decision
 title: "D015 — Distinguish canonical records, membership references and relocation redirects"
 description: "Distinguish canonical, reference and redirect roles, with per-base UUID uniqueness and relocation behavior."
-x-formula-source-id: d015-catalog-record-roles-and-relocation-source.e809e582-ce8f-41d5-9dca-af81078ac6f2
+x-fak-source-id: d015-catalog-record-roles-and-relocation-source.e809e582-ce8f-41d5-9dca-af81078ac6f2
 status: draft
 ---
 

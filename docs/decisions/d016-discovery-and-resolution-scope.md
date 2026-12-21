@@ -2,7 +2,7 @@
 type: Architecture Decision
 title: "D016 — Distinguish discovery scope from dependency resolution scope"
 description: "Separate goal-oriented discovery from targeted dependency resolution and access permissions."
-x-formula-source-id: d016-discovery-and-resolution-scope-source.3d70ac15-5fed-43f9-a01c-560018c755e2
+x-fak-source-id: d016-discovery-and-resolution-scope-source.3d70ac15-5fed-43f9-a01c-560018c755e2
 status: draft
 ---
 
