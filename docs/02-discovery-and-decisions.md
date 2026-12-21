@@ -82,7 +82,7 @@
 
 - [D012 — Adopt Open Knowledge Format as the initial internal knowledge representation](decisions/d012-okf-adoption.md). The decision is maintained separately to preserve the original discovery baseline.
 - [D013 — A knowledge base is a catalog-centered collection, not an OKF bundle](decisions/d013-catalog-centered-knowledge-base.md).
-- [D014 — Shared asset identity across catalogs and documents](decisions/d014-document-owned-identity.md) (unified identity, descriptor.UUID convention and UUID-only immutability; provisional `x-formula-asset-id`; candidate typed address grammar and resolution under review).
+- [D014 — Shared asset identity across catalogs and documents](decisions/d014-document-owned-identity.md) (unified identity, descriptor.UUID convention and UUID-only immutability; provisional `x-formula-asset-id`; adopted typed address grammar; resolution under review).
 
 ## Architecture review findings
 

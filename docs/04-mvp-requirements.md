@@ -122,7 +122,7 @@ Scenario: Interpret metadata without imposing universal policy
   And metadata does not confer action authorization
 ```
 
-### MVP-07 — Deterministic conformance (D008, D009)
+### MVP-07 — Deterministic conformance (D008, D009, D014)
 
 ```gherkin
 Scenario: Validate maintained declarative artifacts
@@ -138,6 +138,27 @@ Scenario: Reject deterministically invalid records
   When the validator performs applicable checks
   Then it reports the violation with actionable context
   And the adoption workflow does not claim successful conformance
+
+Scenario: Validate identifiers and qualified address grammar
+  Given the adopted D014 identifier and address grammar
+  When the validator checks bare IDs and qualified addresses
+  Then well-formed values parse into their expected typed components
+  And invalid descriptors, UUIDs, separators and segment orders are reported
+  And syntax conformance does not imply resolution or authorization
+
+Scenario: Identify the same asset despite descriptor variation
+  Given an embedded OKF document and its catalog record carry the same asset UUID
+  And their readable descriptors differ
+  When applicable validation compares their identities
+  Then they are recognized as the same logical identity
+  And a descriptor difference is distinguished from an identity mismatch
+
+Scenario: Detect a mismatched embedded identity
+  Given a catalog record locates an accessible embedded OKF concept
+  And the document carries a different asset UUID
+  When applicable validation compares the identities
+  Then the mismatch is reported
+  And the source is not accepted as the identified asset
 
 Scenario: Separate unverified sources from valid structure
   Given a structurally conforming record refers to an inaccessible external source
