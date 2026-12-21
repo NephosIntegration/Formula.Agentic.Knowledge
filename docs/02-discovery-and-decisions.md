@@ -69,7 +69,7 @@ status: draft
 ### D008 — Portability and deterministic validation (established)
 **Decision:** Portable file-based contracts and reference skills; machine-readable schemas and reusable validation scripts in MVP. Use existing standards/libraries where practical.
 **Alternatives:** Rely on an LLM alone or per-run generated scripts; mandatory APM or other packaged installation; central validation service.
-**Rationale:** Consistent conformance checks protect maintained records and reduce repeated agent work. JSON Schema is a proposed realization, not a finalized selection. Semantic truth and authorization cannot be validated by schema.
+**Rationale:** Consistent conformance checks protect maintained records and reduce repeated agent work. JSON Schema was originally proposed; D028 subsequently adopts Draft 2020-12 for the formal contract. Semantic truth and authorization cannot be validated by schema.
 
 ### D009 — Minimum conformance (established)
 **Decision:** Base manifest, discoverable catalog and resolvable knowledge references. Internal or external sources allowed. Registry not required for standalone operation.
@@ -140,7 +140,7 @@ Behavioral decisions are traced to the authoritative [candidate MVP requirements
 - Registry metadata can be stale or overly broad. Scoping should not be mistaken for exhaustive discovery or authorization.
 - A vocabulary can preserve extensibility without an enterprise policy engine; see D020 for optional base-advertised descriptive vocabularies and the separation of universal structure from contextual metadata interpretation.
 - Future governance is deliberately deferred, but present access permissions, explicit adoption and separation of unreviewed inputs remain important safeguards.
-- These decisions are not approval of a detailed schema, file format grammar, programming language, CLI interface, agent package or capability to enforce rules across hosts.
+- These original discovery decisions did not approve detailed schemas, grammar, language, CLI interfaces, agent packages or enforcement across hosts. D028–D031 record subsequent specification and technology decisions, without claiming implementation.
 
 See the [architecture](03-architecture.md) and [roadmap](05-roadmap.md) for proposed realizations and remaining questions.
 

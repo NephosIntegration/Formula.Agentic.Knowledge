@@ -16,8 +16,8 @@ status: draft
 |---|---|---|
 | 0 — Discovery synthesis | This Markdown baseline, principles and decision register | Founder reviews and accepts the conceptual direction |
 | 1 — Contract feasibility | Small examples and design exercises, no production service | Verify the simplest contracts support standalone, sharing, movement, scoping and validation |
-| 2 — Specification | OpenSpec proposal(s), design, behavioral specs and tasks | Review requirements, MVP boundaries and acceptance criteria |
-| 3 — Standalone foundation | Schemas, shared validation, examples and core reference workflows | Demonstrate standalone conformance and adoption/consumption |
+| 2 — Public FAK specification | OpenSpec `establish-fak-specification`: normative prose, JSON Schemas, examples and traceable acceptance criteria | Review the versioned, implementation-independent contract and examples |
+| 3 — Standalone foundation | Separate `implement-fak-validator` change, followed by justified reference workflows | Demonstrate deterministic validation and standalone adoption/consumption |
 | 4 — Federation and shared references | Optional registry, scoped discovery, cross-base references and documented manual move | Demonstrate federation, canonical reuse and scoped failure handling |
 | 5 — Evaluation | Repeatable validation tests and human/agent behavioral evaluations | Review actual results, risks, gaps and justified next steps |
 
@@ -58,7 +58,7 @@ Following the [federation pilot](validation/federation-pilot.md), [project docum
 | O12 — Feedback advertisement and report format | Architecture established; workflow specification later | D010, D021 and MVP-08 define optional feedback advertisement, evidence report and non-authoritative feedback. Specify minimal advert shape with manifest schema and report examples with consumption; defer automated issue writing or feedback service. |
 | O13 — Authority and governance semantics | Architecture established; governance mechanics deferred | D016, D020 and D022 preserve optional authority/maturity descriptions and distinguish scope, permissions and operational authority. Validate structural metadata and contextual interpretation only; no policy engine, scoring or hierarchy. |
 
-**Architecture readiness checkpoint:** The [final consistency audit](validation/architecture-readiness.md) reconciles MVP-01–MVP-08 and O01–O13. No unresolved architectural decision was identified that blocks preparing the first OpenSpec proposal; maintainer approval and merge remain the gate. The first OpenSpec change should specify a minimal standalone file-based contract, schemas, identity grammar, and deterministic validation (including D015 uniqueness and intentionally unsupported/unverified checks). Define federation contracts sufficiently to avoid closing off later shared-reference behavior; implement the federation resolver only in a justified incremental change. The subsequent preparation decisions D028–D030 supersede the initial sequencing: establish the public FAK Specification and JSON Schemas before implementing the validator. TypeScript/Node.js is the chosen initial reference tooling runtime; no dependencies or production workflows are introduced merely to complete preparation. O09/O11/O12 workflow particulars can be planned in their own later MVP changes, not dropped from MVP.
+**Architecture readiness checkpoint:** The [final consistency audit](validation/architecture-readiness.md) reconciles MVP-01–MVP-08 and O01–O13. No unresolved architectural decision was identified that blocks preparing the first OpenSpec proposal; maintainer approval and merge remain the gate. The first OpenSpec change should specify a minimal standalone file-based contract, schemas, identity grammar and conformance requirements (including D015 uniqueness and intentionally unsupported/unverified checks), not implement the validator. Define federation contracts sufficiently to avoid closing off later shared-reference behavior; implement the federation resolver only in a justified incremental change. The subsequent preparation decisions D028–D030 supersede the initial sequencing: establish the public FAK Specification and JSON Schemas before implementing the validator. TypeScript/Node.js is the chosen initial reference tooling runtime; no dependencies or production workflows are introduced merely to complete preparation. O09/O11/O12 workflow particulars can be planned in their own later MVP changes, not dropped from MVP.
 
 ### O02/O04 — Resolution and consumer security review
 
@@ -123,20 +123,21 @@ Review [refactored feasibility evidence](validation/unit-source-refactor.md) and
 2. Iterate architecture and open decisions with ChatGPT and repository-aware tools. Keep agreed changes in versioned Markdown rather than solely in conversation.
 3. Use Codex to create small reproducible examples and test feasibility. Avoid claiming implementation or conformance before evidence.
 4. Initialize OpenSpec when ready and translate the reviewed MVP behaviors into change proposals, design/spec/tasks. Make changes incremental and explicitly note non-goals.
-5. Choose implementation tools after contract needs are clear. Run schema/structural tests and behavioral evaluations; document failures and risks.
+5. Choose detailed implementation tools after contract needs are clear; D029 selects TypeScript/Node.js for the separate validator change. Run schema/structural tests and behavioral evaluations; document failures and risks.
 6. Re-evaluate future work using PEP, maintaining PIE's emphasis on human understanding and purposeful collaboration.
 
-The foundational documentation is now in the repository; Git history records its initial contribution and subsequent revisions. Implementation and licensing decisions remain separate from this baseline. Review visibility and licensing before any public release.
+The foundational documentation is now in the repository; Git history records its initial contribution and subsequent revisions. The later preparation decisions D028–D031 establish the specification, tooling and licensing direction. Review visibility, rights and notices before any public release.
 
 ## Review checkpoint
 
-The prior architecture increment was approved and merged; its audit assessed readiness for the architecture baseline, not approval of a production implementation. On approved merge, begin Phase 2:
+The prior architecture increment was approved and merged; its audit assessed architectural readiness, not approval of a production implementation. Following approval of the preparation increment, begin Phase 2:
 
-1. **Versioned contracts and deterministic validation:** specify file-backed manifests, registry and entry shapes, independent identities and grammar, safe YAML parsing, native OKF compatibility, scoped local integrity and diagnostics. Select the implementation runtime and tools through that proposal rather than this audit.
-2. **Federation and relocation:** specify permitted discovery and dependency resolution, local anchors, same-unit chain integrity, scoped conflicts, fallback and explicit missing/unverified results. Exercise D026 authorization boundaries before enabling actual retrieval.
-3. **Portable knowledge workflows:** specify and evaluate ingestion, curation, adoption, contextual consumption, attributed results and feedback. Keep feedback outside maintained grounding and require deliberate promotion.
+1. **Versioned public specification:** establish the normative FAK contract and JSON Schemas, including file-backed manifests, registry and entry shapes, independent identities and grammar, safe YAML parsing, native OKF compatibility and applicable conformance rules.
+2. **Deterministic validation:** in a separate change, implement the reference validator against that contract using TypeScript/Node.js (D029); choose exact libraries, CLI and diagnostic details during that change.
+3. **Federation and relocation:** specify permitted discovery and dependency resolution, local anchors, same-unit chain integrity, scoped conflicts, fallback and explicit missing/unverified results. Exercise D026 authorization boundaries before enabling actual retrieval.
+4. **Portable knowledge workflows:** specify and evaluate ingestion, curation, adoption, contextual consumption, attributed results and feedback. Keep feedback outside maintained grounding and require deliberate promotion.
 
-The sequencing is proposed, not a set of completed OpenSpec tasks or a commitment to create three specific change directories. O09/O11/O12 remain MVP workflow requirements; deferred governance, indexing, export, migration services and MCP are not silently promoted into MVP. Use PEP to revisit architecture only when concrete implementation evidence warrants a change.
+The sequencing is proposed, not a set of completed OpenSpec tasks or a commitment to create a fixed number of change directories. O09/O11/O12 remain MVP workflow requirements; deferred governance, indexing, export, migration services and MCP are not silently promoted into MVP. Use PEP to revisit architecture only when concrete implementation evidence warrants a change.
 
 ## Preparation for the first OpenSpec change
 
