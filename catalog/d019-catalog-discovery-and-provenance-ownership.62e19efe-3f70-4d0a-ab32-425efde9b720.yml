@@ -1,0 +1,7 @@
+# Canonical record for a project knowledge concept; the ID matches its frontmatter.
+# Source paths are relative to knowledge.yml, not this record.
+id: d019-catalog-discovery-and-provenance-ownership.62e19efe-3f70-4d0a-ab32-425efde9b720
+role: canonical
+title: "D019 — Catalog discovery and canonical knowledge/provenance ownership"
+description: "Distinguish catalog discovery metadata from canonical content and associated provenance."
+source: docs/decisions/d019-catalog-discovery-and-provenance-ownership.md

@@ -1,3 +1,11 @@
+---
+type: Architecture Decision
+title: "D020 — Minimal universal contract and extensible metadata vocabulary"
+description: "Define a minimal role-specific field boundary and optional extensible metadata vocabularies."
+x-formula-asset-id: d020-minimal-core-and-extensible-vocabulary.bf93cc51-073e-44e2-afe4-4e31dd9aea15
+status: draft
+---
+
 # D020 — Minimal universal contract and extensible metadata vocabulary
 
 **Status:** Founder agreed to a minimal required core, flexible extensions and optional base-advertised vocabulary; effective upon approved merge. The minimum catalog field matrix was approved by the founder; exact serialization remains open.

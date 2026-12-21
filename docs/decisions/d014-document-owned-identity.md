@@ -1,3 +1,11 @@
+---
+type: Architecture Decision
+title: "D014 — Shared asset identity across catalogs and documents"
+description: "Preserve logical asset UUID identity, readable identifiers and qualified address syntax."
+x-formula-asset-id: d014-document-owned-identity.6fca7dfa-d7a5-4784-ad73-53a268ce8bff
+status: draft
+---
+
 # D014 — Shared asset identity across catalogs and documents
 
 **Status:** Founder approved the identity and addressing convention as the current architectural direction (2026-12-20); effective upon approved merge. The OKF extension is provisional relative to upstream standardization. Resolution, relocation and executable conformance remain open. Revise this contract deliberately if feasibility demonstrates a need.

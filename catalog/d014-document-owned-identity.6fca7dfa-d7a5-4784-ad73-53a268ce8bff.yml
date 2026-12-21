@@ -1,0 +1,7 @@
+# Canonical record for a project knowledge concept; the ID matches its frontmatter.
+# Source paths are relative to knowledge.yml, not this record.
+id: d014-document-owned-identity.6fca7dfa-d7a5-4784-ad73-53a268ce8bff
+role: canonical
+title: "D014 — Shared asset identity across catalogs and documents"
+description: "Preserve logical asset UUID identity, readable identifiers and qualified address syntax."
+source: docs/decisions/d014-document-owned-identity.md

@@ -1,3 +1,11 @@
+---
+type: Requirements Specification
+title: "Candidate MVP behavioral requirements"
+description: "Candidate MVP requirements and Gherkin acceptance scenarios, including boundary and failure behavior."
+x-formula-asset-id: candidate-mvp-requirements.b0a62fbd-13c9-41a7-a98c-922a0c7a7b22
+status: draft
+---
+
 # Candidate MVP behavioral requirements
 
 **Status:** Proposed acceptance baseline for architecture review; not yet an OpenSpec change or finalized executable tests. These scenarios express desired observable behavior, not implementation choices.

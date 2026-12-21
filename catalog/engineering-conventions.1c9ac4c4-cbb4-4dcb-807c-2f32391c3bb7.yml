@@ -1,0 +1,7 @@
+# Canonical record for a project knowledge concept; the ID matches its frontmatter.
+# Source paths are relative to knowledge.yml, not this record.
+id: engineering-conventions.1c9ac4c4-cbb4-4dcb-807c-2f32391c3bb7
+role: canonical
+title: "Formula.Agentic engineering conventions"
+description: "TOGAF-inspired architecture, C4 views, documentation ownership and engineering collaboration conventions."
+source: docs/engineering/README.md

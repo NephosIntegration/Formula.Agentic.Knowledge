@@ -1,3 +1,11 @@
+---
+type: Architecture Decision
+title: "D022 — Reuse OKF provenance and lifecycle; defer additional policy machinery"
+description: "Reuse native OKF provenance and lifecycle semantics and defer richer governance machinery."
+x-formula-asset-id: d022-reuse-okf-provenance-and-lifecycle.08ac9155-fde4-4108-9dc2-4a58e0fe2dbd
+status: draft
+---
+
 # D022 — Reuse OKF provenance and lifecycle; defer additional policy machinery
 
 **Status:** Current architectural direction under the founder's PEP guidance and delegated design authority; proposed for repository review. Upstream conformance, exact optional catalog evidence field shapes and implementation remain to be exercised.

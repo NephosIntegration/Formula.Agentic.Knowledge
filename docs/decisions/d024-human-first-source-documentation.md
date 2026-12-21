@@ -1,3 +1,11 @@
+---
+type: Architecture Decision
+title: "D024 — Human-first source documentation and maintainability"
+description: "Require human-first code, script and schema documentation and maintainability review."
+x-formula-asset-id: d024-human-first-source-documentation.c631aa48-0797-48d2-be80-9211e2b57458
+status: draft
+---
+
 # D024 — Human-first source documentation and maintainability
 
 **Status:** Explicit founder requirement; effective upon approved merge as engineering standard ENG-DOC-01.

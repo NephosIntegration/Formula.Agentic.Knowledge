@@ -1,0 +1,7 @@
+# Canonical record for a project knowledge concept; the ID matches its frontmatter.
+# Source paths are relative to knowledge.yml, not this record.
+id: implementation-roadmap.7f4c0403-087f-43f2-a24e-61a0b9d5d7f8
+role: canonical
+title: "Implementation preparation, deferred possibilities and risks"
+description: "Architecture review sequence, open questions, deferred possibilities and implementation preparation."
+source: docs/05-roadmap.md

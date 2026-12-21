@@ -1,3 +1,11 @@
+---
+type: Architecture Decision
+title: "D021 — Minimal knowledge base manifest and optional registry contracts"
+description: "Define minimal standalone base and optional registry responsibilities and fields."
+x-formula-asset-id: d021-minimal-manifest-and-registry-contracts.20ea33ce-7314-471a-b98e-afd4bf3f8429
+status: draft
+---
+
 # D021 — Minimal knowledge base manifest and optional registry contracts
 
 **Status:** Architectural minimum established under the founder's delegated direction; proposed for repository review and effective upon approved merge. Field names and serialized shapes below are illustrative, not a final schema.

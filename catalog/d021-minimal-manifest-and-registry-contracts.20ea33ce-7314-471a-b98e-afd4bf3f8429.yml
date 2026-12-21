@@ -1,0 +1,7 @@
+# Canonical record for a project knowledge concept; the ID matches its frontmatter.
+# Source paths are relative to knowledge.yml, not this record.
+id: d021-minimal-manifest-and-registry-contracts.20ea33ce-7314-471a-b98e-afd4bf3f8429
+role: canonical
+title: "D021 — Minimal knowledge base manifest and optional registry contracts"
+description: "Define minimal standalone base and optional registry responsibilities and fields."
+source: docs/decisions/d021-minimal-manifest-and-registry-contracts.md

@@ -1,3 +1,11 @@
+---
+type: Architecture Decision
+title: "D012 — Adopt Open Knowledge Format as the initial internal knowledge representation"
+description: "Adopt OKF for internal knowledge representations without equating it with the Formula framework."
+x-formula-asset-id: d012-okf-adoption.519c4d37-c9b6-41d9-a54d-084d73309abd
+status: draft
+---
+
 # D012 — Adopt Open Knowledge Format as the initial internal knowledge representation
 
 **Status:** Agreed architectural direction; proposed for repository review. Effective as an adopted decision when approved and merged.

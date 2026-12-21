@@ -1,3 +1,11 @@
+---
+type: Architecture
+title: "Foundational conceptual and logical architecture"
+description: "Conceptual and logical architecture, responsibilities, lifecycle, scope and system boundaries."
+x-formula-asset-id: conceptual-and-logical-architecture.6e2a626e-6c8a-4e95-a8a1-897d6bfbd2bc
+status: draft
+---
+
 # Foundational conceptual and logical architecture
 
 **Status:** Proposed architecture based on D001–D011, refined by [D012](decisions/d012-okf-adoption.md) and [D013](decisions/d013-catalog-centered-knowledge-base.md). Not an API specification or final serialization contract.

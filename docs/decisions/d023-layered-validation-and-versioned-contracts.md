@@ -1,3 +1,11 @@
+---
+type: Architecture Decision
+title: "D023 — Layered deterministic validation and versioned contracts"
+description: "Separate native OKF, Formula structural and referential validation with explicit contract versions."
+x-formula-asset-id: d023-layered-validation-and-versioned-contracts.7998b8fc-6029-4f68-b422-79e7389334e6
+status: draft
+---
+
 # D023 — Layered deterministic validation and versioned contracts
 
 **Status:** Current architecture direction under the founder's delegated design authority; proposed for repository review. No validator, schema, runtime or tooling dependency is implemented by this decision.

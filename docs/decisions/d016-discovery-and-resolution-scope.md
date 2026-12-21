@@ -1,3 +1,11 @@
+---
+type: Architecture Decision
+title: "D016 — Distinguish discovery scope from dependency resolution scope"
+description: "Separate goal-oriented discovery from targeted dependency resolution and access permissions."
+x-formula-asset-id: d016-discovery-and-resolution-scope.b81f4ca7-afa5-4be1-8ae1-27f5a72fe6f6
+status: draft
+---
+
 # D016 — Distinguish discovery scope from dependency resolution scope
 
 **Status:** Founder agreed; effective upon approved merge. Resolution mechanics and context selector syntax remain open.

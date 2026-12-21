@@ -1,3 +1,11 @@
+---
+type: Architecture Decision
+title: "D015 — Distinguish canonical records, membership references and relocation redirects"
+description: "Distinguish canonical, reference and redirect roles, with per-base UUID uniqueness and relocation behavior."
+x-formula-asset-id: d015-catalog-record-roles-and-relocation.cae42be7-327c-43e9-8641-399525a4217b
+status: draft
+---
+
 # D015 — Distinguish canonical records, membership references and relocation redirects
 
 **Status:** Founder agreed to these record roles, declarative redirects and per-base asset UUID uniqueness for MVP; effective upon approved merge. Exact serialization and resolution contract remain open.

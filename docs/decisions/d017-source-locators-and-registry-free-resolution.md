@@ -1,3 +1,11 @@
+---
+type: Architecture Decision
+title: "D017 — Source locators and registry-free reference resolution"
+description: "Use native source locators and optional direct base locations without requiring a registry."
+x-formula-asset-id: d017-source-locators-and-registry-free-resolution.7487f794-1b20-4031-9e2e-df0f58bfd2a0
+status: draft
+---
+
 # D017 — Source locators and registry-free reference resolution
 
 **Status:** Founder agreed to optional direct locations and local/external source locator distinction; effective upon approved merge. Exact field shapes, supported locator forms, relative anchor and resolution precedence remain design/feasibility questions.

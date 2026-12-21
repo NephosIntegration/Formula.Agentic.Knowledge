@@ -1,3 +1,11 @@
+---
+type: Architecture Decision
+title: "D019 — Catalog discovery and canonical knowledge/provenance ownership"
+description: "Distinguish catalog discovery metadata from canonical content and associated provenance."
+x-formula-asset-id: d019-catalog-discovery-and-provenance-ownership.62e19efe-3f70-4d0a-ab32-425efde9b720
+status: draft
+---
+
 # D019 — Catalog discovery and canonical knowledge/provenance ownership
 
 **Status:** Founder agreed; effective upon approved merge. The minimal field set, metadata vocabulary and reconciliation mechanics remain open.

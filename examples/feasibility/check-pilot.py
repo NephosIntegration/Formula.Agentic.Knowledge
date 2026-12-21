@@ -280,15 +280,15 @@ def main():
     repo = Path(__file__).resolve().parents[2]
     with TemporaryDirectory(prefix="formula-feasibility-") as directory:
         root = Path(directory).resolve()
-        # Copy the two actual base records and their native documents, plus
-        # the small second base/registry. The upstream OKF validation of the
-        # full documentation bundle is documented in the separate first pilot.
-        for relative in ("knowledge.yml", "docs/01-foundations.md",
-                         "docs/engineering/source-documentation.md"):
+        # Copy the actual base manifest, catalog and document tree, plus
+        # the small second base/registry. The resolver reads only the selected
+        # concept content; copying the full contiguous tree keeps all catalog
+        # locators valid as the project adopts additional documents.
+        for relative in ("knowledge.yml",):
             target = root / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(repo / relative, target)
-        for relative in ("catalog", "examples/feasibility/catalog-only"):
+        for relative in ("catalog", "docs", "examples/feasibility/catalog-only"):
             shutil.copytree(repo / relative, root / relative)
         target = root / "examples/feasibility/registry.yml"
         shutil.copy2(repo / "examples/feasibility/registry.yml", target)

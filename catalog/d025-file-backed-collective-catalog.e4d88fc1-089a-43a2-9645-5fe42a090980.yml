@@ -1,0 +1,7 @@
+# Canonical record for a project knowledge concept; the ID matches its frontmatter.
+# Source paths are relative to knowledge.yml, not this record.
+id: d025-file-backed-collective-catalog.e4d88fc1-089a-43a2-9645-5fe42a090980
+role: canonical
+title: "D025 — Prefer a collective per-record file-backed catalog"
+description: "Prefer individual record files forming a collective catalog without a mandatory aggregate index."
+source: docs/decisions/d025-file-backed-collective-catalog.md

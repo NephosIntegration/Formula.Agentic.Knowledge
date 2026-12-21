@@ -1,3 +1,11 @@
+---
+type: Architecture Decision
+title: "D018 — Permit source-specific human-readable context selectors"
+description: "Allow human- and agent-readable context selectors without universal selector syntax."
+x-formula-asset-id: d018-permissive-context-selectors.8fc5f01e-727e-4cbe-b3e8-c6f48cebdc43
+status: draft
+---
+
 # D018 — Permit source-specific human-readable context selectors
 
 **Status:** Founder agreed to permissive, human- and agent-readable context selectors; effective upon approved merge. Exact field serialization and supported retrieval/evaluation mechanisms remain open.

@@ -1,3 +1,11 @@
+---
+type: Decision Register
+title: "Discovery review and decision register"
+description: "Discovery synthesis, original architectural decisions and traceability to later decisions."
+x-formula-asset-id: discovery-and-decisions.50469de9-57bc-4b3f-8ac9-05d080674ede
+status: draft
+---
+
 # Discovery review and decision register
 
 **Source:** Formula.Agentic.Knowledge discovery conversation, December 2026. This document is a reviewed synthesis, not a raw transcript. Decisions marked established reflect the agreed direction; illustrative schema examples, names and realization details remain proposals.

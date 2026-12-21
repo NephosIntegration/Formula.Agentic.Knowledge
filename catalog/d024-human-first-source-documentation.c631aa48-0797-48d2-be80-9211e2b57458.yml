@@ -1,0 +1,7 @@
+# Canonical record for a project knowledge concept; the ID matches its frontmatter.
+# Source paths are relative to knowledge.yml, not this record.
+id: d024-human-first-source-documentation.c631aa48-0797-48d2-be80-9211e2b57458
+role: canonical
+title: "D024 — Human-first source documentation and maintainability"
+description: "Require human-first code, script and schema documentation and maintainability review."
+source: docs/decisions/d024-human-first-source-documentation.md

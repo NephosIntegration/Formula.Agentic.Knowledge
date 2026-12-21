@@ -1,3 +1,11 @@
+---
+type: Engineering Standard
+title: "Formula.Agentic engineering conventions"
+description: "TOGAF-inspired architecture, C4 views, documentation ownership and engineering collaboration conventions."
+x-formula-asset-id: engineering-conventions.1c9ac4c4-cbb4-4dcb-807c-2f32391c3bb7
+status: draft
+---
+
 # Formula.Agentic engineering conventions
 
 **Status:** Proposed until approved and merged into `main`; effective upon that maintainer-approved merge as the initial Formula.Agentic engineering conventions for this repository. Intended as ecosystem-wide guidance, with Formula.Agentic.Knowledge as the first adopter. The existing project discovery artifacts and requirements remain intact. These conventions govern developing Formula projects, not the interchange format or governance of knowledge assets.
