@@ -49,7 +49,7 @@ Scenario: Discover embedded and external knowledge through one catalog
   And an optional embedded collection home document is cataloged if maintained as knowledge
 ```
 
-### MVP-02 — Goal-oriented federation (D005, D016, D017)
+### MVP-02 — Goal-oriented federation (D005, D016, D017, D019)
 
 ```gherkin
 Scenario: Scope discovery before retrieving catalogs
@@ -59,6 +59,12 @@ Scenario: Scope discovery before retrieving catalogs
   Then it identifies candidate bases before inspecting their catalogs
   And may use one or multiple relevant bases
   And distinguishes relevance from permission to access a source
+
+Scenario: Select candidate assets from catalog discovery metadata
+  Given a selected base catalogs assets with sufficient descriptive metadata
+  When a consumer selects candidates for an objective
+  Then it can use catalog records without retrieving every canonical document
+  And it distinguishes candidate selection from source verification
 
 Scenario: Resolve a cross-base reference without a registry
   Given a selected catalog references an asset in another base
@@ -172,7 +178,7 @@ Scenario: Detect unresolved references rather than fabricate resolution
   And knowledge is not invented from the reference alone
 ```
 
-### MVP-06 — Contextual consumption (D003, D006, D016, D018)
+### MVP-06 — Contextual consumption (D003, D006, D016, D018, D019)
 
 ```gherkin
 Scenario: Interpret an independently identifiable unit in context
@@ -213,6 +219,20 @@ Scenario: Report inaccessible or excluded context
   And reports incomplete context without inventing the missing knowledge
   And it does not bypass underlying source permissions
 
+Scenario: Retrieve canonical content and associated provenance
+  Given a catalog describes a relevant embedded OKF asset
+  And its canonical document is accessible and includes associated provenance
+  When the consumer retrieves and interprets that asset
+  Then it uses the designated document for knowledge content and document-associated provenance
+  And distinguishes catalog discovery or membership information from source evidence
+
+Scenario: Report a stale discovery projection
+  Given a catalog projects a document-owned descriptive value
+  And the accessible canonical document shows a different value
+  When applicable curation or validation compares them
+  Then it reports the inconsistency or recommends reconciliation
+  And does not silently treat the catalog projection as authoritative content
+
 Scenario: Interpret metadata without imposing universal policy
   Given an asset carries a defined optional maturity or authority attribute
   When a consumer evaluates it for a particular objective
@@ -221,7 +241,7 @@ Scenario: Interpret metadata without imposing universal policy
   And metadata does not confer action authorization
 ```
 
-### MVP-07 — Deterministic conformance (D008, D009, D014, D017, D018)
+### MVP-07 — Deterministic conformance (D008, D009, D014, D017, D018, D019)
 
 ```gherkin
 Scenario: Validate maintained declarative artifacts

@@ -91,6 +91,7 @@ Behavioral decisions are traced to the authoritative [candidate MVP requirements
 | D016 | MVP-02 and MVP-06: scoped discovery, context resolution and access limitations |
 | D017 | MVP-01, MVP-02, MVP-04 and MVP-07: local/external locators, registry-free resolution and identity checks |
 | D018 | MVP-06 and MVP-07: whole-source and source-specific selectors, contextual limitations and permissive validation |
+| D019 | MVP-02, MVP-06 and MVP-07: catalog-first discovery, canonical provenance and stale metadata limitations |
 
 
 - [D012 — Adopt Open Knowledge Format as the initial internal knowledge representation](decisions/d012-okf-adoption.md). The decision is maintained separately to preserve the original discovery baseline.
@@ -100,6 +101,7 @@ Behavioral decisions are traced to the authoritative [candidate MVP requirements
 - [D016 — Distinguish discovery scope from dependency resolution scope](decisions/d016-discovery-and-resolution-scope.md).
 - [D017 — Source locators and registry-free reference resolution](decisions/d017-source-locators-and-registry-free-resolution.md).
 - [D018 — Permit source-specific human-readable context selectors](decisions/d018-permissive-context-selectors.md).
+- [D019 — Catalog discovery and canonical knowledge/provenance ownership](decisions/d019-catalog-discovery-and-provenance-ownership.md).
 
 ## Architecture review findings
 
