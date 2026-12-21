@@ -34,10 +34,10 @@ The initial decision does not prescribe a bundle location, extension names, impl
 
 | ID | Question | Why it matters / next experiment |
 |---|---|---|
-| O01 | UUID encoding, readable descriptor, equality and revision semantics | Rename, move and revise an asset; demonstrate identity remains stable. Review D014's candidate combined descriptor.UUID syntax and whether the descriptor remains fixed; test equality and validation. |
-| O02 | Canonical reference syntax and resolution after a move | Two local catalogs refer to the same asset. Move it manually; verify known refs and detect broken refs. Compare direct location plus UUID vs a minimal redirect only if justified. |
+| O01 | UUID encoding, readable descriptor, equality and revision semantics | Rename, move and revise an asset; demonstrate identity remains stable. Specify D014's descriptor.UUID grammar and mutable descriptor behavior; test UUID equality and validation. |
+| O02 | Canonical reference syntax and resolution after a move | Two local catalogs refer to the same asset. Move it manually; verify known refs and detect broken refs. Specify qualified base/asset addresses vs direct locators and compare a minimal redirect only if justified. |
 | O03 | Minimum contextual representation | Compare whole-document, section/anchor and contextual references. Avoid an exhaustive hierarchy or arbitrary locator language. |
-| O04 | Base/registry identity and discovery location | Decide how base identity, registry entry hints, relative/remote locators and catalog discovery work; handle mismatched or stale manifest hints. |
+| O04 | Base/registry identity and discovery location | Specify stable base identity, uniqueness in a registry, qualified addressing, registry entry hints, relative/remote locators and catalog discovery; handle mismatched or stale manifest hints. |
 | O05 | Core metadata and vocabulary | Choose only fields demonstrated by use cases; determine minimal vocabulary documentation/format, extension naming/types and unknown-attribute treatment. Avoid inventing dozens of keys. |
 | O06 | Schema versioning and conformance | Candidate JSON Schema and YAML parsing; decide schema versions, compatibility and how file references are verified. |
 | O07 | Canonical versus membership metadata | Determine whether context-specific annotations are needed, and if present how they avoid overriding canonical authority or truth. |
