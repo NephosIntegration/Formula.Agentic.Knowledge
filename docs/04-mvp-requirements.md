@@ -305,12 +305,21 @@ Scenario: Retrieve canonical content and associated provenance
   Then it uses the designated document for knowledge content and document-associated provenance
   And distinguishes catalog discovery or membership information from source evidence
 
+Scenario: Use collection-specific discovery labels for the same logical asset
+  Given distinct knowledge bases catalog the same canonical asset UUID
+  And their catalog titles and descriptions faithfully reflect their different collection purposes
+  When applicable discovery or structural validation inspects the records
+  Then both records preserve the same logical asset identity
+  And differing discovery wording alone is not a conformance failure or evidence of staleness
+  And canonical source metadata and provenance remain distinct from local labels
+
 Scenario: Report a stale discovery projection
   Given a catalog projects a document-owned descriptive value
   And the accessible canonical document shows a different value
   When applicable curation or validation compares them
   Then it reports the inconsistency or recommends reconciliation
   And does not silently treat the catalog projection as authoritative content
+  And it does not automatically rewrite the catalog or source
 
 Scenario: Discover optional base vocabulary
   Given a knowledge base advertises an accessible vocabulary explaining its custom attributes

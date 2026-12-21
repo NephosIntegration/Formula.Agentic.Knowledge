@@ -45,4 +45,4 @@ Field names, serialization/types and local target representation remain to be sp
 
 ## Follow-up
 
-Formalize the approved field set and simplest representation for attributes/vocabulary advertisement. Determine which source metadata may be projected into the catalog and how it is reconciled. Test required core validation, unknown custom metadata, optional vocabulary use and missing external provenance. These are architectural decisions and candidate acceptance behavior, not implemented schema or governance.
+Formalize the approved field set and simplest representation for attributes/vocabulary advertisement. D019 establishes independent collection-facing discovery labels and descriptions; known literal projections may be checked, without requiring exact copies or mandatory synchronization. Specify optional vocabulary and local annotations without overriding source evidence. Test required core validation, unknown custom metadata, optional vocabulary use and missing external provenance. These are architectural decisions and candidate acceptance behavior, not implemented schema or governance.
