@@ -1,0 +1,14 @@
+# Optional feasibility registry. All locations are relative to this registry file.
+# Descriptions support preliminary discovery; they are not access grants.
+contract_version: "0.1-draft"
+id: feasibility-registry.9f235283-4861-4c72-952d-0b13735d1016
+title: Formula.Agentic.Knowledge feasibility registry
+bases:
+  - id: formula-knowledge.19e9283e-88ab-4e26-9107-6ca55baec410
+    title: Formula.Agentic.Knowledge project knowledge
+    description: Selected project knowledge and engineering standards for the project's own dogfooding.
+    location: ../../knowledge.yml
+  - id: reference-library.c8e1ad1b-d5da-4aad-be48-e55a4c3aae2f
+    title: Reference Library
+    description: Selected engineering and provenance references for the federation feasibility exercise.
+    location: catalog-only/knowledge.yml

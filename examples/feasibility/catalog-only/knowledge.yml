@@ -1,0 +1,7 @@
+# Catalog-only fixture: intentionally contains no docs/ or embedded OKF bundle.
+# This draft Formula version is independent of the internal project's OKF version.
+contract_version: "0.1-draft"
+id: reference-library.c8e1ad1b-d5da-4aad-be48-e55a4c3aae2f
+title: Reference Library
+description: Selected engineering and provenance references for the federation feasibility exercise.
+catalog: catalog/

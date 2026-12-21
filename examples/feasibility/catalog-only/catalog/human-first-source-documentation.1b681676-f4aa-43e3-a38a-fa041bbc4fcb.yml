@@ -1,0 +1,8 @@
+# Membership reference: selects an existing asset without owning or copying its content.
+# The direct base locator is relative to this base's manifest directory, not this record file.
+id: human-first-source-documentation.1b681676-f4aa-43e3-a38a-fa041bbc4fcb
+role: reference
+title: Human-first source documentation standard (ENG-DOC-01)
+description: Required teaching-oriented source documentation and human maintainability review.
+target: base.formula-knowledge.19e9283e-88ab-4e26-9107-6ca55baec410/asset.human-first-source-documentation.1b681676-f4aa-43e3-a38a-fa041bbc4fcb
+base_location: ../../../knowledge.yml
