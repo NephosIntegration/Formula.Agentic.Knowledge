@@ -2,7 +2,7 @@
 
 **Status:** Candidate | Accepted | Superseded  
 **Source / rationale:** [objective, stakeholder, evidence]  
-**Related:** [decisions, architecture, specifications]
+**Related:** [decision IDs, architecture, specifications; applicability and coverage]
 
 ## Requirement
 
@@ -23,7 +23,7 @@ Scenario: SCN-NNN — [Failure or boundary behavior]
   Then [observable handling or refusal]
 ```
 
-Replace placeholder IDs with distinct stable values when adopting this template. Include other scenarios only as needed; avoid asserting unobservable model internals.
+Replace placeholder IDs with distinct stable values when adopting this template. Preserve existing stable scenario names/IDs. Include relevant success, failure and boundary cases; use separate scenarios or Scenario Outlines for alternatives. Avoid asserting unobservable model internals. Map behavioral ADRs to the canonical requirement and scenarios, update them with accepted changes, and identify intentional gaps and review triggers. Do not copy the same normative behavior into multiple documents.
 
 ## Validation / traceability
 

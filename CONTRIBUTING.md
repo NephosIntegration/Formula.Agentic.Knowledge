@@ -9,7 +9,7 @@ Read the [engineering conventions](docs/engineering/README.md) and [current road
 1. Establish the objective and inspect relevant current artifacts. Identify affected requirement, decision and specification IDs; do not treat research as an approved design.
 2. Determine the smallest useful change under PEP. Document options and trade-offs for consequential decisions; routine editorial changes do not require an ADR.
 3. Create a focused branch from the intended base (normally `main`), for example `docs/engineering-conventions` or `feat/knowledge-validation`. Keep unrelated changes separate and preserve existing contributor work.
-4. For a behavioral change, use the project's OpenSpec workflow once initialized. Before then, document proposed behavior and review it against the candidate MVP requirements. Do not manufacture implementation or initialize tooling as a side effect of a documentation-only task.
+4. For behavioral changes, update the canonical requirements and Gherkin acceptance scenarios (including applicable failure/boundary behavior) alongside the decision, or explicitly link existing coverage. Use the project's OpenSpec workflow once initialized; before then maintain candidate behavior in the MVP requirements. If intentionally deferred, record the gap and its review trigger. Do not manufacture implementation or initialize tooling as a side effect of a documentation-only task.
 5. Update affected authoritative artifacts and links together; include source diagrams when diagrams change. Record actual validation performed and any limitations.
 6. Commit with a concise, descriptive message and open a pull request for review. Prefer small coherent commits. Describe purpose, scope, decisions, validation and unresolved risks. Do not merge without maintainer approval.
 
@@ -18,6 +18,7 @@ Read the [engineering conventions](docs/engineering/README.md) and [current road
 - [ ] Objective, scope and non-goals are clear; changes honor PEP and PIE.
 - [ ] Current architecture, decisions and proposed/maintained specifications agree or explicitly identify differences.
 - [ ] New durable requirements and significant decisions have stable references.
+- [ ] Each accepted behavioral decision links to current requirements and Gherkin scenarios covering observable success and relevant failure/boundary behavior, or explicitly documents existing coverage or a deferred gap. Non-behavioral decisions need no artificial scenarios.
 - [ ] Research claims link to their sources; uncertainty and evidence limitations are visible.
 - [ ] Diagram sources, captions, links and paths are consistent; inspect rendered diagrams where possible.
 - [ ] README changes introduce or orient readers; development progress remains in the roadmap, issue tracking or Git history.

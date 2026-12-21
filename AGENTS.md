@@ -18,7 +18,7 @@ These repository-local instructions apply to work in Formula.Agentic.Knowledge. 
 ## Maintain durable artifacts
 
 - Use the [engineering conventions](docs/engineering/README.md) for documentation ownership and TOGAF-inspired architecture/C4 views. Maintain DOT or Mermaid source, not hand-edited generated graphics.
-- Preserve stable requirement, decision and scenario references; link rather than duplicate. Use Gherkin-style observable scenarios for behavior.
+- Preserve stable requirement, decision and scenario references; link rather than duplicate. In the same reviewed change as any accepted behavioral decision, add/update its canonical requirements and Gherkin-style observable success and relevant failure/boundary scenarios, or identify existing coverage with stable references. Record any intentional gap or non-behavioral decision rationale; do not invent scenarios for editorial/philosophical changes.
 - Use OpenSpec for behavioral changes once installed; do not present candidate requirements as maintained specs or initialize it merely to edit docs.
 - Validate deterministically where possible and report exactly what was tested, not tested, or remains uncertain. Do not mark work complete because an instruction or example exists.
 - Follow the [README convention](docs/engineering/README.md#readme-convention-a-durable-introduction) and Diátaxis-inspired documentation guidance. Keep the README durable, concise and truthful about available versus planned capabilities; no progress diaries or broad speculative changes.

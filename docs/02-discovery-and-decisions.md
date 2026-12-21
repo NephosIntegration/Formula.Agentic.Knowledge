@@ -80,6 +80,17 @@
 
 ### Subsequent architectural decisions
 
+Behavioral decisions are traced to the authoritative [candidate MVP requirements and Gherkin scenarios](04-mvp-requirements.md) through requirement heading decision references and this review crosswalk. This is a navigation aid, not a second normative specification.
+
+| Decision | Behavioral coverage |
+|---|---|
+| D012 | MVP-01: adopt embedded OKF and discover external native sources |
+| D013 | MVP-01: catalog-only, embedded and mixed bases |
+| D014 | MVP-04 and MVP-07: canonical identity reuse, identifier grammar and identity consistency |
+| D015 | MVP-04 and MVP-05: membership versus redirects, relocation, mismatches and cycles |
+| D016 | MVP-02 and MVP-06: scoped discovery, context resolution and access limitations |
+
+
 - [D012 — Adopt Open Knowledge Format as the initial internal knowledge representation](decisions/d012-okf-adoption.md). The decision is maintained separately to preserve the original discovery baseline.
 - [D013 — A knowledge base is a catalog-centered collection, not an OKF bundle](decisions/d013-catalog-centered-knowledge-base.md).
 - [D014 — Shared asset identity across catalogs and documents](decisions/d014-document-owned-identity.md) (unified identity, descriptor.UUID convention and UUID-only immutability; provisional `x-formula-asset-id`; adopted typed address grammar; resolution under review).

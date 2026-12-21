@@ -8,7 +8,9 @@ A person can maintain, intentionally adopt, discover, reference, reorganize and 
 
 ## Acceptance scenarios
 
-### MVP-01 — Standalone knowledge base (D001, D009, D012, D013)
+The current scenario owners are MVP-01–MVP-08. The decision references in their headings associate the behavioral requirements with their architectural rationale. Stable descriptive scenario names identify individual acceptance cases. These requirements and scenarios are the working specification until OpenSpec is initialized; ADRs should link here rather than duplicate them.
+
+### MVP-01 — Standalone knowledge base (D001, D002, D009, D012, D013)
 
 ```gherkin
 Scenario: Discover knowledge in an independent base
@@ -18,6 +20,11 @@ Scenario: Discover knowledge in an independent base
   Then it can discover and retrieve the relevant asset and its applicable context
   And no registry, server or mandatory agent distribution is required
 
+Scenario: Maintain a base for an individual without organizational infrastructure
+  Given an individual maintains a local conforming manifest, catalog and accessible source
+  When applicable validation and consumption inspect the base
+  Then the base can be maintained and consumed without a user management or organizational hierarchy service
+
 Scenario: Discover a catalog-only knowledge base
   Given a conforming base identifies its catalog
   And all catalog assets reference external canonical sources
@@ -25,6 +32,13 @@ Scenario: Discover a catalog-only knowledge base
   When applicable validation and discovery inspect the base
   Then the absence of embedded documents is not a conformance failure
   And the consumer can discover the cataloged external assets
+
+Scenario: Adopt embedded knowledge in the selected internal representation
+  Given a maintainer intends to adopt an internal knowledge document
+  When applicable contract validation inspects the proposed document and catalog record
+  Then the embedded document conforms to the adopted OKF representation and Formula asset identity contract
+  And a nonconforming embedded document cannot be reported as conformant
+  And an external native source is not rejected solely for lacking OKF frontmatter
 
 Scenario: Discover embedded and external knowledge through one catalog
   Given a base contains maintained embedded knowledge in OKF format
@@ -74,7 +88,7 @@ Scenario: Curate existing knowledge independently
   And changes require applicable validation and intentional adoption
 ```
 
-### MVP-04 — Shared knowledge (D004, D006, D011)
+### MVP-04 — Shared knowledge (D004, D006, D011, D014, D015)
 
 ```gherkin
 Scenario: Reference existing canonical knowledge
@@ -84,6 +98,12 @@ Scenario: Reference existing canonical knowledge
   Then the same immutable logical identity is preserved
   And no independent copy of the authoritative content is required
   And the consumer can identify its canonical source
+
+Scenario: Distinguish membership from relocation during discovery
+  Given a catalog contains canonical assets, membership references and relocation redirects
+  When a consumer discovers maintained knowledge in that base
+  Then canonical and membership records participate in relevant discovery
+  And redirect records alone do not establish current collection membership
 ```
 
 ### MVP-05 — Knowledge reorganization (D004, D011, D014, D015)
@@ -106,12 +126,17 @@ Scenario: Resolve an old canonical address through a relocation redirect
   And the original redirect does not represent another canonical copy
   And it does not itself imply continued membership in the original base
 
-Scenario: Reject a mismatched or circular reference chain
+Scenario: Reject a mismatched reference chain
   Given a reference or redirect resolves to a different asset UUID
-  Or the resolution chain contains a cycle
   When applicable validation or consumption attempts resolution
-  Then the invalid chain is reported
-  And the consumer does not accept a substitute asset or repeat the cycle indefinitely
+  Then the identity mismatch is reported
+  And the consumer does not accept a substitute asset
+
+Scenario: Detect a circular reference chain
+  Given the resolution chain contains a cycle
+  When applicable validation or consumption attempts resolution
+  Then the cycle is reported
+  And the consumer does not repeat the cycle indefinitely
 
 Scenario: Detect unresolved references rather than fabricate resolution
   Given an asset reference no longer resolves
@@ -136,7 +161,7 @@ Scenario: Resolve a relevant dependency without expanding discovery
   And that base is not selected for ordinary discovery
   And the identified material is relevant, accessible and not explicitly excluded
   When the consumer resolves the selected asset and its necessary dependencies
-  Then it may retrieve the specific context or canonical material
+  Then it retrieves the necessary specific context or canonical material
   And it does not automatically search the other base for unrelated knowledge
   And it does not treat the reference as action authorization
 
@@ -164,13 +189,17 @@ Scenario: Validate maintained declarative artifacts
   Then it returns success for applicable checks
   And repeated checks on identical input are consistent
 
-Scenario: Reject deterministically invalid records
-  Given a fixture violates a required schema constraint
-  Or a canonical identity is duplicated within the inspected catalog scope
-  Or a required local reference is deterministically broken
+Scenario Outline: Reject deterministically invalid records
+  Given a fixture with <violation>
   When the validator performs applicable checks
   Then it reports the violation with actionable context
   And the adoption workflow does not claim successful conformance
+
+  Examples:
+    | violation |
+    | a required schema constraint violation |
+    | a duplicate canonical identity within the inspected catalog scope |
+    | a deterministically broken required local reference |
 
 Scenario: Validate identifiers and qualified address grammar
   Given the adopted D014 identifier and address grammar
