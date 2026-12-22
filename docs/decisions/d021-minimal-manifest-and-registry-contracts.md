@@ -26,10 +26,10 @@ A standalone base has its own identity and discoverable catalog. A registry is o
 | Human-readable title | Yes | Present the collection to humans and agents |
 | Concise description | Yes | Explain the collection purpose/scope for discovery |
 | Catalog locator/declaration | Yes | Identify its authoritative Formula catalog, including a catalog-only base |
-| Home knowledge document reference | No | Optional OKF document describing the collection in more detail; cataloged if maintained as knowledge |
+| Home knowledge document reference | No | Optional cataloged unit providing collection orientation through a managed or unmanaged source |
 | Vocabulary advertisement | No | Locate optional local metadata vocabulary or explanatory document |
-| Feedback advertisement | No | Describe an existing feedback mechanism and submission guidance |
-| Ownership/attribution and extensible attributes | No | Descriptive local information without universal authorization or governance meaning |
+| Feedback advertisement | No | Locate an existing feedback mechanism with optional guidance or linked instructions |
+| Descriptive attribution and extensible attributes | No | Descriptive local information without universal authorization or governance meaning |
 
 The manifest need not include an OKF bundle, registry association, organizational hierarchy, user permissions, or rich policies. A manifest and catalog have different logical responsibilities; their physical separation or combination is not fixed by this decision.
 
@@ -49,44 +49,19 @@ Each registry entry requires:
 
 Base UUIDs are unique within an individual registry's entries; the same base can be independently registered in different registries without changing its identity. An entry describes and locates a base, not its units. Registry title/description projections of base metadata may become stale; verify the requested base UUID on retrieval, do not silently accept another base, and surface observed stale hints. A registry must not be required to discover a standalone base or to resolve a cross-base reference that has usable direct context (D017).
 
-### Illustrative shapes, not yet schema
+### Initial file-backed representation
 
-Base manifest:
+Use OKF Markdown for the manifest and optional registry. The working conventions are `knowledge.md` with `type: Knowledge Base` and `x-fak-knowledge-base`, and `registry.md` with `type: Knowledge Base Registry` and `x-fak-registry`. The OKF title and description supply the document’s discovery fields. Put version, identity and FAK relationships in the extension. The body may orient a reader without replacing `home.id` or establishing catalog membership. The filenames are conventions. Explicit locators and the expected extension identify the document.
 
-```yaml
-contract_version: "0.2-draft"
-id: general-principles.23b6bc6e-16fd-4d7c-8613-6b22372b6601
-title: General Principles
-description: Reusable principles for purposeful human and AI collaboration.
-catalog: catalog/
-# Optional: explicit relationships to local cataloged knowledge units
-home:
-  id: collection-home.550e8400-e29b-41d4-a716-446655440001
-vocabulary:
-  id: collection-vocabulary.550e8400-e29b-41d4-a716-446655440002
-feedback:
-  location: https://example.org/issues
-  guidance: Describe the concern, evidence and limitations; do not include secrets.
-attribution:
-  organization: Example maintainer
-attributes:
-  purpose: project-knowledge
-```
+| Representation | Trade-off |
+|---|---|
+| Keep standalone YAML | Direct mapping for YAML consumers. Human context needs a separate artifact or an embedded text field. |
+| Adopt OKF Markdown for both | Reuses the catalog’s frontmatter pattern and puts prose next to the contract. Readers must extract the frontmatter. Generic OKF scanners can surface administrative documents as concepts. |
+| Maintain both forms | Supports existing YAML readers during transition, with duplicate mappings and the need for precedence rules. This draft has no demonstrated need for parallel forms. |
 
-Registry:
+Moving from the earlier draft changes explicit manifest paths and requires coordinated updates to registry locators, direct reference hints, examples and fixture readers. IDs and locator anchors stay stable. OKF path conventions apply to native OKF fields. FAK extension fields follow [D017](d017-source-locators-and-registry-free-resolution.md). Neither manifest takes the place of an OKF bundle index. The presence of a registry does not trigger automatic discovery or enrollment.
 
-```yaml
-contract_version: "0.2-draft"
-id: personal-knowledge.670e8400-e29b-41d4-a716-446655440000
-title: Personal Knowledge
-bases:
-  - id: general-principles.23b6bc6e-16fd-4d7c-8613-6b22372b6601
-    title: General Principles
-    description: Reusable principles for purposeful human and AI collaboration.
-    location: ../general-principles/knowledge.yml
-```
-
-The [logical data model](../logical-data-model.md#manifest-and-registry) describes the optional draft fields now exercised in the project manifest, with concrete unit IDs. MVP-01, MVP-07 and MVP-08 describe their acceptance boundaries. The minimal catalog-only example intentionally omits them.
+The [project manifest](../../knowledge.md) and [project registry](../../registry.md) exercise actual adoption. The [experimental registry](../../examples/feasibility/registry.md) serves the separate federation exercise. See the [logical data model](../logical-data-model.md#manifest-and-registry) for field ownership and MVP-01, MVP-02, MVP-07 and MVP-08 for candidate acceptance behavior.
 
 ## Registry and client permission boundary
 

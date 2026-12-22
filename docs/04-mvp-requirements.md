@@ -34,6 +34,14 @@ Scenario: Discover knowledge in an independent base
   Then it can discover and retrieve the relevant unit and its applicable context
   And no registry, server or mandatory agent distribution is required
 
+Scenario: Read a Markdown base manifest
+  Given a Markdown document supplies OKF title and description
+  And x-fak-knowledge-base supplies its version, base ID and catalog location
+  When a consumer opens the explicitly located manifest
+  Then the relative catalog location is resolved from the manifest directory
+  And the manifest body does not establish unit membership
+  And no registry is needed
+
 Scenario: Maintain a base for an individual without organizational infrastructure
   Given an individual maintains a local conforming manifest, catalog and accessible source
   When applicable validation and consumption inspect the base
@@ -97,6 +105,13 @@ Scenario: Omit optional manifest advertisements
 ### MVP-02 — Goal-oriented federation (D005, D016, D017, D019, D021, D026)
 
 ```gherkin
+Scenario: Read a selected Markdown registry
+  Given an explicitly selected Markdown registry advertises a base through x-fak-registry
+  When a consumer reads the registry
+  Then it interprets the base locator relative to the registry directory
+  And it verifies the advertised base UUID upon permitted retrieval
+  And registry presence alone establishes neither automatic discovery nor authorization
+
 Scenario: Scope discovery before retrieving catalogs
   Given a registry describes several independently managed bases
   And its entries contain relevant descriptive metadata
@@ -432,6 +447,19 @@ Scenario: Validate maintained declarative artifacts
   Then it returns success for applicable checks
   And repeated checks on identical input are consistent
 
+Scenario: Distinguish OKF conformance from valid manifest data
+  Given an OKF Markdown document is presented as a FAK base manifest or registry
+  And its expected FAK extension omits the independently required contract version
+  When its conformance is assessed
+  Then the missing FAK version is reported separately from OKF results
+  And document prose does not supply the missing version
+
+Scenario: Keep base attribution descriptive
+  Given the manifest's attribution has only a maintainer or only an organization
+  When structural conformance is assessed
+  Then omission of the other attribution field alone is permitted
+  And the field establishes no verified source authorship or access authority
+
 Scenario: Distinguish native conformance from Formula conformance
   Given an embedded document passes native OKF validation
   And it lacks the required managed source identity
@@ -684,6 +712,18 @@ Scenario: Separate unverified sources from valid structure
 ### MVP-08 — Feedback without a service (D010, D021)
 
 ```gherkin
+Scenario: Permit a feedback location without guidance or instructions
+  Given the manifest advertises feedback.location alone
+  When the feedback advertisement is assessed
+  Then omission of guidance and instructions is permitted
+
+Scenario: Resolve optional feedback instructions through the catalog
+  Given the manifest advertises a feedback location and instructions.id
+  And the local catalog contains a matching canonical or reference entry
+  When applicable relationship integrity is assessed
+  Then the instructions use the same eligibility and scope rules as home and vocabulary
+  And the advertisement grants no retrieval or submission authority
+
 Scenario: Discover an existing feedback channel without submitting
   Given a base manifest advertises a feedback location and guidance
   When a consumer prepares an evidence-based gap report

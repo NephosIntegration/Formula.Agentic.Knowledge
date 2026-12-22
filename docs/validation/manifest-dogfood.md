@@ -8,7 +8,7 @@
 
 | Capability | Artifact / boundary |
 |---|---|
-| Standalone base and optional home | Root [manifest](../../knowledge.yml) points to the cataloged [home](../knowledge-base-home.md) by unit identity. |
+| Standalone base and optional home | Root [current manifest](../../knowledge.md) points to the cataloged [home](../knowledge-base-home.md) by unit identity. |
 | Metadata vocabulary | Local [vocabulary](../metadata-vocabulary.md) has its own catalog entry and documents optional project attributes. |
 | Feedback | Manifest advertises GitHub Issues and human-readable submission guidance; the [synthetic report](../../examples/feasibility/feedback-example.md) is not cataloged or submitted. |
 | Descriptive attribution and metadata | Base and registry examples use optional descriptive fields; these do not grant permissions or attest source authorship. |

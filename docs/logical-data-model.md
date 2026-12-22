@@ -108,18 +108,21 @@ An unmanaged source has no Formula-required internal attributes. Record the loca
 
 ## Manifest and registry
 
-D021 retains their independent IDs and minimum responsibilities. Base manifest: `contract_version`, `id`, `title`, `description`, `catalog` (locator); optional home, vocabulary, feedback and descriptive metadata as shown below. Registry: `contract_version`, `id`, `title`, `bases` (collection); each base descriptor has `id`, `title`, `description`, `location`; optional collection metadata. The optional draft shapes exercised by the [project manifest](../knowledge.yml) and [registry example](../examples/feasibility/registry.yml) are:
+D021 retains their independent IDs and minimum responsibilities. Base manifest: `contract_version`, `id`, `title`, `description`, `catalog` (locator); optional home, vocabulary, feedback and descriptive metadata as shown below. Registry: `contract_version`, `id`, `title`, `bases` (collection); each base descriptor has `id`, `title`, `description`, `location`; optional collection metadata. The file-backed [project manifest](../knowledge.md) and [project registry](../registry.md) use OKF Markdown. Top-level `title` and `description` carry the document labels. The `x-fak-knowledge-base` and `x-fak-registry` mappings carry the remaining FAK fields, including `contract_version` and `id`. Registry base descriptors retain their own discovery fields. Local relative locators retain the declaring manifest or registry document directory as anchor under [D017](decisions/d017-source-locators-and-registry-free-resolution.md). Optional Markdown prose can provide orientation. Membership is still determined through the catalog.
+
+Optional draft fields include:
 
 | Attribute | Draft shape and meaning |
 |---|---|
 | `home.id` | Local catalog unit ID; resolves through its entry rather than a second source locator. |
 | `vocabulary.id` | Local catalog unit ID for the advertised metadata vocabulary. |
-| `feedback.location` | Existing feedback channel locator; not a grounding source. |
-| `feedback.guidance` | Human/agent-readable submission guidance; no submission or execution permission. |
-| `attribution.organization`, `attribution.maintainer` | Optional descriptive base maintainership; not source authorship or access control. |
+| `feedback.location` | Existing feedback channel locator, required when `feedback` is present. |
+| `feedback.guidance` | Optional brief submission guidance. May coexist with `feedback.instructions`. |
+| `feedback.instructions.id` | Optional local catalog unit ID for fuller instructions. Uses the same eligibility and scope rules as `home.id` and `vocabulary.id`. |
+| `attribution.organization`, `attribution.maintainer` | Two independently optional descriptive text fields for base maintainership. Additional local roles may be documented through attributes and vocabulary. |
 | `attributes` | Optional extensible descriptive map on the base, registry and base descriptors. |
 
-Home and vocabulary are optional relationships; if advertised, their explicit ID must resolve in the declaring catalog or the limitation is reported. The draft uses local catalog IDs for these examples; broader locator forms and precise production schemas remain OpenSpec work. Feedback is optional; a missing optional advertisement is not a failure, and a present advertisement never automatically submits or ingests a report.
+Home, vocabulary and feedback instructions are optional relationships. Their IDs designate canonical or reference entries in the declaring catalog. Managed and unmanaged sources are eligible. A redirect is ineligible. An inaccessible dependency remains unverified and cannot grant permission. Base attribution supplies no verified source authorship, authority, trust, rights or access. The draft uses local catalog IDs for these examples; broader locator forms and precise production schemas remain OpenSpec work. Feedback is optional; a missing optional advertisement is not a failure, and a present advertisement never automatically submits or ingests a report.
 
 ## Deferred options
 

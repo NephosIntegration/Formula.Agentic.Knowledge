@@ -33,7 +33,7 @@ Illustrative fragment inside `x-fak-catalog-entry` using the adopted draft field
 target:
   address: base.general-principles.23b6bc6e-16fd-4d7c-8613-6b22372b6601/unit.pep.550e8400-e29b-41d4-a716-446655440000
   base:
-    location: ../general-principles/knowledge.yml
+    location: ../general-principles/knowledge.md
 ```
 
 The target identifies the desired unit and base. The optional direct location identifies the manifest's placement. A canonical record for embedded knowledge may carry a path such as `docs/principles/pep.md`; an external source might instead carry a URL or a supported local/Git locator. Source identity, logical unit identity, revision and locator remain separate.

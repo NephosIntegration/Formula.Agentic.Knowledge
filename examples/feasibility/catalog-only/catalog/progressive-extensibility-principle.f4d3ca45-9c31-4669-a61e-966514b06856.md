@@ -6,7 +6,7 @@ x-fak-catalog-entry:
   target:
     address: base.formula-knowledge.19e9283e-88ab-4e26-9107-6ca55baec410/unit.progressive-extensibility-principle.f4d3ca45-9c31-4669-a61e-966514b06856
     base:
-      location: ../../../knowledge.yml
+      location: ../../../knowledge.md
 ---
 
 # Context and applicability

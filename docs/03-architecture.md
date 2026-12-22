@@ -82,14 +82,14 @@ The following is deliberately illustrative. The names and field shapes are not s
 
 ```text
 IndependentKnowledgeBase/
-  knowledge.yml
+  knowledge.md
   catalog/
     some-entry.md
   docs/                 # optional embedded OKF knowledge; sources may be external
   _staging/             # optional candidate work area, excluded from maintained discovery
 
 WorkingEnvironment/
-  registry.yml          # optional; alternatively access a single base directly
+  registry.md          # optional base discovery document
 ```
 
 Framework repository: specification documentation, versioned schemas, reference skills, examples, validation scripts/tests and OpenSpec artifacts when implemented. It need not contain production knowledge. A base need not duplicate these framework artifacts.
@@ -104,7 +104,7 @@ Design the following separately, keeping fields minimal:
 - **Attributes:** [D020](decisions/d020-minimal-core-and-extensible-vocabulary.md) adopts a minimal required universal core and optional extensible metadata. A base may advertise a vocabulary clarifying meanings and recommended value conventions; unfamiliar domain attributes alone do not invalidate core conformance or acquire universal meaning/authority. D020 and D027 establish the approved type-specific nested catalog fields; metadata vocabulary representation and production schema remain open.
 - **Base locator and source/context:** [D017](decisions/d017-source-locators-and-registry-free-resolution.md) distinguishes locating a base manifest (known context, registry or optional direct location) from locating a canonical representation (portable base-relative path for embedded knowledge; suitable external locator otherwise). Verify requested base and unit identities and accessible managed source UUIDs separately. D017 establishes local relative anchors; exact locator normalization and supported provider forms remain open; sufficient context and revision information are still needed.
 
-Core draft field shapes are established in the logical data model. Production JSON Schema, optional extension details, version compatibility and provider locator syntax remain open. YAML and OKF Markdown are the demonstrated initial authoring formats; JSON Schema is the candidate structural validation technology. None defines all possible storage or presentation formats.
+Core draft field shapes are established in the logical data model. Production JSON Schema, optional extension details, version compatibility and provider locator syntax remain open. OKF Markdown with YAML frontmatter is the demonstrated file-backed format; JSON Schema is the candidate structural validation technology. None defines all possible storage or presentation formats.
 
 ## Discovery and consumption
 

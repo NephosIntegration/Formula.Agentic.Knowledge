@@ -22,7 +22,7 @@ Use reusable, portable, read-only validation capabilities with distinct logical 
 
 | Layer | Responsibility | Non-goal |
 |---|---|---|
-| Native OKF | Validate OKF catalog documents and embedded OKF sources against the selected upstream version; reuse appropriate upstream validator/tools | Unmanaged sources do not have a FAK-imposed format |
+| Native OKF | Validate OKF manifests, registries, catalog documents and embedded OKF sources against the selected upstream version; reuse appropriate upstream validator/tools | Unmanaged sources do not have a FAK-imposed format |
 | Formula structural contract | Parse declarative records safely, reject duplicate keys, enforce role-specific core fields and adopted identifier/address grammar; use JSON Schema Draft 2020-12 for portable schemas (D028) | No universal vocabulary enforcement or selector interpretation |
 | Referential integrity | Verify applicable base/unit UUIDs and managed source UUIDs against explicit source relationships, per-base unit UUID uniqueness across all roles (D015), competing canonical claims in inspected scope, local paths and reference/redirect resolution, cycles, missing or inaccessible targets | No global reverse-reference index or network-wide identity search |
 | Knowledge and evidence evaluation | Human/agent workflows assess meaning, relevance, provenance claims, currency, completeness and adoption decisions, with explicit limits | No claim of deterministic truth, governance enforcement, or model correctness |

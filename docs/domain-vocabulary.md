@@ -26,8 +26,8 @@ Use these terms in contracts, architecture, specifications, examples, code and d
 | Catalog Entry | Record identifying a knowledge unit for discovery or resolution. Its optional collection guidance and OKF envelope do not make it the designated knowledge source. |
 | Catalog | Collective set of entries belonging to a knowledge base. No separate catalog UUID or master index is required. |
 | Knowledge Base | Strategically organized collection of knowledge, primarily represented by a catalog and optionally containing its own sources. |
-| Base Manifest | Identifies/describes a base, locates its catalog and advertises optional capabilities or feedback. |
-| Registry | Collection of discoverable knowledge bases supporting identification, grouping and scope selection. |
+| Base Manifest | Identifies and describes a base, locates its catalog and advertises optional context or feedback. The current file-backed form uses OKF Markdown. |
+| Registry | Optional collection of base descriptors for discovery and scope selection. The current file-backed form uses OKF Markdown. |
 | Metadata Vocabulary | Documented meanings and possible values of metadata attributes, potentially advertised by a base. Distinct from this framework domain vocabulary. |
 | Provenance | Information about the origin, authorship, derivation and history of knowledge or its source. |
 | Resolution | Process of following a catalog entry to its intended knowledge unit. |

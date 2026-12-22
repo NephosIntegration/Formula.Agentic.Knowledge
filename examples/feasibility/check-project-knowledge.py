@@ -19,7 +19,7 @@ from uuid import UUID
 
 import yaml
 
-from catalog_fixture import read_entry
+from catalog_fixture import read_document, read_entry
 
 
 def require(condition, explanation):
@@ -41,7 +41,8 @@ def read_concept(path):
 
 def check_project(root):
     """Reconcile canonical records with the project concept set and indexes."""
-    manifest = yaml.safe_load((root / "knowledge.yml").read_text(encoding="utf-8"))
+    manifest_path = root / "knowledge.md"
+    manifest = read_document(manifest_path, "x-fak-knowledge-base")
     catalog = root / manifest["catalog"]
     concepts = {}
     for path in (root / "docs").rglob("*.md"):
@@ -127,6 +128,19 @@ def check_project(root):
     require(all(row["source"]["location"] != str(feedback_example.relative_to(root))
                 for row in entries_by_id.values()), "unreviewed feedback was cataloged")
     print("PASS populated home, vocabulary, feedback, attribution, attributes and unmanaged source")
+
+    # Inspect the operational registry after proving standalone discovery.
+    # The one-entry assertion protects against accidentally advertising the
+    # synthetic federation base outside its experiment.
+    registry_path = root / "registry.md"
+    registry = read_document(registry_path, "x-fak-registry")
+    require(len(registry["bases"]) == 1, "project registry must list only the project base")
+    advertised = registry["bases"][0]
+    require((registry_path.parent / advertised["location"]).resolve() == manifest_path.resolve(),
+            "project registry: locator does not name the project manifest")
+    require(UUID(advertised["id"].rsplit(".", 1)[1]) == UUID(manifest["id"].rsplit(".", 1)[1]),
+            "project registry: advertised base UUID mismatch")
+    print("PASS project registry locates only the actual project base")
 
     # The native OKF indexes are human-facing directory navigation, not a
     # competing Formula catalog. Check their simple Markdown link convention

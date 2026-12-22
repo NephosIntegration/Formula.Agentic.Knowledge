@@ -101,7 +101,7 @@ Behavioral decisions are traced to the authoritative [candidate MVP requirements
 | D018 | MVP-06 and MVP-07: whole-source and source-specific selectors, contextual limitations and permissive validation |
 | D019 | MVP-02, MVP-06 and MVP-07: catalog-first discovery, canonical provenance and stale metadata limitations |
 | D020 | MVP-06 and MVP-07: approved catalog minimum, optional base vocabulary, flexible attributes and strict core conformance |
-| D021 | MVP-01, MVP-02, MVP-07 and MVP-08: manifest and optional registry minimums, identity, uniqueness and feedback advertisement |
+| D021 | MVP-01, MVP-02, MVP-07 and MVP-08: OKF Markdown manifests and optional registries, identity, uniqueness and feedback advertisement |
 | D022 | MVP-03, MVP-05, MVP-06 and MVP-07: adoption boundary, provenance/lifecycle signals, revision evidence and optional metadata |
 | D023 | MVP-03 and MVP-07: distinct conformance layers, scoped diagnostics, read-only and versioned contracts |
 | D024 | ENG-DOC-01: cross-cutting human-first engineering standard; human review, not a runtime scenario |

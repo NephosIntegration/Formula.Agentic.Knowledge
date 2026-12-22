@@ -8,7 +8,7 @@ x-fak-catalog-entry:
   target:
     address: base.formula-knowledge.19e9283e-88ab-4e26-9107-6ca55baec410/unit.human-first-source-documentation.1b681676-f4aa-43e3-a38a-fa041bbc4fcb
     base:
-      location: ../../../knowledge.yml
+      location: ../../../knowledge.md
 ---
 
 # Context and applicability
