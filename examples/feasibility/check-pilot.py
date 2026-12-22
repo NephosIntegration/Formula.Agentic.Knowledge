@@ -350,7 +350,7 @@ def exercise(root):
     new_base_id = "relocated-feasibility.eced0865-0c96-4879-a9a7-e39654c6b07b"
     destination_manifest = destination / "knowledge.md"
     write_mapping(destination_manifest, {
-        "contract_version": "0.2-draft", "id": new_base_id,
+        "contract_version": project_manifest["contract_version"], "id": new_base_id,
         "title": "Temporary relocation", "description": "Scratch-only move.",
         "catalog": "catalog/"})
     new_record_path = destination / "catalog" / old_record_path.name

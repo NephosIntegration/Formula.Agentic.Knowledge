@@ -61,7 +61,7 @@ Scenario: Read a catalog entry independently of its designated source
   Then the OKF title and description supply the discovery labels
   And the extension supplies the unit ID, role and source relationship
   And the relative location is anchored at the declaring manifest
-  And no entry UUID, document source ID or OKF index is needed for membership
+  And no entry ID, document source ID or OKF index is needed for membership
 
 Scenario: Discover a catalog-only knowledge base
   Given a conforming base identifies its catalog
@@ -102,14 +102,14 @@ Scenario: Omit optional manifest advertisements
   Then omission alone does not cause failure
 ```
 
-### MVP-02 — Goal-oriented federation (D005, D016, D017, D019, D021, D026)
+### MVP-02 — Goal-oriented federation (D005, D016, D017, D019, D021, D023, D026)
 
 ```gherkin
 Scenario: Read a selected Markdown registry
   Given an explicitly selected Markdown registry advertises a base through x-fak-registry
   When a consumer reads the registry
   Then it interprets the base locator relative to the registry directory
-  And it verifies the advertised base UUID upon permitted retrieval
+  And it verifies the advertised base identity upon permitted retrieval
   And registry presence alone establishes neither automatic discovery nor authorization
 
 Scenario: Scope discovery before retrieving catalogs
@@ -126,12 +126,26 @@ Scenario: Select candidate units from catalog discovery metadata
   Then it can use catalog records without retrieving every canonical document
   And it distinguishes candidate selection from source verification
 
+Scenario: Resolve across independently supported contract versions
+  Given a referring base and an authorized target base declare different supported FAK versions
+  And the reference satisfies applicable relationship requirements
+  When the consumer resolves the reference
+  Then it interprets each artifact under its declaring contract
+  And the version difference alone does not prevent resolution
+
+Scenario: Preserve local capability choices across bases
+  Given a base advertises optional feedback instructions through a reference
+  And the target base advertises no feedback capability of its own
+  When a consumer assesses the relationship within permitted scope
+  Then it assesses the advertised relationship in the referring base
+  And it imposes no feedback capability requirement on the target base
+
 Scenario: Resolve a cross-base reference without a registry
   Given a selected catalog references a unit in another base
   And an accessible direct base locator is supplied
   And no registry is configured
   When the consumer resolves that qualified reference
-  Then it locates the target base and verifies its UUID
+  Then it locates the target base and verifies its identity
   And it identifies the expected unit record
   And no registry service is required
 
@@ -145,7 +159,7 @@ Scenario: Recover through an independently authorized direct locator
   Given a base-qualified reference has a stale or unavailable selected registry location
   And the client independently authorizes the target base and direct location
   When the consumer resolves the reference through that location
-  Then it verifies the expected base and unit UUIDs
+  Then it verifies the expected base and unit identities
   And reports the stale route and successful fallback
   And does not expand ordinary discovery
 
@@ -153,7 +167,7 @@ Scenario Outline: Prevent an unauthorized destination from being fetched
   Given a consumer encounters a <route> to a destination that is not permitted by client policy
   When the consumer attempts applicable resolution
   Then it reports the permission limitation before retrieval
-  And it does not fetch the destination even if its locator claims the expected UUID
+  And it does not fetch the destination even if its locator claims the expected identity
   And it does not silently expand permissions or bypass the restriction
 
   Examples:
@@ -182,7 +196,7 @@ Scenario: Retain the specified registry constraint
   And it does not silently substitute another registry or claim registry-verified resolution
 
 Scenario: Report conflicting usable base mappings
-  Given two observed usable mappings for a base UUID conflict
+  Given two observed usable mappings for a base identity conflict
   When applicable resolution evaluates those mappings
   Then it reports the ambiguity
   And it does not arbitrarily choose authoritative knowledge
@@ -237,7 +251,7 @@ Scenario: Resolve the designated representation through its source locator
   Given a canonical record identifies an accessible embedded document by a portable base-relative path
   When the consumer retrieves the representation
   Then the expected source is located
-  And the managed source UUID is checked against source.id, not the unit ID
+  And the managed source identity is checked against source.id, not the unit ID
   And logical identity remains independent of its location
 
 Scenario: Retrieve externally maintained knowledge through its native location
@@ -257,10 +271,10 @@ Scenario: Distinguish membership from relocation during discovery
 
 ```gherkin
 Scenario: Move an unit through a documented manual procedure
-  Given a maintained unit has a stable UUID and known references
+  Given a maintained unit has a stable identity and known references
   When a maintainer moves it to a different location or base
   And applies the documented reference maintenance procedure
-  Then its UUID and relevant provenance are preserved
+  Then its identity and relevant provenance are preserved
   And known references in the validation scope resolve to that same unit
   And no migration service or automated migration tool is required
 
@@ -269,23 +283,23 @@ Scenario: Resolve an old canonical address through a relocation redirect
   And the original catalog contains a redirect to the new address
   And the relevant catalogs and source are accessible within permitted resolution scope
   When a consumer resolves a reference to the original canonical address
-  Then the destination unit has the same UUID
+  Then the destination unit has the same identity
   And the original redirect does not represent another canonical copy
   And it does not itself imply continued membership in the original base
-  And no separate membership reference for that UUID exists in the original catalog
+  And no separate membership reference for that identity exists in the original catalog
 
 Scenario: Retain membership in the former base after canonical relocation
   Given the canonical record for a unit has moved to another knowledge base
   And the former base intentionally retains membership of that unit
   And the relevant catalogs and source are accessible within permitted resolution scope
   When the maintainer replaces the former canonical record with a membership reference
-  Then the former base has exactly one record for that unit UUID
+  Then the former base has exactly one record for that unit identity
   And the unit remains discoverable as a member of the former base
-  And the former qualified address resolves to the same immutable unit UUID
+  And the former qualified address resolves to the same immutable unit identity
   And no separate redirect or competing canonical record is required in the former base
 
 Scenario: Reject a mismatched reference chain
-  Given a reference or redirect resolves to a different unit UUID
+  Given a reference or redirect resolves to a different unit identity
   When applicable validation or consumption attempts resolution
   Then the identity mismatch is reported
   And the consumer does not accept a substitute unit
@@ -359,7 +373,7 @@ Scenario: Retrieve canonical content and associated provenance
   And distinguishes catalog discovery or membership information from source evidence
 
 Scenario: Use collection-specific discovery labels for the same logical unit
-  Given distinct knowledge bases catalog the same canonical unit UUID
+  Given distinct knowledge bases catalog the same canonical unit identity
   And their catalog titles and descriptions faithfully reflect their different collection purposes
   When applicable discovery or structural validation inspects the records
   Then both records preserve the same logical unit identity
@@ -373,6 +387,13 @@ Scenario: Report a stale discovery projection
   Then it reports the inconsistency or recommends reconciliation
   And does not silently treat the catalog projection as authoritative content
   And it does not automatically rewrite the catalog or source
+
+Scenario: Share vocabulary through existing catalog relationships
+  Given two bases advertise the same vocabulary through eligible catalog entries
+  And another base has no vocabulary relationship
+  When a consumer interprets optional metadata within permitted scope
+  Then each advertising base can use the shared meanings
+  And the other base incurs no vocabulary requirement
 
 Scenario: Discover optional base vocabulary
   Given a knowledge base advertises an accessible vocabulary explaining its custom attributes
@@ -427,7 +448,7 @@ Scenario: Preserve logical identity independently of a revision
   Given an ordinary revision to a maintained knowledge unit preserves its logical identity
   And relevant source revision evidence is available
   When a consumer retrieves the revised source
-  Then the same unit UUID identifies the unit
+  Then the same unit identity identifies the unit
   And available revision evidence distinguishes the representation observed
 
 Scenario: Interpret metadata without imposing universal policy
@@ -482,7 +503,7 @@ Scenario: Validate without retrieving unapproved dependency locations
   And it does not claim complete conformance or security assurance
 
 Scenario: Distinguish copied identifiers or author claims from authorization
-  Given a catalog record claims an expected UUID and author
+  Given a catalog record claims an expected identity and author
   And the client has not authorized the candidate destination
   When applicable validation or consumption considers resolution
   Then the claims do not authorize retrieval
@@ -494,6 +515,27 @@ Scenario: Validate without modifying knowledge
   When the maintainer runs validation
   Then the validation report identifies findings and their scope
   And it does not change the artifacts, execute embedded content or submit feedback
+
+Scenario: Disclose an unsupported cross-base target version
+  Given a reference conforms to its declaring base's supported contract
+  And authorized inspection finds an unsupported target base contract version
+  When the relationship is assessed
+  Then the unsupported target version is disclosed
+  And dependent checks remain unverified
+  And independently assessable results for the referring artifact still stand
+
+Scenario: Declare the initial FAK draft version
+  Given a producer creates a base manifest or registry under the initial specification draft
+  When it declares the FAK contract version
+  Then it declares 0.1.0-draft.1 with major, minor, patch and prerelease components
+  And the governed records inherit the version from their declaring document
+
+Scenario: Report an unsupported draft revision
+  Given an implementation supports only 0.1.0-draft.1
+  And a declaring document specifies 0.1.0-draft.2
+  When contract-dependent conformance is assessed
+  Then the unsupported revision is disclosed
+  And checks that depend on that revision remain unverified
 
 Scenario: Report an unsupported contract version
   Given a manifest or registry declares a Formula contract version not supported by the validator
@@ -510,8 +552,8 @@ Scenario Outline: Reject deterministically invalid records
   Examples:
     | violation |
     | a required schema constraint violation |
-    | duplicate catalog records for one unit UUID within an inspected base |
-    | competing canonical records for one unit UUID across inspected bases |
+    | duplicate catalog records for one unit identity within an inspected base |
+    | competing canonical records for one unit identity across inspected bases |
     | a deterministically broken required local reference |
 
 Scenario Outline: Enforce minimal artifact and catalog role contracts
@@ -531,16 +573,16 @@ Scenario Outline: Enforce minimal artifact and catalog role contracts
     | redirect |
 
 Scenario: Detect duplicate canonical identities across individual record files
-  Given two individual canonical records in an inspected catalog carry the same unit UUID
+  Given two individual canonical records in an inspected catalog carry the same unit identity
   When deterministic catalog validation checks the records
   Then it reports duplicate canonical identity
   And different filenames or descriptors do not make the identities distinct
 
 Scenario Outline: Reject ambiguous catalog record roles within one base
-  Given two catalog records in one base carry the same unit UUID
+  Given two catalog records in one base carry the same unit identity
   And their respective roles are <first> and <second>
   When applicable validation or consumption inspects those records
-  Then it reports ambiguity for that base and unit UUID
+  Then it reports ambiguity for that base and unit identity
   And it does not choose one of the records by role, descriptor, filename or ordering
 
   Examples:
@@ -553,7 +595,7 @@ Scenario Outline: Reject ambiguous catalog record roles within one base
     | redirect  | redirect  |
 
 Scenario: Detect duplicate base registrations
-  Given a registry contains two entries carrying the same base UUID
+  Given a registry contains two entries carrying the same base identity
   When applicable validation checks the registry
   Then it reports duplicate base identity within that registry
   And a different readable descriptor does not make the registration unique
@@ -562,38 +604,83 @@ Scenario: Validate identifiers and qualified address grammar
   Given the adopted D014 and D027 identifier and address grammar
   When the validator checks bare IDs and qualified addresses
   Then well-formed values parse into their expected typed components
-  And invalid descriptors, UUIDs, separators and segment orders are reported
+  And invalid descriptors, identities, separators and segment orders are reported
   And syntax conformance does not imply resolution or authorization
 
+Scenario: Compare opaque identities independently of their generation mechanism
+  Given two identifiers have different descriptors and identical identity text
+  And neither identity is a UUID
+  When their identities are compared
+  Then they match without scheme-specific interpretation
+
+Scenario: Preserve the exact published identity spelling
+  Given two published identity components have different Unicode scalar sequences
+  And those sequences would match after case folding or Unicode normalization
+  When their identities are compared
+  Then the components are different
+  And no alias or scheme-specific equivalence is inferred
+
+Scenario: Preserve reserved identity characters in a qualified address
+  Given a bare unit identifier has identity ops/item#7%2F
+  And its qualified address uses ops%2Fitem%237%252F as the encoded identity
+  When the address is split into typed segments before percent-decoding
+  And the unit identity component is decoded exactly once
+  Then its unit identity is ops/item#7%2F
+  And no extra segment, fragment or secondary escape is interpreted
+
+Scenario: Reject malformed qualified address escaping
+  Given an otherwise valid qualified address includes an invalid percent escape or invalid UTF-8
+  When address syntax is assessed
+  Then the address fails lexical conformance
+
+Scenario: Preserve an opaque identity through cross-base relocation
+  Given a unit uses a non-UUID identity assigned by its maintainer
+  And an authorized relocation redirect leads to a record at a new base
+  When the redirect is resolved
+  Then the base can change while the unit identity stays unchanged
+  And a target with a different identity fails the continuity check
+
+Scenario: Detect reuse of a bare identity across independently maintained bases
+  Given two inspected bases independently claim canonical records with the same identity text
+  When their scoped collection integrity is assessed
+  Then the competing claims are reported
+  And the consumer neither disambiguates them using descriptors or inferred issuers nor merges them automatically
+
+Scenario: Reject equal unit and managed-source identity components
+  Given a managed-source relationship supplies source.id
+  And the source and unit identifiers have different descriptors but the same identity component
+  When local relationship integrity is assessed
+  Then an identity independence violation is reported
+
 Scenario: Identify the same source despite descriptor variation
-  Given an accessible managed OKF source and the catalog entry source.id carry the same source UUID
+  Given an accessible managed OKF source and the catalog entry source.id carry the same source identity
   And their readable descriptors differ
   When applicable validation compares those source identities
   Then they are recognized as the same source identity
   And a descriptor difference is distinguished from an identity mismatch
 
 Scenario: Reject a base locator that resolves to the wrong base
-  Given a qualified reference names one base UUID
-  And a supplied location or registry hint resolves to a different base UUID
+  Given a qualified reference names one base identity
+  And a supplied location or registry hint resolves to a different base identity
   When applicable resolution or validation checks the retrieved manifest
   Then the base mismatch is reported
   And that base is not accepted as the intended target
 
 Scenario: Detect a mismatched embedded identity
   Given a canonical entry locates an accessible managed OKF source
-  And its source.id UUID differs from the source x-fak-source-id UUID
+  And its identity component of source.id differs from that of x-fak-source-id
   When applicable validation compares the source identities
   Then the mismatch is reported
   And the source is not accepted as the identified source
 
 Scenario: Accept independent units within one managed source
-  Given two canonical catalog entries have distinct unit UUIDs
-  And each has a source relationship with the same managed source UUID and location
+  Given two canonical catalog entries have distinct unit identities
+  And each has a source relationship with the same managed source identity and location
   And each identifies a different intended section using source.selection
   When applicable validation checks the entries and accessible source
   Then each unit is independently identified
-  And both source.id values match the single managed source UUID
-  And no unit UUID is required to match the source UUID
+  And both source.id values match the single managed source identity
+  And each unit identity component differs from the source identity component
   And conformance does not establish that the selected sections were semantically verified
 
 Scenario: Refuse implicit unit ID fallback for a managed source
@@ -650,7 +737,7 @@ Scenario Outline: Reject contradictory entry relationships
 Scenario: Preserve source and unit identities during shared source relocation
   Given several canonical entries identify distinct units within one managed source
   When a maintainer moves the source and updates all known affected source locations
-  Then the source UUID and each unit UUID are preserved
+  Then the source identity and each unit identity are preserved
   And all known accessible mappings in the validation scope resolve to the same source
   And unresolved or conflicting mappings are reported rather than repaired automatically
 
@@ -686,6 +773,18 @@ Scenario: Preserve unfamiliar permitted metadata during an authorized rewrite
   When the tool performs an authorized rewrite unrelated to those attributes
   Then those permitted values are preserved
   And no authority or universal semantics are inferred from them
+
+Scenario: Keep registry admission separate from base conformance
+  Given a registry requires a community vocabulary for admission
+  And an otherwise conforming base chooses not to adopt that vocabulary
+  When the base is assessed independently of the registry
+  Then the registry's admission rule causes no FAK conformance violation
+
+Scenario: Keep manifest implementation notes informative
+  Given a manifest body claims support for an optional behavior
+  And its declared structures violate an applicable requirement for that behavior
+  When the affected behavior is assessed
+  Then the claim does not satisfy or waive the requirement
 
 Scenario: Accept unknown custom metadata without a vocabulary
   Given a base and catalog record satisfy the required core contract
@@ -748,7 +847,7 @@ Scenario: Exclude unreviewed feedback from maintained grounding
 
 ## Test strategy
 
-Use small synthetic or personal, non-proprietary fixtures: one standalone base; two or more bases with contrasting domains; one canonical shared unit; a contextual knowledge unit; a deliberately moved unit; a broken reference; invalid schemas; duplicate catalog record UUIDs and competing canonical claims; optional unfamiliar metadata; a feedback issue containing an unreviewed claim. Prefer reproducible validation and realistic behavioral evaluations over elaborate infrastructure.
+Use small synthetic or personal, non-proprietary fixtures: one standalone base; two or more bases with contrasting domains; one canonical shared unit; a contextual knowledge unit; a deliberately moved unit; a broken reference; invalid schemas; duplicate catalog record identities and competing canonical claims; optional unfamiliar metadata; a feedback issue containing an unreviewed claim. Prefer reproducible validation and realistic behavioral evaluations over elaborate infrastructure.
 
 Test D026 access boundaries with harmless synthetic locators and observable no-fetch assertions, including denied fallback, conflicting maps, explicit registry membership policy, copied identity claims and returned attribution. Evaluate prompt-injection behavior separately; passing a structural check or a scripted fixture is not evidence of complete security.
 

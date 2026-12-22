@@ -1,7 +1,7 @@
 ---
 type: Catalog Entry
 title: D015 — Distinguish canonical records, membership references and relocation redirects
-description: Distinguish canonical, reference and redirect roles, with per-base UUID uniqueness and relocation behavior.
+description: Distinguish canonical, reference and redirect roles, with per-base identity uniqueness and relocation behavior.
 x-fak-catalog-entry:
   id: d015-catalog-record-roles-and-relocation.cae42be7-327c-43e9-8641-399525a4217b
   type: canonical

@@ -3,7 +3,7 @@ type: Knowledge Base Registry
 title: Formula.Agentic.Knowledge project registry
 description: Discover the maintained Formula.Agentic.Knowledge project knowledge base.
 x-fak-registry:
-  contract_version: 0.2-draft
+  contract_version: 0.1.0-draft.1
   id: project-registry.dca2992c-4815-4471-b4be-1c9cc7ed1da1
   bases:
   - id: formula-knowledge.19e9283e-88ab-4e26-9107-6ca55baec410

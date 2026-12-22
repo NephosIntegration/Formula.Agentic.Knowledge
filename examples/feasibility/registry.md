@@ -3,7 +3,7 @@ type: Knowledge Base Registry
 title: Formula.Agentic.Knowledge feasibility registry
 description: Local discovery example connecting the project and catalog-only reference library.
 x-fak-registry:
-  contract_version: 0.2-draft
+  contract_version: 0.1.0-draft.1
   id: feasibility-registry.9f235283-4861-4c72-952d-0b13735d1016
   bases:
   - id: formula-knowledge.19e9283e-88ab-4e26-9107-6ca55baec410

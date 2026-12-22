@@ -47,16 +47,20 @@ flowchart LR
     C --> E1["Canonical entry: unit A"]
     C --> E2["Canonical entry: unit B"]
     C2["Another catalog"] --> E3["Reference: unit A"]
-    E3 -->|same unit UUID| E1
+    E3 -->|same unit identity| E1
     E1 -->|source ID + selection A| S["Managed OKF source"]
     E2 -->|same source ID + selection B| S
     C --> N["Canonical entry: unit C"]
     N -->|native locator + selection| X["Unmanaged source"]
 ```
 
+### Repository, knowledge base and bundle boundaries
+
+A repository is a physical checkout. A FAK knowledge base is identified by its manifest and catalog. An OKF bundle supplies the scope for OKF paths, navigation and validation. Those boundaries can differ. FAK resolves its explicit, authorized locators across those boundaries. Use the [pilot assessment scopes](../examples/feasibility/README.md#okf-validation-scopes) when interpreting OKF validation results.
+
 ### Knowledge normalization and conceptual cardinalities
 
-[KNP — Knowledge Normalization Principle](01-foundations.md#knp--knowledge-normalization-principle) distinguishes the authoritative identities and relationships while permitting useful collection-facing metadata. A base owns one catalog; a catalog has zero or more entries; a unit has one designated canonical entry and may have reference/redirect entries in other bases. A canonical entry resolves to one source, and one source may contain many independently identified units. A source can be accessed without a separate whole-source catalog entry. The base/unit UUID pair identifies a catalog entry; managed source identity is independent. See the [conceptual ER view](logical-data-model.md#conceptual-relationships).
+[KNP — Knowledge Normalization Principle](01-foundations.md#knp--knowledge-normalization-principle) distinguishes the authoritative identities and relationships while permitting useful collection-facing metadata. A base owns one catalog; a catalog has zero or more entries; a unit has one designated canonical entry and may have reference/redirect entries in other bases. A canonical entry resolves to one source, and one source may contain many independently identified units. A source can be accessed without a separate whole-source catalog entry. The base/unit identity pair identifies a catalog entry; managed source identity is independent. See the [conceptual ER view](logical-data-model.md#conceptual-relationships).
 
 ### Catalog-centered collection
 
@@ -64,17 +68,17 @@ See [D013](decisions/d013-catalog-centered-knowledge-base.md) for the rationale.
 
 ### Identity, context and mobility
 
-[D014](decisions/d014-document-owned-identity.md) and [D027](decisions/d027-unit-source-identity-and-vocabulary.md) establish separate knowledge-unit and managed-source UUIDs. A canonical entry maintains the unit's identity and nested `source` relationship, including `source.id` for a managed OKF source. The source's `x-fak-source-id` must match that relationship by UUID, not the unit ID. Unmanaged relationships exclude `source.id`. Both types can be local or remote and convey no trust or permission. All IDs use human-readable descriptor.UUID; descriptors are not equality keys.
+[D014](decisions/d014-document-owned-identity.md) and [D027](decisions/d027-unit-source-identity-and-vocabulary.md) establish separate knowledge-unit and managed-source identities. A canonical entry maintains the unit's identity and nested `source` relationship, including `source.id` for a managed OKF source. The source's `x-fak-source-id` must match that relationship by identity component, not the unit ID. Unmanaged relationships exclude `source.id`. Both types can be local or remote and convey no trust or permission. All IDs use human-readable descriptor.identity; descriptors are not equality keys.
 
 A quotation may be part of a paragraph, chapter, book and collection. Catalog meaningful units without forcibly splitting documents. [D018](decisions/d018-permissive-context-selectors.md) permits human- and agent-readable `source.selection` for a selected portion of any source, without a universal selector grammar. Multiple entries may use the same source and differing selections; the existing source identifier can be verified independently. Multiple-source composition remains deferred.
 
-Qualified addresses use `base.<id>/unit.<id>` with optional `registry.<id>/` qualification. A source locator is distinct from a qualified address. [D015](decisions/d015-catalog-record-roles-and-relocation.md) preserves a unit UUID across catalog moves and allows a redirect or retained membership reference. Moving a source does not intrinsically move its units; update all known affected source locators while preserving both identities. Missing, inaccessible or conflicting mappings are reported without automatic repair.
+Qualified addresses use `base.<id>/unit.<id>` with optional `registry.<id>/` qualification. A source locator is distinct from a qualified address. [D015](decisions/d015-catalog-record-roles-and-relocation.md) preserves a unit identity across catalog moves and allows a redirect or retained membership reference. Moving a source does not intrinsically move its units; update all known affected source locators while preserving both identities. Missing, inaccessible or conflicting mappings are reported without automatic repair.
 
 ### Shared references
 
 For instance, a unit describing PIE could be canonically maintained in one personal collection while software engineering and AI research catalogs reference it. Do not copy the canonical text into independent maintained versions just to represent membership. Legitimate derived caches/publications may exist later if traceable.
 
-A canonical record maintains the authoritative mapping, a membership reference intentionally includes that unit in another base, and a relocation redirect forwards an old canonical address without implying ongoing membership. Under D015, a base contains at most one record per unit UUID across all roles; the base UUID and unit UUID identify the record independently of descriptor or file location. Distinct bases may include the same unit. A reference should resolve to the intended canonical logical unit; report ambiguous or circular resolution rather than select a competing record. Canonical metadata and location remain owned by the maintainer. D019 permits collection-specific catalog titles, descriptions and optional annotations for canonical records and membership references; they need not match source wording and cannot override source content or provenance. Conflicting claims to canonical identity must be reported rather than silently merged.
+A canonical record maintains the authoritative mapping, a membership reference intentionally includes that unit in another base, and a relocation redirect forwards an old canonical address without implying ongoing membership. Under D015, a base contains at most one record per unit identity across all roles; the base identity and unit identity identify the record independently of descriptor or file location. Distinct bases may include the same unit. A reference should resolve to the intended canonical logical unit; report ambiguous or circular resolution rather than select a competing record. Canonical metadata and location remain owned by the maintainer. D019 permits collection-specific catalog titles, descriptions and optional annotations for canonical records and membership references; they need not match source wording and cannot override source content or provenance. Conflicting claims to canonical identity must be reported rather than silently merged.
 
 ## Proposed artifact boundaries
 
@@ -98,11 +102,11 @@ Framework repository: specification documentation, versioned schemas, reference 
 
 Design the following separately, keeping fields minimal:
 
-- **Optional registry and entry:** [D021](decisions/d021-minimal-manifest-and-registry-contracts.md) establishes registry ID, title and collection of entries; each entry reuses a unique base UUID and includes its title, concise discovery description and manifest locator. Optional grouping metadata is descriptive.
+- **Optional registry and entry:** [D021](decisions/d021-minimal-manifest-and-registry-contracts.md) establishes registry ID, title and collection of entries; each entry reuses a unique base identity and includes its title, concise discovery description and manifest locator. Optional grouping metadata is descriptive.
 - **Manifest:** D021/D023 require contract version, base identity, title, concise description and catalog locator/declaration; optional home, vocabulary, feedback advertisement, ownership/attribution and extensible metadata follow the [draft logical model](logical-data-model.md#manifest-and-registry).
 - **Catalog record:** required stable logical unit identity and entry type; canonical entries have a source, references and redirects have a target. Title and description are required for canonical/reference entries and optional on redirects. [D019](decisions/d019-catalog-discovery-and-provenance-ownership.md) establishes catalog-first discovery; embedded OKF remains authoritative for its own content and associated provenance, while externally maintained material retains its original representation and available provenance; no OKF document is required for external knowledge. Discovery projections of document-owned metadata do not replace canonical values. Catalog-specific membership/adoption information remains distinct; D019 establishes metadata ownership; production reconciliation diagnostics remain specification work.
 - **Attributes:** [D020](decisions/d020-minimal-core-and-extensible-vocabulary.md) adopts a minimal required universal core and optional extensible metadata. A base may advertise a vocabulary clarifying meanings and recommended value conventions; unfamiliar domain attributes alone do not invalidate core conformance or acquire universal meaning/authority. D020 and D027 establish the approved type-specific nested catalog fields; metadata vocabulary representation and production schema remain open.
-- **Base locator and source/context:** [D017](decisions/d017-source-locators-and-registry-free-resolution.md) distinguishes locating a base manifest (known context, registry or optional direct location) from locating a canonical representation (portable base-relative path for embedded knowledge; suitable external locator otherwise). Verify requested base and unit identities and accessible managed source UUIDs separately. D017 establishes local relative anchors; exact locator normalization and supported provider forms remain open; sufficient context and revision information are still needed.
+- **Base locator and source/context:** [D017](decisions/d017-source-locators-and-registry-free-resolution.md) distinguishes locating a base manifest (known context, registry or optional direct location) from locating a canonical representation (portable base-relative path for embedded knowledge; suitable external locator otherwise). Verify requested base and unit identities and accessible managed source identities separately. D017 establishes local relative anchors; exact locator normalization and supported provider forms remain open; sufficient context and revision information are still needed.
 
 Core draft field shapes are established in the logical data model. Production JSON Schema, optional extension details, version compatibility and provider locator syntax remain open. OKF Markdown with YAML frontmatter is the demonstrated file-backed format; JSON Schema is the candidate structural validation technology. None defines all possible storage or presentation formats.
 
@@ -122,6 +126,10 @@ flowchart TD
 ```
 
 Scoping is deliberately goal-oriented. [D016](decisions/d016-discovery-and-resolution-scope.md) distinguishes discovery scope (bases to search for relevant units) from resolution scope (targeted retrieval of relevant canonical, reference, redirect and contextual dependencies). Resolving a dependency outside the selected bases does not automatically expand ordinary discovery to that base or unrelated knowledge. Registry selection and references convey relevance, not authorization. Respect explicit exclusions and existing access permissions; distinguish excluded sources from inaccessible records and disclose missing context. Registry hints may be insufficient; ask for or recommend expansion if an objective cannot be satisfied within it. Cite/refer to obtained evidence and disclose if only a catalog, excerpt, stale representation or inaccessible source was observed. Missing records, incomplete discovery, inaccessible content, uncertain currency and evidenced contradictions are distinct outcomes, not proof that no knowledge exists.
+
+## Community conventions and implementation notes
+
+Independent bases can share terminology through their existing vocabulary relationship and choose which conventions to adopt. Registries may apply community conventions to their own admission decisions. The base, registry and consuming implementation retain their own scope and responsibilities. See [D020 for vocabulary](decisions/d020-minimal-core-and-extensible-vocabulary.md) and [D021 for registry admission and manifest notes](decisions/d021-minimal-manifest-and-registry-contracts.md). A maintainer can explain adopted practices and limitations in the manifest body. Readers assess actual structures and behavior against the applicable contract.
 
 ## Consumer security boundary
 

@@ -82,9 +82,9 @@ status: draft
 **Rationale:** Existing maintenance mechanisms (e.g., GitHub Issues) suffice. Feedback must not poison grounding or self-assert authority. The consumer may prepare reports; any submission is explicit, authorized and subject to host permissions.
 
 ### D011 — Stable identity (established)
-**Decision:** Independently generated immutable UUID with human-readable wording, separated appropriately; identity independent of location, classification and membership. No central registration.
+**Decision:** Preserve immutable identity with a separate readable descriptor. D014 now allows participants to choose the identity mechanism, with UUID as an informative default. No central registration.
 **Alternatives:** Path-based ID; base-qualified slug as permanent identity; UUID only without readable name; central allocator.
-**Rationale:** Mobility and references survive changes in organization or naming. Proposed interpretation: UUID is equality key; descriptor is non-authoritative and may evolve. Final formatting, collision handling, move-resolution and revision semantics remain to be tested.
+**Rationale:** Mobility and references survive changes in organization or naming. Compare the opaque identity component exactly. The descriptor may evolve. Final formatting, collision handling, move-resolution and revision semantics remain to be tested.
 
 ### Subsequent architectural decisions
 
@@ -95,7 +95,7 @@ Behavioral decisions are traced to the authoritative [candidate MVP requirements
 | D012 | MVP-01: adopt embedded OKF and discover external unmanaged sources |
 | D013 | MVP-01: catalog-only, embedded and mixed bases |
 | D014 | MVP-04 and MVP-07: canonical identity reuse, identifier grammar and identity consistency |
-| D015 | MVP-04, MVP-05 and MVP-07: membership versus redirects, relocation, per-base unit UUID uniqueness, mismatches and cycles |
+| D015 | MVP-04, MVP-05 and MVP-07: membership versus redirects, relocation, per-base unit identity uniqueness, mismatches and cycles |
 | D016 | MVP-02 and MVP-06: scoped discovery, context resolution and access limitations |
 | D017 | MVP-01, MVP-02, MVP-04 and MVP-07: local/external locators, registry-free resolution and identity checks |
 | D018 | MVP-06 and MVP-07: whole-source and source-specific selectors, contextual limitations and permissive validation |
@@ -116,7 +116,7 @@ Behavioral decisions are traced to the authoritative [candidate MVP requirements
 
 - [D012 — Adopt Open Knowledge Format as the initial internal knowledge representation](decisions/d012-okf-adoption.md). The decision is maintained separately to preserve the original discovery baseline.
 - [D013 — A knowledge base is a catalog-centered collection, not an OKF bundle](decisions/d013-catalog-centered-knowledge-base.md).
-- [D014 — Stable identifiers and qualified addresses](decisions/d014-document-owned-identity.md) (descriptor.UUID convention and UUID-only immutability; D027 establishes separate source identity and unit-address grammar; resolution under review).
+- [D014 — Stable identifiers and qualified addresses](decisions/d014-document-owned-identity.md) (opaque identity, readable descriptors and qualified addresses, with separate source identity under D027).
 - [D015 — Distinguish canonical records, membership references and relocation redirects](decisions/d015-catalog-record-roles-and-relocation.md).
 - [D016 — Distinguish discovery scope from dependency resolution scope](decisions/d016-discovery-and-resolution-scope.md).
 - [D017 — Source locators and registry-free reference resolution](decisions/d017-source-locators-and-registry-free-resolution.md).

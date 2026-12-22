@@ -1,7 +1,7 @@
 ---
 type: Catalog Entry
 title: D014 — Stable identifiers and qualified addresses
-description: Preserve independent unit and source UUIDs, readable identifiers and qualified address syntax.
+description: Define stable identity, readable identifiers and qualified addresses with participant-chosen identity mechanisms.
 x-fak-catalog-entry:
   id: d014-document-owned-identity.6fca7dfa-d7a5-4784-ad73-53a268ce8bff
   type: canonical

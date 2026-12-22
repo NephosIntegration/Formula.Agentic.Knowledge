@@ -2,8 +2,8 @@
 
 * [D012 — Adopt Open Knowledge Format as the initial internal knowledge representation](d012-okf-adoption.md) - Adopt OKF for internal knowledge representations without equating it with the Formula framework.
 * [D013 — A knowledge base is a catalog-centered collection, not an OKF bundle](d013-catalog-centered-knowledge-base.md) - Separate the logical catalog-centered knowledge base from any optional OKF bundle.
-* [D014 — Stable identifiers and qualified addresses](d014-document-owned-identity.md) - Preserve independent unit and source UUIDs, readable identifiers and qualified address syntax.
-* [D015 — Distinguish canonical records, membership references and relocation redirects](d015-catalog-record-roles-and-relocation.md) - Distinguish canonical, reference and redirect roles, with per-base UUID uniqueness and relocation behavior.
+* [D014 — Stable identifiers and qualified addresses](d014-document-owned-identity.md) - Define stable identity, readable identifiers and qualified addresses with participant-chosen identity mechanisms.
+* [D015 — Distinguish canonical records, membership references and relocation redirects](d015-catalog-record-roles-and-relocation.md) - Distinguish canonical, reference and redirect roles, with per-base identity uniqueness and relocation behavior.
 * [D016 — Distinguish discovery scope from dependency resolution scope](d016-discovery-and-resolution-scope.md) - Separate goal-oriented discovery from targeted dependency resolution and access permissions.
 * [D017 — Source locators and registry-free reference resolution](d017-source-locators-and-registry-free-resolution.md) - Use native source locators and optional direct base locations without requiring a registry.
 * [D018 — Permit source-specific human-readable context selectors](d018-permissive-context-selectors.md) - Allow human- and agent-readable context selectors without universal selector syntax.

@@ -24,7 +24,7 @@ Use these terms in contracts, architecture, specifications, examples, code and d
 | Source Location | Physical or logical address at which a knowledge source can be accessed. |
 | Source Selection | Human- and agent-readable description of the portion of a source relevant to a unit. Belongs to the entry-to-source relationship, not the source itself. |
 | Catalog Entry | Record identifying a knowledge unit for discovery or resolution. Its optional collection guidance and OKF envelope do not make it the designated knowledge source. |
-| Catalog | Collective set of entries belonging to a knowledge base. No separate catalog UUID or master index is required. |
+| Catalog | Collective set of entries belonging to a knowledge base. No separate catalog ID or master index is required. |
 | Knowledge Base | Strategically organized collection of knowledge, primarily represented by a catalog and optionally containing its own sources. |
 | Base Manifest | Identifies and describes a base, locates its catalog and advertises optional context or feedback. The current file-backed form uses OKF Markdown. |
 | Registry | Optional collection of base descriptors for discovery and scope selection. The current file-backed form uses OKF Markdown. |
@@ -32,7 +32,7 @@ Use these terms in contracts, architecture, specifications, examples, code and d
 | Provenance | Information about the origin, authorship, derivation and history of knowledge or its source. |
 | Resolution | Process of following a catalog entry to its intended knowledge unit. |
 | Canonical Entry | Designated catalog mapping to a unit's source; not a claim of truth, authority, trust or local storage. |
-| Reference Entry | Intentional collection membership pointing to an already cataloged unit elsewhere, with the same unit UUID. |
+| Reference Entry | Intentional collection membership pointing to an already cataloged unit elsewhere, with the same unit identity. |
 | Redirect Entry | Forwarding entry preserving a former catalog address for the same relocated unit; not ordinary membership or supersession. |
 | Managed Source | Knowledge source participating in the FAK source identity contract. Its relationship requires `source.id`, matched to `x-fak-source-id` in managed OKF. |
 | Unmanaged Source | Knowledge source outside the FAK source identity contract. Its relationship prohibits `source.id`. External identifiers such as DOIs remain usable in locators, source content or descriptive metadata. |

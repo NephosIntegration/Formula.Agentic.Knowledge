@@ -1,6 +1,6 @@
 # Full base manifest and representative contract dogfooding
 
-**Status:** Local feasibility evidence for the unreleased 0.2-draft, not production conformance. The earlier [D027 report](unit-source-refactor.md) remains evidence of the prior inventory.
+**Status:** Local feasibility evidence from an earlier pilot. The earlier [D027 report](unit-source-refactor.md) remains evidence of the prior inventory.
 
 **Historical terminology and layout.** This report preserves the earlier YAML inventory. Its “native” source type is now `unmanaged` under [D027](../decisions/d027-unit-source-identity-and-vocabulary.md). Native OKF still refers to upstream conventions. The [current pilots](../../examples/feasibility/README.md) use [D025 Markdown entries](../decisions/d025-file-backed-collective-catalog.md), so rerunning them will produce different counts.
 

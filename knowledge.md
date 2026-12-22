@@ -3,7 +3,7 @@ type: Knowledge Base
 title: Formula.Agentic.Knowledge project knowledge
 description: Selected project knowledge and engineering standards for the project's own dogfooding.
 x-fak-knowledge-base:
-  contract_version: 0.2-draft
+  contract_version: 0.1.0-draft.1
   id: formula-knowledge.19e9283e-88ab-4e26-9107-6ca55baec410
   catalog: catalog/
   home:
