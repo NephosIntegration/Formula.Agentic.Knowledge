@@ -159,6 +159,31 @@ This founder-endorsed supporting principle draws on relational data modeling and
 
 See the [conceptual cardinality model](03-architecture.md#knowledge-normalization-and-conceptual-cardinalities) for the relational analogy. KNP explains existing D014/D015/D019 and MVP-01/MVP-04/MVP-05/MVP-06/MVP-07 boundaries, and informs D027’s adopted unit/source identity distinction, explicit relationships and independently cataloged source selections.
 
+## Scenario-driven architectural validation
+
+An architectural principle earns its place by helping us make decisions. A realistic scenario can show where a principle protects interoperability, where a constraint goes too far, or where two design choices conflict. Scenario-driven architectural validation is a design and evaluation method.
+
+1. **Identify the principle.** State the behavior it is meant to influence.
+2. **Construct a realistic scenario.** Describe the participants, their objective and the tension they encounter.
+3. **Identify the problem.** Explain what could fail or impose unnecessary work.
+4. **Explore alternatives.** Include simpler choices and challenge the current design.
+5. **Establish invariants.** Identify what must hold under every viable choice.
+6. **Identify permitted variation.** Determine what participants can choose independently while preserving interoperability.
+7. **Evaluate the result.** Walk through the scenario, including failure paths, and examine what each alternative asks of participants.
+8. **Record evidence and consequences.** Capture the rationale, trade-offs, limitations, relevant acceptance scenarios and open questions. Distinguish proposed evidence from observations.
+
+A scenario can reveal an interoperability failure, a contradiction, a missing extension point or a principle that offers little practical guidance. A useful outcome may be to relax a constraint, clarify a boundary, document a limitation or leave the choice with participants.
+
+| Form of evaluation | What to examine |
+|---|---|
+| Deterministic conformance | Check exact outcomes for required structures, identity comparisons, relationship integrity, address syntax and applicable security rules. For example, verify that an unauthorized reference hop causes no retrieval. |
+| Invariant-based interoperability | Vary identity generation, metadata vocabularies, optional capabilities or permitted representations. Check that participants preserve the same shared guarantees despite those differences. |
+| Interpretive and qualitative evaluation | Use representative tasks, evidence and human review to assess relevance, context, uncertainty and whether an agent distinguishes recommendations from requirements and respects local conventions. Multiple responses can meet the same criteria. |
+
+Architectural exercises compare designs and identify evidence worth gathering. Formal specification conformance tests check applicable requirements against the versioned contract. Executable software tests observe a particular implementation. Human or agent evaluations examine judgment and behavior against stated criteria. These forms of evidence complement one another. Each supports a claim within its own scope, and none proves the architecture universally correct.
+
+See the [worked architectural scenario exercises](validation/architectural-scenario-exercises.md) and the separate [candidate MVP acceptance scenarios](04-mvp-requirements.md).
+
 ## Explicit non-claims
 
 The framework does not make knowledge necessarily correct or complete; does not confer authority, credentials or access; does not guarantee an LLM will obey instructions; does not imply that every fact requires cataloging; and does not solve every possible domain's knowledge modeling needs in its first release.

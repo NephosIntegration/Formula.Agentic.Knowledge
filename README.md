@@ -2,7 +2,11 @@
 
 **Formula for Agentic Knowledge (FAK)** is a domain-neutral, technology-independent knowledge framework for human and AI agent collaboration. It is being developed as an open specification, with optional reference tooling and no required service.
 
-Formula.Agentic.Knowledge is designed to help people organize, curate, discover and selectively apply knowledge across independently maintained collections. It provides a common architectural foundation for focusing agentic assistance on specific objectives without requiring a particular model, agent platform or centralized knowledge service.
+**FAK should make the simple things simple and the sophisticated things possible.**
+
+A standalone knowledge base should be straightforward to create, maintain and consume. Start with the shared interoperability foundation, then use optional capabilities when independently governed bases and communities need to collaborate. A simple collection can stay simple even when it participates in a larger ecosystem.
+
+**FAK provides the building blocks. Communities decide how to assemble them.** Explore the [foundations](docs/01-foundations.md) and the [adopter’s guide](docs/guides/adopting-and-composing-fak.md).
 
 ## Why Formula.Agentic.Knowledge?
 
@@ -33,12 +37,11 @@ The [working catalog](catalog/) uses OKF Markdown entries with structured FAK re
 
 The optional [project registry](registry.md) advertises the project base. The [feasibility registry](examples/feasibility/registry.md) contains the separate federation experiment.
 
-Explore the [foundations](docs/01-foundations.md) to understand the project's purpose, philosophy and place within the Formula.Agentic ecosystem, then the [conceptual architecture](docs/03-architecture.md) to see how the framework is intended to work.
-
 ## Documentation
 
 | Resource | Description |
 |---|---|
+| [Adopting and composing FAK](docs/guides/adopting-and-composing-fak.md) | Practical patterns for individuals, teams and communities. |
 | [Foundations](docs/01-foundations.md) | Vision, philosophy and architectural principles, including PEP, PIE, KNP and PND. |
 | [Domain vocabulary](docs/domain-vocabulary.md) | Shared definitions and disambiguated framework terms. |
 | [Logical data model](docs/logical-data-model.md) | Entities, identities, nested relationships and draft fields. |

@@ -13,6 +13,8 @@ description: Project foundations, architecture, decisions, candidate requirement
 * [Implementation preparation, deferred possibilities and risks](05-roadmap.md) - Architecture review sequence, open questions, deferred possibilities and implementation preparation.
 * [Architectural decisions](decisions/) - Individual architecture decisions and their rationale.
 * [Engineering knowledge](engineering/) - Engineering conventions and standards.
+* [Adopting and composing FAK](guides/) - Practical patterns from a standalone base to a federation.
+* [Architectural scenario exercises](validation/) - Worked design exercises and suggested evidence.
 * [Domain vocabulary and ubiquitous language](domain-vocabulary.md) - Authoritative framework terminology, entity definitions and retired terms.
 * [Logical data model and naming conventions](logical-data-model.md) - Entity attributes, nested relationships, identity, source types and logical cardinalities.
 * [Formula.Agentic.Knowledge — Knowledge base home](knowledge-base-home.md) - Scope, navigation, use and maintenance of the project knowledge base.
