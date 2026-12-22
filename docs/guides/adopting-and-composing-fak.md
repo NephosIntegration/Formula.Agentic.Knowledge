@@ -19,7 +19,7 @@ FAK gives independently maintained collections a common way to identify, describ
 | Base manifest | Identify and describe the knowledge base, declare its contract version and locate its catalog. You can also advertise optional context such as a home or metadata vocabulary. |
 | Catalog and knowledge-unit identities | Choose the units you want people to discover. Stable identities let readers refer to those units as names and locations change. A unit can be a whole document or a selected passage. |
 | Canonical, reference and redirect entries | A canonical entry designates the unit’s source. A reference includes an existing unit in another collection. A redirect keeps a former address usable after relocation. Reference and redirect entries preserve the unit’s identity. |
-| Managed and unmanaged sources | A managed source participates in FAK source identity, independently of unit identity. An unmanaged source can stay in its existing representation with its own identifier and location. |
+| Managed and unmanaged sources | A managed source participates in FAK source identity, independently of unit identity. An unmanaged source retains its existing representation and locator. It has no FAK source ID. Native identifiers and provenance may be available. |
 | Optional attributes and metadata vocabulary | Add local discovery context. Advertise a vocabulary when readers would benefit from definitions or examples of how to interpret it. |
 | Optional registry | Advertise bases for initial discovery. Each base continues to maintain its own manifest and catalog. |
 | Consumer policies | Establish permitted scope independently, select relevant bases, and resolve references and sources within that scope. Check authorization before each retrieval hop and retain available provenance. |
@@ -43,7 +43,7 @@ Several maintenance teams agree on terminology for maturity and evidence. Each b
 
 ### 4. Use a registry with local admission criteria
 
-A community registry chooses to list bases that use its shared vocabulary. The registry maintainer applies that admission rule to its own listings. A base can decline membership and still participate independently in FAK. A consumer uses its own permission policy to decide whether to open a listed base or follow its references. See [D021](../decisions/d021-minimal-manifest-and-registry-contracts.md) and [D026](../decisions/d026-consumer-security-and-provenance.md).
+Registry maintainers may set their own criteria for which bases they list, including adoption of a shared metadata vocabulary. These choices belong to local governance and curation. FAK leaves the choice and enforcement of admission policy to the registry. Structural conformance checks do not enforce that policy. A base that does not meet a particular registry’s criteria remains eligible to participate independently in FAK. A consumer uses its own permission policy to decide whether to open a listed base or follow its references. See [D021](../decisions/d021-minimal-manifest-and-registry-contracts.md) and [D026](../decisions/d026-consumer-security-and-provenance.md).
 
 ### 5. Share knowledge across independent bases
 

@@ -176,7 +176,7 @@ A scenario can reveal an interoperability failure, a contradiction, a missing ex
 
 | Form of evaluation | What to examine |
 |---|---|
-| Deterministic conformance | Check exact outcomes for required structures, identity comparisons, relationship integrity, address syntax and applicable security rules. For example, verify that an unauthorized reference hop causes no retrieval. |
+| Deterministic conformance | Check static artifact and relationship conformance, including required structures, identity comparisons, relationship integrity and address syntax. Separately, test deterministic consumer behavior at the execution boundary. Verify authorization before retrieval and verify that an unauthorized reference or redirect hop causes no retrieval. Static JSON Schema validation cannot establish that enforcement. |
 | Invariant-based interoperability | Vary identity generation, metadata vocabularies, optional capabilities or permitted representations. Check that participants preserve the same shared guarantees despite those differences. |
 | Interpretive and qualitative evaluation | Use representative tasks, evidence and human review to assess relevance, context, uncertainty and whether an agent distinguishes recommendations from requirements and respects local conventions. Multiple responses can meet the same criteria. |
 
