@@ -17,17 +17,27 @@ A base manifest SHALL declare its contract version, stable base identifier, disc
 
 ### Requirement: OKF representation and version pin
 
-The file-backed contract SHALL define the OKF Markdown manifest, registry and catalog envelopes, their expected types and FAK extensions, and managed source identity. Each FAK version SHALL pin the applicable OKF requirements. (D012, D021, D023, D025, D027, D028 and MVP-07)
+The file-backed contract SHALL define the OKF Markdown manifest, registry and catalog envelopes, their expected types and FAK extensions, and managed source identity. The initial FAK version SHALL pin OKF v0.3 revision `dfef2d1572aba0f9a1b7d305f6cf02836b62cce1`. Report OKF document checks separately from checks on an identified OKF bundle. (D012, D021, D023, D025, D027, D028 and MVP-07)
 
 #### Scenario: Native and FAK checks are separate
 
 - **WHEN** a Markdown document satisfies OKF but declares an incomplete FAK manifest mapping
 - **THEN** OKF document conformance does not satisfy the missing FAK field
 
-#### Scenario: OKF version discrepancy
+#### Scenario: No applicable OKF version declaration
 
-- **WHEN** the OKF version is absent or differs from the FAK pin
-- **THEN** the pinned rules can be assessed independently, an explicit discrepancy is disclosed, and unestablished compatibility remains unverified
+- **WHEN** a FAK document has no applicable OKF version declaration or bundle index
+- **THEN** the pinned document rules apply, and neither omission alone fails the document check
+
+#### Scenario: Different explicit OKF version
+
+- **WHEN** an applicable explicit OKF version differs from the FAK pin
+- **THEN** the discrepancy is disclosed, pinned and independently checkable FAK rules can still be assessed, and compatibility remains unverified where it cannot be established
+
+#### Scenario: Document and bundle scope remain distinct
+
+- **WHEN** a valid OKF document is inspected in a FAK repository containing a separate OKF source bundle
+- **THEN** a document result is reported independently, and a bundle conformance claim applies only to the assessed bundle scope
 
 ### Requirement: Safe YAML and logical data
 

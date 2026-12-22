@@ -15,6 +15,11 @@ Catalog discovery SHALL inspect the declared root and ordinary subdirectories wi
 - **WHEN** an authorized tree contains a marked nested entry, an unmarked OKF concept and a reserved index linking to both
 - **THEN** only the marked nonreserved entry participates
 
+#### Scenario: Redirect participates without current membership
+
+- **WHEN** a marked redirect is found in a nonreserved catalog document
+- **THEN** it is available for integrity checks and resolution of the former address but does not appear as current knowledge-unit membership
+
 #### Scenario: Invalid or unreadable candidate
 
 - **WHEN** a nonreserved candidate has a readable marker with invalid data or cannot be inspected
@@ -29,6 +34,24 @@ Relative FAK catalog, source and direct base locators SHALL be interpreted from 
 - **WHEN** an entry with an unchanged relative source locator is moved into a catalog subdirectory
 - **THEN** the source locator retains its manifest-relative anchor
 
+### Requirement: Scoped filesystem discovery and lookup
+
+File-backed traversal SHALL respect both the declared catalog root for discovery and independently authorized location boundaries for retrieval. Implementations SHALL assess the actual destination of supported indirection before traversing it. A destination that cannot be determined or safely accessed SHALL remain unverified without claiming complete discovery. (D017, D025, D026 and MVP-01, MVP-02, MVP-07)
+
+#### Scenario: Apparent in-root path redirects beyond a boundary
+
+- **WHEN** a catalog path appears local but a link or junction leads beyond the catalog root or permitted locations
+- **THEN** the path spelling does not authorize descent, the destination is not retrieved as a catalog member, and any affected limits are disclosed
+
+### Requirement: Targeted dependency resolution
+
+Consumers SHALL distinguish ordinary discovery from targeted resolution of relevant, identified dependencies. They SHALL permit a supported dependency route outside the discovery set only within independently authorized scope and SHALL NOT expand ordinary discovery by resolving it. (D016, D017, D026 and MVP-02, MVP-06)
+
+#### Scenario: Resolve a permitted dependency outside discovery
+
+- **WHEN** a selected unit requires an identified dependency in a base outside ordinary discovery and the necessary route is independently authorized
+- **THEN** the consumer can resolve that dependency without searching or admitting unrelated units from that base
+
 ### Requirement: Independently authorized retrieval
 
 Consumers SHALL establish permitted scope independently of retrieved content and check authority before each traversal or retrieval hop. Indirection, a registry registration, a redirect or a copied identity SHALL NOT expand permission. (D016, D025, D026 and MVP-02, MVP-06, MVP-07)
@@ -37,6 +60,15 @@ Consumers SHALL establish permitted scope independently of retrieved content and
 
 - **WHEN** a discovered reference, redirect, filesystem indirection or alternate locator leads outside its authorized boundary
 - **THEN** the consumer does not retrieve the destination or circumvent the denial through another route
+
+### Requirement: Explicit registry-membership authorization
+
+Consumers SHALL treat registry membership alone as discovery evidence. Authorization may depend on membership only when independently configured for a selected registry. That policy SHALL remain subject to location restrictions, existing permissions and explicit exclusions. (D016, D026 and MVP-02)
+
+#### Scenario: Selected registry policy permits only allowed destinations
+
+- **WHEN** an operator explicitly authorizes membership of a selected registry and two listed destinations differ in location permission
+- **THEN** only the separately permitted destination may be retrieved, an excluded destination is not fetched, and without the configured policy neither listing grants access by itself
 
 ### Requirement: Resolution with optional registry context
 
@@ -68,7 +100,21 @@ Resolution SHALL assess each artifact under its declaring contract. Different su
 
 ### Requirement: Attributed contextual consumption
 
-When returning retrieved knowledge, consumers SHALL preserve available source attribution and provenance, disclose unknown authorship and separate catalog guidance and synthesis from source evidence. Unsupported selectors and inaccessible context SHALL be disclosed without claiming verified interpretation. (D018, D019, D022, D026 and MVP-06)
+Consumers returning a unit or excerpt SHALL associate it, where known and permitted, with its canonical unit identity, originating base, designated source and managed source ID, retrieved location and observed revision, and relevant route or selector. Restricted details SHALL be withheld. No result serialization is prescribed. (D018, D019, D022, D026 and MVP-06)
+
+#### Scenario: Trace an excerpt to the observed source
+
+- **WHEN** an authorized reference and selector lead to an excerpt of a managed source with known unit and source identities, location and revision
+- **THEN** the returned excerpt retains those details and its originating base and route or selector where relevant, without exposing restricted location details or credentials
+
+### Requirement: Distinguish provenance and evidence claims
+
+Consumers SHALL preserve available source-claimed authorship, organizational attribution, contributors or generating actor and verification evidence as applicable. They SHALL distinguish author, generator, maintainer, reviewer and retrieving client, indicate unknown authorship, and separate catalog guidance and synthesis from attributed source evidence. Unverified context SHALL be disclosed. (D019, D022, D026 and MVP-06)
+
+#### Scenario: Preserve provenance in synthesis
+
+- **WHEN** a response combines two sources with different authorship and verification evidence and includes collection guidance
+- **THEN** source claims stay associated with their respective sources and the response distinguishes synthesis, guidance and observed verification from source authorship
 
 #### Scenario: Unverified context and source attribution
 

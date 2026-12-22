@@ -17,12 +17,26 @@ The public contract SHALL distinguish producer, consumer and validator obligatio
 
 ### Requirement: Layered results and assessment limits
 
-Assessments SHALL distinguish serialization, logical data, structural conformance, applicable OKF document and bundle checks, referential integrity, and semantic or execution-boundary evaluation. Applicable results SHALL distinguish established success, observed violation and unverified checks. Checks outside scope SHALL NOT count as passed. (D023, D026, D028, D030 and MVP-07)
+Assessments SHALL distinguish serialization, logical data, structural conformance, applicable OKF document and bundle checks, referential integrity, and semantic or execution-boundary evaluation. Assessments SHALL distinguish Passed, Failed, Unverified and Not applicable or Not requested. (D023, D026, D028, D030 and MVP-07)
+
+#### Scenario: Report independent assessment outcomes
+
+- **WHEN** an applicable check completes and satisfies its rule, an applicable check observes a violation, another cannot complete, and a fourth is inapplicable or was not requested
+- **THEN** the corresponding outcomes are Passed, Failed, Unverified and Not applicable or Not requested, with scope and relevant limitations disclosed
 
 #### Scenario: Resource-limited assessment
 
 - **WHEN** a parsing, traversal or numeric precision limit prevents an applicable check from completing
 - **THEN** the reason and scope are disclosed, affected checks remain unverified and independently established findings remain reportable
+
+### Requirement: Read-only validation
+
+Validators SHALL assess within independently authorized scope and SHALL NOT modify assessed knowledge, fetch unapproved destinations, execute embedded content or attestation code, or submit feedback as part of validation. (D023, D026 and MVP-07, MVP-08)
+
+#### Scenario: Assess untrusted material without effects
+
+- **WHEN** an assessed artifact supplies a feedback endpoint, an embedded computation or attester, and a dependency outside permitted scope
+- **THEN** the validator leaves artifacts unchanged, performs no submission or embedded execution, does not fetch the denied dependency and reports the affected limitation
 
 ### Requirement: Bounded structural claims
 

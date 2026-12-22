@@ -32,11 +32,42 @@ An entire-document schema would confuse OKF extension semantics with FAK closure
 
 Use D014's first-dot split, exact Unicode scalar equality and ASCII-case-insensitive typed prefixes. Bare identity text may include punctuation or mixed case, and descriptors remain non-authoritative. Provide ABNF and compatible schema lexical constraints for the typed route. Explain the UTF-8 percent-encoding of the identity in address segments, structural parsing before decoding, and exactly one decode. UUID guidance is informative. Publish collision and continuity examples alongside invalid escapes, UTF-8 and resolver mismatches. An address is a logical route. A locator is interpreted under D017 and authorized under D026.
 
+### Specify the identifier and address grammar
+
+For bare identifiers, split on the first literal period. Validate the left-hand descriptor using the ABNF below and require at least one Unicode scalar value on the right. Preserve all subsequent periods, whitespace and literal percent characters in the identity. Reject unpaired surrogates. Bare identity text receives no percent decoding. Compare the published scalar sequences exactly. Only the descriptor is omitted from equality.
+
+Use the following RFC 5234 ABNF for the complete qualified address. `ALPHA` and `DIGIT` denote ASCII ranges. The quoted entity-kind strings use RFC 5234 case-insensitive matching. Each descriptor and identity is nonempty.
+
+```abnf
+descriptor    = 1*(ALPHA / DIGIT) *("-" 1*(ALPHA / DIGIT))
+address       = [registry-part "/"] base-part "/" unit-part
+registry-part = "registry." address-id
+base-part     = "base." address-id
+unit-part     = "unit." address-id
+address-id    = descriptor "." 1*(unreserved / pct-encoded)
+unreserved    = ALPHA / DIGIT / "-" / "." / "_" / "~"
+pct-encoded   = "%" HEXDIG HEXDIG
+```
+
+Parse and validate all typed segments before decoding. Produce address identities from UTF-8 bytes, escaping each byte outside the unreserved set as `%HH`. Either hex case is accepted. Decode the identity suffix exactly once as strict UTF-8, rejecting malformed escapes and invalid encodings. A slash between segments is structure. A decoded slash or percent character is identity text. Reject raw query or fragment markers, raw reserved characters within identity suffixes, trailing separators, empty segments, extra segments and unexpected kinds. No URL parsing, alias resolution or provider semantics apply to the opaque identity.
+
+Producer responsibility for collision resistance means choosing stable values sufficiently distinct in their applicable interoperability scope. It imposes no specific generation algorithm, registered namespace or worldwide uniqueness check. Unit, base, optional registry and managed-source identities each retain their own responsibilities. A validator reports observable collisions and competing claims without inferring issuer names or merging them.
+
 ### Keep federation local and evaluate scoped evidence
 
-Specify relative local anchors and portable filename handling in the file-backed profile, preserving recursive membership and reserved names under D025. Avoid universal locator grammars for provider-native resources. Where indirection cannot be safely inspected within both boundaries, disclose the unverified scope. Document D017's precedence, authorized fallback and explicit registry qualification. Specify independent support for contract versions and the effect of inaccessible or unsupported targets. Descriptive admission criteria remain with the registry maintainer. Manifest notes and vocabulary labels have no authority over validation or access.
+Specify relative local anchors and portable filename handling for the file-backed artifacts, preserving recursive participation and reserved names under D025. Distinguish integrity and resolution enumeration from ordinary discovery of current members. Redirects participate in the catalog while canonical and reference entries establish current membership. Avoid universal locator grammars for provider-native resources. Where indirection cannot be safely inspected within both boundaries, disclose the unverified scope. Document D017's precedence, authorized fallback and explicit registry qualification. Specify independent support for contract versions and the effect of inaccessible or unsupported targets. D016 allows targeted access to relevant identified dependencies outside ordinary discovery when independently authorized. That access does not expand discovery. D026 permits an operator to authorize membership of a selected registry explicitly, constrained by locations, existing access permissions and exclusions. A registry listing alone grants no access. Descriptive admission criteria remain with the registry maintainer. Manifest notes and vocabulary labels have no authority over validation or access.
 
 Review architectural invariants with the existing five worked exercises. Use small paired tests or manually reviewed expectations where an existing validator cannot observe a rule. A no-fetch assertion belongs at a future consumer execution boundary. A fixture can state an expected no-fetch outcome for this change without claiming an implementation meets it. Qualitative assessments use representative tasks and criteria rather than a single expected agent answer.
+
+### Proposed filesystem details for founder review
+
+The following portability choices are recommendations. D017, D025 and D026 already establish the anchors, recursive catalog participation, reserved filenames and authorization boundary. The exact matching, normalization and handling of permitted indirection below still require approval before they enter normative prose.
+
+| Topic | Recommendation | PND rationale |
+|---|---|---|
+| Portable filename matching | Match the literal lowercase `.md` suffix and exact reserved basenames `index.md` and `log.md` at every depth, independently of the host's case behavior. Preserve the rest of the filename's spelling and advise authors to avoid sibling names differing only by case. A host that cannot distinguish paths should disclose the limitation. | Aligns with the pinned OKF concept and reserved-name rules. Avoids blanket casing or UUID naming rules and platform-dependent membership. |
+| Local relative locators | Use literal slash-separated relative paths for the interoperable file-backed examples. Interpret dot components using the declaring anchor with filesystem semantics. Allow parent steps where the intended locator and authorized scope permit them, including authorized sibling-base hints. Preserve literal percent text for local paths. Leave provider-native forms outside this path grammar. | One common relative notation covers the fixtures without defining every host path or confusing addresses, URI references and file locators. A lexical collapse across an unresolved link cannot prove the destination is safe. |
+| Boundaries and indirection | Recheck actual destination and relevant authorization before descent or opening a source. Catalog enumeration stays under the declared root. Declared embedded sources stay in their intended boundary, and an explicitly external locator needs its own permission. Allow in-bound links when the implementation can establish the destination and detect traversal loops. A reader that cannot do so can skip the route and report incomplete assessment. | Blocks silent scope expansion while allowing safe organizational choices and limited implementations. Avoids blanket link prohibition and dependence on any single filesystem API. |
 
 ### Trace requirements to their sources
 
@@ -47,10 +78,21 @@ Review architectural invariants with the existing five worked exercises. Use sma
 | [Scoped discovery](specs/fak-scoped-discovery/spec.md) | D016–D019, D021–D023, D025, D026, D028, D030 | MVP-01 “Discover marked entries throughout one catalog”, MVP-02 “Resolve across independently supported contract versions” and “Prevent an unauthorized destination from being fetched”, MVP-05 “Detect a circular reference chain”, MVP-06 “Return knowledge when source authorship is unavailable” |
 | [Conformance assessment](specs/fak-conformance-assessment/spec.md) | D023, D024, D026, D028–D030 | MVP-01 “Participate in FAK without implementing all conformance roles”, MVP-07 “Distinguish unverified checks from passed checks” and “Distinguish incomplete parsing from a known violation” |
 
+For the refinement, also use these candidate anchors. All are in [the MVP requirements](../../../docs/04-mvp-requirements.md).
+
+| Review area | Decision basis | Candidate scenario anchors |
+|---|---|---|
+| Identifier grammar, collision and separate entity identities | D014, D015, D021, D027 | MVP-07 “Validate identifiers and qualified address grammar”, “Reject malformed qualified address escaping”, “Detect reuse of a bare identity across independently maintained bases” and “Detect duplicate base registrations” |
+| Catalog participation, relocation and filesystem boundaries | D015, D017, D025, D026 | MVP-04 “Distinguish membership from relocation during discovery”, MVP-05 “Resolve an old canonical address through a relocation redirect”, MVP-07 “Keep directory indirection within discovery scope” |
+| Selectors and feedback instructions | D018, D021, D026, D027 | MVP-06 “Report an unverified selector”, MVP-07 “Accept source-specific selector syntax without claiming resolution”, MVP-08 “Resolve optional feedback instructions through the catalog” |
+| Discovery, targeted resolution and registry policy | D016, D017, D026 | MVP-06 “Resolve a relevant dependency without expanding discovery”, MVP-02 “Use intentionally authorized registry membership within location restrictions” and “Prevent an unauthorized destination from being fetched” |
+| Returned evidence | D019, D022, D026 | MVP-06 “Return attributed knowledge and retrieval provenance”, “Return knowledge when source authorship is unavailable” and “Preserve separate attribution when synthesizing knowledge” |
+| Read-only validation, outcomes and OKF scope | D023, D026, D028, D030 | MVP-07 “Validate without modifying knowledge”, “Validate without retrieving unapproved dependency locations”, “Distinguish unverified checks from passed checks” and “Distinguish native conformance from Formula conformance” |
+
 ## Risks / Trade-offs
 
 - **Portable lexical rules can drift.** Use the same positive and negative values for the prose grammar, schema patterns and address acceptance examples. Keep scalar comparison and UTF-8 interpretation explicit outside the schema.
 - **Examples can overstate evidence.** Record assessment layer, scope, expected outcome, observed result where available and limits. Preserve the historical pilot records and distinguish an authorized test setup from proof of execution-boundary controls.
 - **Adoption could become prescriptive.** Review a valid minimal base and independent community choices. Preserve informative vocabulary and registry admission without new governance fields.
-- **Cross-platform filesystem behavior differs.** Record the initial portable filename and locator choices during drafting under D017 and D025. Leave traversal implementation and provider support to later work. Treat unassessable paths as scoped limitations.
+- **Cross-platform filesystem behavior differs.** Resolve the portability recommendations above before writing the affected normative text. Leave traversal implementation and provider support to later work. Treat unassessable paths as scoped limitations.
 - **Publication has separate gates.** Review third-party rights and notices under D031 and reconcile any prose–schema defect before release. No release or migration is part of this change.

@@ -10,6 +10,7 @@ FAK has an agreed architecture and working examples, but independent adopters ne
 - Specify the OKF Markdown artifacts, YAML-to-logical-data boundary, version inheritance, scheme-neutral identity, catalog entry roles, declared relationships and designated metadata extensions. Trace the contract to D014, D015, D020, D021, D023, D025, D027, D028 and D030 and the corresponding candidate MVP scenarios.
 - Specify recursive catalog participation and authorized discovery and resolution, including optional registries, mixed supported versions, provenance and incomplete assessments. Use D016, D017, D019, D022, D023, D025 and D026 for the applicable boundaries.
 - Review prose, schemas and examples together. Exercise their structural portions with existing schema tooling and document expected outcomes for checks outside JSON Schema. Use the five architectural scenario exercises to challenge unnecessary constraints and verify that optional behavior stays optional.
+- Preserve the difference between catalog participation and current membership, discovery and targeted resolution, and authorization policy and registry admission. Make evidence claims testable without imposing a result serialization.
 - Defer production validators, resolvers and remote provider adapters to separate work. Exclude services, capability negotiation, governance enforcement, mandatory registries or vocabularies, migration machinery and formal publication.
 
 ## Capabilities
