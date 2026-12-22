@@ -18,7 +18,7 @@ The original whole-document pilot shared one UUID between the catalog entry and 
 
 ## Current decision
 
-Assign a knowledge unit identity on intentional adoption; its canonical catalog entry owns that identity, references and redirects reuse the same UUID. A managed source has an independently generated immutable identity stored in `x-fak-source-id` and referenced explicitly by `source.id`. A native source needs no Formula identity. Validate accessible managed source UUIDs against the source relationship, not the unit ID. A source can contain multiple independently identified units. Source identity and unit identity are preserved independently through ordinary revisions and movement.
+Assign a knowledge unit identity on intentional adoption; its canonical catalog entry owns that identity, references and redirects reuse the same UUID. A managed source has an independently generated immutable identity stored in `x-fak-source-id` and referenced explicitly by `source.id`. An unmanaged source relationship excludes `source.id`. Validate accessible managed source UUIDs against the source relationship, not the unit ID. A source can contain multiple independently identified units. Source identity and unit identity are preserved independently through ordinary revisions and movement.
 
 ### Readable identifier syntax
 

@@ -18,16 +18,16 @@ A qualified address identifies a base/catalog and logical unit, but does not est
 
 ## Decision
 
-Support optional direct base location information for a qualified reference or redirect. A known base context, a registry entry, or a supplied direct location can provide the physical base/manifest locator; a registry is not required for federation. Verify the identity of the retrieved base against the requested base UUID, and the identity of the selected catalog record against the requested unit UUID; when a managed OKF source is accessible, compare its `x-fak-source-id` UUID to the explicit `source.id` UUID, not to the requested unit UUID (D014/D027). A native source requires no Formula source ID. A direct locator or registry hint is not an identity proof, an access grant, or permission to broaden discovery.
+Support optional direct base location information for a qualified reference or redirect. A known base context, a registry entry, or a supplied direct location can provide the physical base/manifest locator; a registry is not required for federation. Verify the identity of the retrieved base against the requested base UUID, and the identity of the selected catalog record against the requested unit UUID; when a managed OKF source is accessible, compare its `x-fak-source-id` UUID to the explicit `source.id` UUID, not to the requested unit UUID (D014/D027). An unmanaged source relationship prohibits `source.id`. A direct locator or registry hint is not an identity proof, an access grant, or permission to broaden discovery.
 
 Keep two locator responsibilities distinct:
 
 - **Base locator:** identifies how to access the base manifest and locate its catalog. A cross-base reference may include a direct location when the base is not otherwise known.
 - **Source locator:** identifies the canonical representation from a canonical catalog record. Embedded material inside its base uses a portable relative path; an external representation uses the location relevant to that source (e.g., an external local path, Git-backed location or URL). No all-provider support or provider SDK is required for MVP.
 
-A relative path must have a documented anchor to be deterministic. The local-first anchors are defined below; final path grammar, supported Git/URL forms and revision selectors remain for specification and testing. An embedded path must not silently traverse outside its intended base/bundle boundary; an intentionally external location must be distinguishable by the locator and permitted context. Managed/native source type describes identity participation, not locality (D027).
+A relative path must have a documented anchor to be deterministic. The local-first anchors are defined below; final path grammar, supported Git/URL forms and revision selectors remain for specification and testing. An embedded path must not silently traverse outside its intended base/bundle boundary; an intentionally external location must be distinguishable by the locator and permitted context. Managed/unmanaged source type describes identity participation, not locality (D027).
 
-Illustrative cross-base target using the adopted draft field names (not a production schema):
+Illustrative fragment inside `x-fak-catalog-entry` using the adopted draft field names (not a production schema):
 
 ```yaml
 target:

@@ -28,7 +28,7 @@ A logical unit has an immutable UUID and may participate in multiple knowledge b
 
 A catalog supports three semantic record roles:
 
-- **Canonical:** maintains the identity of a logical unit and locates its designated canonical representation. The representation may be embedded OKF or external native material. This record is the authoritative mapping, not a guarantee of factual truth.
+- **Canonical:** maintains the identity of a logical unit and locates its designated canonical representation. The representation may be embedded OKF or external material in its native representation. This record is the authoritative mapping, not a guarantee of factual truth.
 - **Reference:** intentionally includes an already identified unit in a collection, directing consumers to its established canonical record. Participates in normal scoped discovery without duplicating the canonical content.
 - **Redirect:** records the movement of a canonical catalog address to a new address for the *same* unit UUID, even when the old base no longer intends to include the unit. It preserves reference resolution and is excluded from ordinary membership discovery.
 

@@ -19,6 +19,8 @@ from uuid import UUID
 
 import yaml
 
+from catalog_fixture import read_entry
+
 
 def require(condition, explanation):
     """Fail with an actionable message, even under Python's optimization flag."""
@@ -51,7 +53,7 @@ def check_project(root):
     seen_sources = Counter()
     source_uuids = {}
     entries_by_id = {}
-    native_count = 0
+    unmanaged_count = 0
     # Each OKF source owns one UUID. A source path is not its identity;
     # record this mapping only for this bounded, local project inventory.
     for path, metadata in concepts.items():
@@ -59,8 +61,9 @@ def check_project(root):
         require(source_uuid not in source_uuids, f"{path.name}: duplicate managed source UUID")
         source_uuids[source_uuid] = path
 
-    for file in sorted(catalog.glob("*.yml")):
-        record = yaml.safe_load(file.read_text(encoding="utf-8"))
+    # Both pilots use known flat fixtures only. Discovery policy remains open.
+    for file in sorted(catalog.glob("*.md")):
+        record = read_entry(file)
         require(record["type"] == "canonical", f"{file.name}: expected project canonical entry")
         require("target" not in record, f"{file.name}: canonical entry has a target")
         # The UUID is the immutable suffix of the unit ID. Source UUIDs
@@ -71,14 +74,14 @@ def check_project(root):
         seen_ids.add(unit_uuid)
         entries_by_id[unit_uuid] = record
         relationship = record.get("source")
-        require(isinstance(relationship, dict) and relationship.get("type") in ("managed", "native"),
-                f"{file.name}: expected a managed or native source relationship")
-        # Native sources participate through the unit ID and locator, not a
+        require(isinstance(relationship, dict) and relationship.get("type") in ("managed", "unmanaged"),
+                f"{file.name}: expected a managed or unmanaged source relationship")
+        # Unmanaged sources participate through the unit ID and locator, not a
         # fabricated Formula source ID. Do not fetch external content here.
-        if relationship["type"] == "native":
+        if relationship["type"] == "unmanaged":
             require("id" not in relationship and relationship.get("location"),
-                    f"{file.name}: invalid native fixture relationship")
-            native_count += 1
+                    f"{file.name}: invalid unmanaged fixture relationship")
+            unmanaged_count += 1
             continue
         require("id" in relationship, f"{file.name}: missing managed source ID")
         source_uuid = UUID(relationship["id"].rsplit(".", 1)[1])
@@ -116,14 +119,14 @@ def check_project(root):
             and bool(feedback["guidance"].strip()), "missing project feedback advertisement")
     require(bool(manifest["attribution"]["organization"]) and bool(manifest["attributes"]),
             "missing descriptive project attribution/attributes")
-    require(native_count > 0, "missing native project example")
+    require(unmanaged_count > 0, "missing unmanaged project example")
     feedback_example = root / "examples/feasibility/feedback-example.md"
     require(feedback_example.is_file(), "missing unreviewed feedback fixture")
     # Ensure the example is not adopted by this catalog. This does not
     # establish that a real agent will ignore a malicious issue or passage.
     require(all(row["source"]["location"] != str(feedback_example.relative_to(root))
                 for row in entries_by_id.values()), "unreviewed feedback was cataloged")
-    print("PASS populated home, vocabulary, feedback, attribution, attributes and native source")
+    print("PASS populated home, vocabulary, feedback, attribution, attributes and unmanaged source")
 
     # The native OKF indexes are human-facing directory navigation, not a
     # competing Formula catalog. Check their simple Markdown link convention
@@ -140,7 +143,7 @@ def check_project(root):
         require(len(re.findall(r"\]\(" + re.escape(relative) + r"\)", root_index)) == 1,
                 f"root index: missing or duplicate directory {relative}")
     print(f"PASS {len(concepts)} embedded sources, {len(seen_ids)} distinct unit UUIDs, "
-          f"{len(source_uuids)} source UUIDs, {native_count} native entries, shared source and matching native indexes")
+          f"{len(source_uuids)} source UUIDs, {unmanaged_count} unmanaged entries, shared source and matching native indexes")
 
 
 if __name__ == "__main__":

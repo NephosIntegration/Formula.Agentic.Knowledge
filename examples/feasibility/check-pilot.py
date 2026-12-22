@@ -21,6 +21,8 @@ import uuid
 
 import yaml
 
+from catalog_fixture import read_entry
+
 
 class FixtureError(Exception):
     """A deliberate, fixture-specific resolution failure."""
@@ -69,10 +71,10 @@ def records(manifest_path):
     if not directory.is_dir():
         raise FixtureError("missing catalog directory")
     result = {}
-    for path in sorted(directory.glob("*.yml")):
-        record = read_mapping(path)
+    for path in sorted(directory.glob("*.md")):
+        record = read_entry(path)
         # Do not derive missing unit identity from a filename or target.
-        # The same invariant applies to every entry type, including native.
+        # The same invariant applies to every entry type, including entries for unmanaged sources.
         if not record.get("id"):
             raise FixtureError("missing required unit ID")
         key = identity(record["id"])
@@ -139,14 +141,20 @@ def resolve(start, unit_id, allowed_root, registry=None, excluded=()):
                 raise FixtureError("contradictory canonical target")
             if relationship["type"] == "managed" and not relationship.get("id"):
                 raise FixtureError("missing managed source ID")
+            # Identity participation is independent of location. Check it
+            # before returning an unverified external locator.
+            if relationship["type"] not in ("managed", "unmanaged"):
+                raise FixtureError("unknown source type")
+            if relationship["type"] == "unmanaged" and "id" in relationship:
+                raise FixtureError("unexpected unmanaged source ID")
             if urlparse(locator).scheme in ("http", "https"):
-                # Preserve native source and selector, but do not perform
+                # Preserve unmanaged source and selector, but do not perform
                 # network access or claim source verification in the script.
                 return record, None
             path = (manifest_path.parent / locator).resolve()
             if not path.is_relative_to(allowed_root) or not path.is_file():
                 raise FixtureError("unavailable local source")
-            if relationship["type"] == "native":
+            if relationship["type"] == "unmanaged":
                 return record, path.relative_to(allowed_root)
             # The known managed fixtures use YAML frontmatter delimiters.
             text = path.read_text(encoding="utf-8")
@@ -154,7 +162,7 @@ def resolve(start, unit_id, allowed_root, registry=None, excluded=()):
                 raise FixtureError("missing concept frontmatter")
             frontmatter = yaml.safe_load(text.split("---\n", 2)[1])
             # Compare source identity to the explicit relationship, not the
-            # requested unit UUID. Native local files need no frontmatter.
+            # requested unit UUID. Unmanaged local files need no frontmatter.
             if not frontmatter.get("x-fak-source-id") or identity(frontmatter["x-fak-source-id"]) != identity(relationship["id"]):
                 raise FixtureError("managed source UUID mismatch")
             return record, path.relative_to(allowed_root)
@@ -175,9 +183,27 @@ def resolve(start, unit_id, allowed_root, registry=None, excluded=()):
 
 
 def write_mapping(path, value):
-    """Create a synthetic test mapping in the temporary snapshot only."""
+    """Write a scratch manifest or rebuild a Markdown entry from a logical row.
+
+    Use only on disposable fixtures. PyYAML rewrites formatting and this
+    experiment carries only the envelope fields used by these tests.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(yaml.safe_dump(value, sort_keys=False), encoding="utf-8")
+    if path.suffix == ".md":
+        # Rebuild only the scratch envelope. Keep the body separate so a
+        # relocation test cannot mistake collection guidance for source text.
+        body = path.read_text(encoding="utf-8").split("---\n", 2)[2] if path.exists() else ""
+        entry = dict(value)
+        header = {"type": "Catalog Entry"}
+        for field in ("title", "description"):
+            if field in entry:
+                header[field] = entry.pop(field)
+        header["x-fak-catalog-entry"] = entry
+        text = "---\n" + yaml.safe_dump(header, sort_keys=False) + "---\n" + body
+    else:
+        # The manifest and registry remain standalone YAML mappings.
+        text = yaml.safe_dump(value, sort_keys=False)
+    path.write_text(text, encoding="utf-8")
 
 
 def expect_failure(label, expected, action):
@@ -213,7 +239,15 @@ def exercise(root):
     write_mapping(ref_path, ref)
     actual_external, disposition = resolve(second, external["id"], root)
     assert actual_external["source"]["selection"] == external["source"]["selection"] and disposition is None
-    print("PASS native external record and selector preserved (external content unverified by script)")
+    print("PASS unmanaged external record and selector preserved (external content unverified by script)")
+    # An external identifier can be descriptive metadata, but copying the
+    # unit ID into an unmanaged relationship cannot make it a managed source.
+    external_path = second_entries[identity(external["id"])][1]
+    invalid = dict(external["source"], id=external["id"])
+    write_mapping(external_path, dict(external, source=invalid))
+    expect_failure("unmanaged source ID", "unexpected unmanaged source ID",
+                   lambda: resolve(second, external["id"], root))
+    write_mapping(external_path, external)
     target_base, _ = split_target(ref["target"]["address"])
     expect_failure("excluded dependency", "target base excluded",
                    lambda: resolve(second, unit, root, excluded=(target_base,)))
@@ -338,7 +372,7 @@ def exercise(root):
     write_mapping(old_record_path, redirect)
     new_canonical, new_source = resolve(second, unit, root)
     assert new_canonical["id"] == unit and (root / new_source).read_bytes() == original_bytes
-    assert read_mapping(old_record_path)["type"] == "redirect"
+    assert read_entry(old_record_path)["type"] == "redirect"
     print("PASS relocated canonical record and document: old reference resolves, UUID and bytes preserved")
 
     # If the former base still includes the unit, a reference can preserve
@@ -363,14 +397,14 @@ def exercise(root):
                    lambda: resolve(second, unit, root))
     write_mapping(new_record_path, old_record)
     # Same UUID, distinct filenames, ambiguous qualified address.
-    write_mapping(destination / "catalog" / "duplicate.yml", old_record)
+    write_mapping(destination / "catalog" / "duplicate.md", old_record)
     expect_failure("duplicate record UUID", "ambiguous duplicate record UUID",
                    lambda: resolve(second, unit, root))
-    (destination / "catalog" / "duplicate.yml").unlink()
+    (destination / "catalog" / "duplicate.md").unlink()
     # A redirect and membership in the same base would also compete for
     # one qualified address. D015 now adopts this uniqueness rule; the
     # fixture demonstrates the failure but is not a production validator.
-    write_mapping(project.parent / "catalog" / "ambiguous-membership.yml", membership)
+    write_mapping(project.parent / "catalog" / "ambiguous-membership.md", membership)
     expect_failure("redirect plus membership", "ambiguous duplicate record UUID",
                    lambda: resolve(second, unit, root))
 

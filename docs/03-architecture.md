@@ -51,7 +51,7 @@ flowchart LR
     E1 -->|source ID + selection A| S["Managed OKF source"]
     E2 -->|same source ID + selection B| S
     C --> N["Canonical entry: unit C"]
-    N -->|native locator + selection| X["Native source"]
+    N -->|native locator + selection| X["Unmanaged source"]
 ```
 
 ### Knowledge normalization and conceptual cardinalities
@@ -60,11 +60,11 @@ flowchart LR
 
 ### Catalog-centered collection
 
-See [D013](decisions/d013-catalog-centered-knowledge-base.md) for the rationale. A base retains its identity, manifest and catalog even when all canonical content is external. A base with embedded content uses OKF and includes catalog records or references for its maintained units. Internal and external sources participate through the same logical discovery contract. An optional cataloged OKF home document may describe the collection for human and agent readers; it does not replace the manifest or catalog. No bundle is necessary for a catalog-only base. [D025](decisions/d025-file-backed-collective-catalog.md) prefers a directory of individual YAML records as the initial file-backed catalog, collectively authoritative without a second maintained master list. The initial file layout and draft entry serialization are demonstrated; production schema remains specification work.
+See [D013](decisions/d013-catalog-centered-knowledge-base.md) for the rationale. A base retains its identity, manifest and catalog even when all canonical content is external. A base with embedded content uses OKF and includes catalog records or references for its maintained units. Internal and external sources participate through the same logical discovery contract. An optional cataloged OKF home document may describe the collection for human and agent readers; it does not replace the manifest or catalog. A catalog-only base needs no embedded source bundle. [D025](decisions/d025-file-backed-collective-catalog.md) prefers a directory of individual OKF Markdown entries as the initial file-backed catalog, collectively authoritative without a second maintained master list. The [logical model](logical-data-model.md#catalog-entry) maps OKF discovery fields and `x-fak-catalog-entry` to one entry. Optional Markdown guidance belongs to the collection. Read relationships from frontmatter and preserve the designated source’s content and provenance separately.
 
 ### Identity, context and mobility
 
-[D014](decisions/d014-document-owned-identity.md) and [D027](decisions/d027-unit-source-identity-and-vocabulary.md) establish separate knowledge-unit and managed-source UUIDs. A canonical entry maintains the unit's identity and nested `source` relationship, including `source.id` for a managed OKF source. The source's `x-fak-source-id` must match that relationship by UUID, not the unit ID. Native sources need not be modified. All IDs use human-readable descriptor.UUID; descriptors are not equality keys.
+[D014](decisions/d014-document-owned-identity.md) and [D027](decisions/d027-unit-source-identity-and-vocabulary.md) establish separate knowledge-unit and managed-source UUIDs. A canonical entry maintains the unit's identity and nested `source` relationship, including `source.id` for a managed OKF source. The source's `x-fak-source-id` must match that relationship by UUID, not the unit ID. Unmanaged relationships exclude `source.id`. Both types can be local or remote and convey no trust or permission. All IDs use human-readable descriptor.UUID; descriptors are not equality keys.
 
 A quotation may be part of a paragraph, chapter, book and collection. Catalog meaningful units without forcibly splitting documents. [D018](decisions/d018-permissive-context-selectors.md) permits human- and agent-readable `source.selection` for a selected portion of any source, without a universal selector grammar. Multiple entries may use the same source and differing selections; the existing source identifier can be verified independently. Multiple-source composition remains deferred.
 
@@ -84,7 +84,7 @@ The following is deliberately illustrative. The names and field shapes are not s
 IndependentKnowledgeBase/
   knowledge.yml
   catalog/
-    some-entry.yml
+    some-entry.md
   docs/                 # optional embedded OKF knowledge; sources may be external
   _staging/             # optional candidate work area, excluded from maintained discovery
 
@@ -100,7 +100,7 @@ Design the following separately, keeping fields minimal:
 
 - **Optional registry and entry:** [D021](decisions/d021-minimal-manifest-and-registry-contracts.md) establishes registry ID, title and collection of entries; each entry reuses a unique base UUID and includes its title, concise discovery description and manifest locator. Optional grouping metadata is descriptive.
 - **Manifest:** D021/D023 require contract version, base identity, title, concise description and catalog locator/declaration; optional home, vocabulary, feedback advertisement, ownership/attribution and extensible metadata follow the [draft logical model](logical-data-model.md#manifest-and-registry).
-- **Catalog record:** required stable logical unit identity and entry type; canonical entries have a source, references and redirects have a target. Title and description are required for canonical/reference entries and optional on redirects. [D019](decisions/d019-catalog-discovery-and-provenance-ownership.md) establishes catalog-first discovery; embedded OKF remains authoritative for its own content and associated provenance, while externally maintained material retains its native source representation and available provenance; no OKF document is required for external knowledge. Discovery projections of document-owned metadata do not replace canonical values. Catalog-specific membership/adoption information remains distinct; D019 establishes metadata ownership; production reconciliation diagnostics remain specification work.
+- **Catalog record:** required stable logical unit identity and entry type; canonical entries have a source, references and redirects have a target. Title and description are required for canonical/reference entries and optional on redirects. [D019](decisions/d019-catalog-discovery-and-provenance-ownership.md) establishes catalog-first discovery; embedded OKF remains authoritative for its own content and associated provenance, while externally maintained material retains its original representation and available provenance; no OKF document is required for external knowledge. Discovery projections of document-owned metadata do not replace canonical values. Catalog-specific membership/adoption information remains distinct; D019 establishes metadata ownership; production reconciliation diagnostics remain specification work.
 - **Attributes:** [D020](decisions/d020-minimal-core-and-extensible-vocabulary.md) adopts a minimal required universal core and optional extensible metadata. A base may advertise a vocabulary clarifying meanings and recommended value conventions; unfamiliar domain attributes alone do not invalidate core conformance or acquire universal meaning/authority. D020 and D027 establish the approved type-specific nested catalog fields; metadata vocabulary representation and production schema remain open.
 - **Base locator and source/context:** [D017](decisions/d017-source-locators-and-registry-free-resolution.md) distinguishes locating a base manifest (known context, registry or optional direct location) from locating a canonical representation (portable base-relative path for embedded knowledge; suitable external locator otherwise). Verify requested base and unit identities and accessible managed source UUIDs separately. D017 establishes local relative anchors; exact locator normalization and supported provider forms remain open; sufficient context and revision information are still needed.
 
@@ -129,7 +129,7 @@ Scoping is deliberately goal-oriented. [D016](decisions/d016-discovery-and-resol
 
 ## Lifecycle and control boundaries
 
-[D022](decisions/d022-reuse-okf-provenance-and-lifecycle.md) reuses OKF's native optional provenance, review, status, freshness and replacement semantics; catalog adoption remains a separate intentional workflow. Externally maintained knowledge may retain native source evidence or optional catalog-side observations without an OKF surrogate. Preserve available revision evidence separately from the immutable logical unit ID. Base-advertised vocabulary may document additional contextual meanings without a universal governance engine. W3C PROV is an architectural reference, not a required schema or runtime.
+[D022](decisions/d022-reuse-okf-provenance-and-lifecycle.md) reuses OKF's native optional provenance, review, status, freshness and replacement semantics; catalog adoption remains a separate intentional workflow. Externally maintained knowledge may retain original source evidence or optional catalog-side observations without an OKF surrogate. Preserve available revision evidence separately from the immutable logical unit ID. Base-advertised vocabulary may document additional contextual meanings without a universal governance engine. W3C PROV is an architectural reference, not a required schema or runtime.
 
 ```mermaid
 flowchart TD

@@ -22,12 +22,12 @@ Use reusable, portable, read-only validation capabilities with distinct logical 
 
 | Layer | Responsibility | Non-goal |
 |---|---|---|
-| Native OKF | Validate embedded OKF artifacts against the selected upstream version; reuse appropriate upstream validator/tools | No obligation for external native sources to be OKF |
+| Native OKF | Validate OKF catalog documents and embedded OKF sources against the selected upstream version; reuse appropriate upstream validator/tools | Unmanaged sources do not have a FAK-imposed format |
 | Formula structural contract | Parse declarative records safely, reject duplicate keys, enforce role-specific core fields and adopted identifier/address grammar; use JSON Schema Draft 2020-12 for portable schemas (D028) | No universal vocabulary enforcement or selector interpretation |
 | Referential integrity | Verify applicable base/unit UUIDs and managed source UUIDs against explicit source relationships, per-base unit UUID uniqueness across all roles (D015), competing canonical claims in inspected scope, local paths and reference/redirect resolution, cycles, missing or inaccessible targets | No global reverse-reference index or network-wide identity search |
 | Knowledge and evidence evaluation | Human/agent workflows assess meaning, relevance, provenance claims, currency, completeness and adoption decisions, with explicit limits | No claim of deterministic truth, governance enforcement, or model correctness |
 
-Use machine-readable schema artifacts and a shared runnable checker for cross-record rules that cannot usefully be expressed in a schema. D028 adopts YAML 1.2 as a readable authoring serialization and JSON Schema Draft 2020-12 over parsed contract data, subject to testing safe parsing and portability. Keep unknown domain attributes permissible in designated extension areas under D020/D030; do not interpret extension values as executable instructions. No custom DSL, mandatory agent host or runtime packaging selection yet.
+Use machine-readable schema artifacts and a shared runnable checker for cross-record rules that cannot usefully be expressed in a schema. For the D025 examples, read OKF discovery fields and the nested FAK mapping together. A valid OKF concept alone cannot establish a valid FAK entry. Check managed source IDs on the designated sources independently of their catalog documents. D028 adopts YAML 1.2 as a readable authoring serialization and JSON Schema Draft 2020-12 over parsed contract data, subject to testing safe parsing and portability. Keep unknown domain attributes permissible in designated extension areas under D020/D030; do not interpret extension values as executable instructions. No custom DSL, mandatory agent host or runtime packaging selection yet.
 
 ### Diagnostics and scope
 

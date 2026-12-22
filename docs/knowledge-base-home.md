@@ -18,7 +18,7 @@ This knowledge base maintains the shared project understanding required to devel
 - [Engineering conventions](engineering/README.md): project maintenance and human-first documentation.
 - [Metadata vocabulary](metadata-vocabulary.md): local descriptive classifications.
 
-The [manifest](../knowledge.yml) identifies the base and advertises this home and feedback. The [catalog](../catalog/) is the primary discovery surface. The [native OKF index](index.md) navigates embedded sources; neither the index nor the repository README replaces the catalog. The catalog may also identify external native sources.
+The [manifest](../knowledge.yml) identifies the base and advertises this home and feedback. The [catalog](../catalog/) is the primary discovery surface. Read the [entry mapping](logical-data-model.md#catalog-entry) to distinguish collection guidance from source content. The [native OKF index](index.md) navigates embedded sources; neither the index nor the repository README replaces the catalog. The catalog may also identify external unmanaged sources.
 
 ## Consuming this base
 

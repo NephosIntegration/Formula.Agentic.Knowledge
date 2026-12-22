@@ -34,6 +34,8 @@ Discovery metadata can be missing or stale; a catalog hit is not evidence that t
 
 The founder-endorsed [Knowledge Normalization Principle](../01-foundations.md#knp--knowledge-normalization-principle) explains this balance: normalize authoritative identity and source claims, but deliberately preserve collection-facing descriptions and derived representations with clear ownership.
 
+In the [D025 Markdown representation](d025-file-backed-collective-catalog.md), OKF title and description supply the discovery fields once. Treat optional body text as collection commentary. Attribute it separately from retrieved passages and disclose unknown source authorship. Entry metadata cannot establish source provenance or authorize retrieval.
+
 ## Follow-up
 
 D020 establishes minimum discovery fields; the founder approved collection-facing ownership under O07. Specify optional metadata conventions and exercise legitimate differing labels and known stale projections without conflating them with identity mismatches. D026 requires independently authorized retrieval and returned authorship/provenance. Review upstream OKF semantics and relevant provenance precedents before introducing additional fields. Exercise catalog-only discovery, canonical content/provenance retrieval, stale projection reporting and unavailable source evidence in feasibility work. This decision does not claim implemented reconciliation or validation.

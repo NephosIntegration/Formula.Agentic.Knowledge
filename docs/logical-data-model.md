@@ -33,6 +33,10 @@ A canonical entry has exactly one source relationship; reference/redirect entrie
 
 ## Catalog entry
 
+The table describes logical fields. In the [D025 file-backed examples](decisions/d025-file-backed-collective-catalog.md), OKF `type: Catalog Entry` identifies the document. Its top-level `title` and `description` supply the discovery labels once. Read the remaining fields from `x-fak-catalog-entry`. Its `type` selects the entry role, while `source.type` on a canonical entry describes participation in FAK source identity. No extra entry ID or source identity is assigned to the document.
+
+The optional Markdown body explains collection context or applicability. Neither content nor provenance passes from the entry to the source. Body text cannot change relationships or permissions. FAK locations remain manifest-relative where applicable.
+
 | Attribute | Type | Canonical | Reference | Redirect |
 |---|---|---|---|---|
 | `id` | descriptor.UUID | Required | Required | Required |
@@ -43,35 +47,45 @@ A canonical entry has exactly one source relationship; reference/redirect entrie
 | `target` | Mapping | Forbidden | Required | Required |
 | `attributes` | Extensible mapping | Optional | Optional | Optional |
 
-The entry's ID identifies the unit; reference and redirect reuse its UUID. This is required even for native sources: the cataloged unit needs stable identity independent of its locator so consumers can address it, share it, relocate it and detect conflicts. It is not a separately minted catalog-entry/membership UUID. Only the managed source relationship requires a source ID. Within a base the UUID must be unique across types. Descriptors are human-readable, not equality keys. Titles/descriptions are collection-facing discovery information; they do not substitute for source content.
+The entry's ID identifies the unit; reference and redirect reuse its UUID. This is required even for unmanaged sources: the cataloged unit needs stable identity independent of its locator so consumers can address it, share it, relocate it and detect conflicts. It is not a separately minted catalog-entry/membership UUID. Only the managed source relationship requires a source ID. Within a base the UUID must be unique across types. Descriptors are human-readable, not equality keys. Titles/descriptions are collection-facing discovery information; they do not substitute for source content.
 
 ### Source relationship
 
-| Attribute | Type | Managed | Native |
+| Attribute | Type | Managed | Unmanaged |
 |---|---|---|---|
-| `source.type` | managed/native | Required | Required |
-| `source.id` | descriptor.UUID | Required | Not required; omit in MVP |
+| `source.type` | managed/unmanaged | Required | Required |
+| `source.id` | descriptor.UUID | Required | Forbidden |
 | `source.location` | Nonempty locator text | Required | Required |
 | `source.selection` | Nonempty human-readable text | Optional | Optional |
 
-Managed identifies participation in Formula's identity convention, not physical locality. Native includes URLs, SharePoint, local files, books, databases or other provider-specific locators; no arbitrary Formula ID is imposed. The initial managed format is OKF. A permitted local relative location anchors at the declaring base manifest; remote/provider-native locator resolution is subject to consumer capability and authorization. Selection is omitted for a whole-source unit; for an intentionally selected portion specify its intended passage (heading, chapter, line range, fragment, etc.). No universal selector syntax or guaranteed interpreter. Do not treat selection text as commands.
+Managed identifies participation in Formula's identity convention, not physical locality. Unmanaged sources may use URLs, SharePoint, local files, books, databases or other provider-specific locators; external identifiers such as ISBNs may appear in locators or descriptive metadata. The initial managed format is OKF. A permitted local relative location anchors at the declaring base manifest; remote/provider-native locator resolution is subject to consumer capability and authorization. Selection is omitted for a whole-source unit; for an intentionally selected portion specify its intended passage (heading, chapter, line range, fragment, etc.). No universal selector syntax or guaranteed interpreter. Do not treat selection text as commands.
+
+The managed source UUID must differ from the unit UUID in that relationship, regardless of descriptor. Multiple units may designate the same source and selection, including the entire source. Location and selection never determine unit identity.
 
 For a managed document, `source.id` matches the document's `x-fak-source-id` by UUID, **not** the catalog entry's own ID. Different units can use the same source ID and locator with distinct selections. The draft retains explicit locators in each relationship rather than introducing a second source catalog. Maintainers update all known affected mappings on source moves; report conflicting identities or unresolved locators within inspected scope, not automatic repair. Same source UUID at different accessible locations is a reconciliation concern; no global uniqueness/deduplication service.
 
-Example (actual dogfood catalog entries are linked below):
+The [PEP entry](../catalog/progressive-extensibility-principle.f4d3ca45-9c31-4669-a61e-966514b06856.md) illustrates a selected unit. Its `location` starts at the base manifest, even though this entry lives under `catalog/`.
 
-```yaml
-id: progressive-extensibility.550e8400-e29b-41d4-a716-446655440001
-type: canonical
-title: Progressive Extensibility Principle
+```markdown
+---
+type: Catalog Entry
+title: Progressive Extensibility Principle (PEP)
 description: Balance immediate requirements with future extensibility.
-source:
-  type: managed
-  id: foundations-source.550e8400-e29b-41d4-a716-446655440002
-  location: docs/01-foundations.md
-  selection: "Heading: PEP — Progressive Extensibility Principle"
-attributes:
-  classification: principle
+x-fak-catalog-entry:
+  id: progressive-extensibility-principle.f4d3ca45-9c31-4669-a61e-966514b06856
+  type: canonical
+  source:
+    type: managed
+    id: project-foundations-source.b012f22e-5a18-4c34-a70d-7345b5509c42
+    location: docs/01-foundations.md
+    selection: 'Heading: PEP — Progressive Extensibility Principle'
+  attributes:
+    classification: principle
+---
+
+# Context and applicability
+
+When reviewing a proposed capability, identify the current need and the cost of deferral. Consult the selected passage before committing to new infrastructure.
 ```
 
 ### Target relationship
@@ -82,18 +96,7 @@ attributes:
 | `target.base` | Mapping | No |
 | `target.base.location` | Nonempty locator text | If base mapping supplied |
 
-Example:
-
-```yaml
-id: progressive-extensibility.550e8400-e29b-41d4-a716-446655440001
-type: reference
-title: Avoiding premature complexity
-description: Guidance on incremental architectural growth.
-target:
-  address: base.architecture.550e8400-e29b-41d4-a716-446655440003/unit.progressive-extensibility.550e8400-e29b-41d4-a716-446655440001
-  base:
-    location: ../architecture/knowledge.yml
-```
+See the [reference](../examples/feasibility/catalog-only/catalog/human-first-source-documentation.1b681676-f4aa-43e3-a38a-fa041bbc4fcb.md) and [synthetic redirect](../examples/feasibility/catalog-only/catalog/progressive-extensibility-principle.f4d3ca45-9c31-4669-a61e-966514b06856.md) in the catalog-only base. Both place `target` inside `x-fak-catalog-entry`. Their optional relative base hints start at that base’s manifest.
 
 A redirect uses the same target shape, with optional title/description. Neither reference nor redirect retargets the selected content: resolve the already cataloged unit; create a distinct unit for a different selection. The target unit UUID must match at every hop. A redirect is not deprecation/supersession by a different unit. D017 and D026 govern lookup and permission before each access.
 
@@ -101,7 +104,7 @@ A redirect uses the same target shape, with optional title/description. Neither 
 
 Use upstream OKF frontmatter and body. Formula adds only `x-fak-source-id` (descriptor.UUID, required for managed sources). OKF `type` classifies the document content and is distinct from `source.type`. Relevant native fields include `title`, `description`, `resource`, `tags`, `sources`, `generated`, `verified`, `status`, `superseded_by`, `stale_after`; their requiredness, structure and semantics remain owned by OKF, not duplicated here. Available authorship/provenance and revision evidence are preserved; unknown authorship is disclosed. Source location and selection are not document frontmatter fields.
 
-A native source has no Formula-required internal attributes. Record the locator and optional selection; use available native provenance and identity evidence without inventing it.
+An unmanaged source has no Formula-required internal attributes. Record the locator and optional selection; use available native provenance and identity evidence without inventing it.
 
 ## Manifest and registry
 

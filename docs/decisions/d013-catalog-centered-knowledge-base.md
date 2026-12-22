@@ -20,7 +20,7 @@ A knowledge base is a strategic scope of maintained knowledge, independent of wh
 
 | Option | Benefits | Costs / risks |
 |---|---|---|
-| Equate a knowledge base with an OKF bundle and use its index as Formula's catalog | Fewer artifacts in a wholly embedded collection | Conflates representation with logical membership; cannot assume external native sources or catalog-only collections are supported |
+| Equate a knowledge base with an OKF bundle and use its index as Formula's catalog | Fewer artifacts in a wholly embedded collection | Conflates representation with logical membership; cannot assume external unmanaged sources or catalog-only collections are supported |
 | Require a Formula catalog and an embedded OKF bundle in every base | Consistent physical organization | Creates unnecessary documents or directories for external-only collections |
 | Use a Formula catalog with optional embedded OKF knowledge | Supports catalog-only, embedded and mixed collections with a common discovery contract | Requires clarity about the relationship between Formula records and OKF's native navigation |
 
@@ -30,7 +30,7 @@ The catalog is the defining collection of knowledge units within a base. Preserv
 
 - Every maintained unit in a base is discoverable through its Formula catalog, whether embedded locally or referenced externally.
 - Embedded knowledge documents use OKF in accordance with D012. Each intentionally adopted embedded unit has a catalog record or reference identifying that unit and its canonical representation.
-- A base may consist entirely of catalog references to externally maintained sources, with its necessary base-identification metadata and no internal OKF documents or bundle.
+- A base may consist entirely of catalog references to externally maintained sources, with its necessary base-identification metadata and no embedded knowledge sources or source bundle. The [D025](d025-file-backed-collective-catalog.md) OKF catalog documents describe relationships and do not count as embedded sources.
 - A mixed base can catalog both embedded OKF and external native representations. External units are not copied solely to belong to a base.
 - A base may optionally provide an OKF knowledge document describing the collection itself, analogous to a home page. If maintained as embedded knowledge it is cataloged like any other unit. It is not required for base validity, and does not replace the machine-readable base description or catalog. The approved draft manifest demonstrates an optional `home.id` relationship to the local catalog unit; see D021 and the [logical data model](../logical-data-model.md#manifest-and-registry).
 - OKF-native indexes and navigation serve their upstream representation responsibilities. They are not a second authoritative Formula membership catalog. D019 establishes discovery/source metadata ownership; the current dogfood checks reconcile the native indexes separately from Formula membership. Production validation remains specification work.

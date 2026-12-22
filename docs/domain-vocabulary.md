@@ -23,7 +23,7 @@ Use these terms in contracts, architecture, specifications, examples, code and d
 | Knowledge Source | A document, resource or other representation containing one or more knowledge units. |
 | Source Location | Physical or logical address at which a knowledge source can be accessed. |
 | Source Selection | Human- and agent-readable description of the portion of a source relevant to a unit. Belongs to the entry-to-source relationship, not the source itself. |
-| Catalog Entry | Record identifying a knowledge unit and providing information necessary for discovery and resolution. |
+| Catalog Entry | Record identifying a knowledge unit for discovery or resolution. Its optional collection guidance and OKF envelope do not make it the designated knowledge source. |
 | Catalog | Collective set of entries belonging to a knowledge base. No separate catalog UUID or master index is required. |
 | Knowledge Base | Strategically organized collection of knowledge, primarily represented by a catalog and optionally containing its own sources. |
 | Base Manifest | Identifies/describes a base, locates its catalog and advertises optional capabilities or feedback. |
@@ -34,8 +34,9 @@ Use these terms in contracts, architecture, specifications, examples, code and d
 | Canonical Entry | Designated catalog mapping to a unit's source; not a claim of truth, authority, trust or local storage. |
 | Reference Entry | Intentional collection membership pointing to an already cataloged unit elsewhere, with the same unit UUID. |
 | Redirect Entry | Forwarding entry preserving a former catalog address for the same relocated unit; not ordinary membership or supersession. |
-| Managed Source | Source participating in Formula source identity; initially OKF with the Formula source-ID extension, wherever located. |
-| Native Source | Source in its existing representation without requiring Formula identity metadata, whether local or remote. |
+| Managed Source | Knowledge source participating in the FAK source identity contract. Its relationship requires `source.id`, matched to `x-fak-source-id` in managed OKF. |
+| Unmanaged Source | Knowledge source outside the FAK source identity contract. Its relationship prohibits `source.id`. External identifiers such as DOIs remain usable in locators, source content or descriptive metadata. |
+| Source Type | Participation in FAK source identity only. Neither type implies ownership, location, lifecycle, authority, trust, security or permission. |
 | Qualified Address | Logical typed base/unit route (optionally registry-qualified), distinct from a source location or a global URL. |
 | Knowledge Environment | Working context in which one or more bases are available; no mandatory profile artifact. |
 | OKF Bundle | Optional native representation of maintained sources and navigation; not synonymous with a base or catalog. |

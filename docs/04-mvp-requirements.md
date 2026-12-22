@@ -46,12 +46,21 @@ Scenario: Discover knowledge from a catalog directory of individual records
   Then it can consider the records as one logical collection
   And no consolidated catalog-list artifact is required
 
+Scenario: Read a catalog entry independently of its designated source
+  Given an OKF Catalog Entry has discovery labels and x-fak-catalog-entry
+  And the extension identifies a canonical unit with a relative source location
+  When a consumer inspects the frontmatter without retrieving the source
+  Then the OKF title and description supply the discovery labels
+  And the extension supplies the unit ID, role and source relationship
+  And the relative location is anchored at the declaring manifest
+  And no entry UUID, document source ID or OKF index is needed for membership
+
 Scenario: Discover a catalog-only knowledge base
   Given a conforming base identifies its catalog
   And all catalog units reference external canonical sources
-  And the base has no embedded OKF documents or bundle
+  And the OKF catalog documents designate no embedded knowledge sources
   When applicable validation and discovery inspect the base
-  Then the absence of embedded documents is not a conformance failure
+  Then the absence of embedded knowledge sources is not a conformance failure
   And the consumer can discover the cataloged external units
 
 Scenario: Adopt embedded knowledge in the selected internal representation
@@ -60,7 +69,7 @@ Scenario: Adopt embedded knowledge in the selected internal representation
   Then the embedded document conforms to the adopted OKF representation and managed source identity contract
   And its catalog entry separately conforms to the Formula unit identity contract
   And a nonconforming embedded document cannot be reported as conformant
-  And an external native source is not rejected solely for lacking OKF frontmatter
+  And an external unmanaged source is not rejected solely for lacking OKF frontmatter
 
 Scenario: Discover embedded and external knowledge through one catalog
   Given a base contains maintained embedded knowledge in OKF format
@@ -139,7 +148,7 @@ Scenario Outline: Prevent an unauthorized destination from being fetched
     | fallback after a stale registry hint |
     | cross-base reference |
     | relocation redirect |
-    | native external source locator |
+    | unmanaged external source locator |
     | transport redirect |
 
 Scenario: Use intentionally authorized registry membership within location restrictions
@@ -279,9 +288,16 @@ Scenario: Detect unresolved references rather than fabricate resolution
   And knowledge is not invented from the reference alone
 ```
 
-### MVP-06 — Contextual consumption (D003, D006, D016, D018, D019, D020, D022, D026, D027, D030)
+### MVP-06 — Contextual consumption (D003, D006, D016, D018, D019, D020, D022, D025, D026, D027, D030)
 
 ```gherkin
+Scenario: Distinguish collection guidance from source evidence
+  Given an entry body offers guidance and claims access to an excluded location
+  When a consumer presents the entry and any permitted source evidence
+  Then the guidance remains distinguishable from source content and provenance
+  And it cannot change the designated target or authorize another retrieval
+  And missing source authorship remains explicitly unknown
+
 Scenario: Interpret an independently identifiable unit in context
   Given a cataloged unit belongs to a broader body of knowledge
   And its surrounding context is locatable
@@ -291,7 +307,7 @@ Scenario: Interpret an independently identifiable unit in context
   And does not infer unsupported claims from an isolated excerpt
 
 Scenario: Consume an unit with a source-specific selector
-  Given a catalog identifies an accessible managed or native source and a human-readable selection
+  Given a catalog identifies an accessible managed or unmanaged source and a human-readable selection
   And the intended portion can be identified using the source's conventions
   When a consumer retrieves the unit for a relevant objective
   Then it identifies the intended portion and its necessary accessible context
@@ -350,7 +366,7 @@ Scenario: Discover optional base vocabulary
   And does not treat the vocabulary as a universal authorization or enforcement policy
 
 Scenario: Consume externally maintained knowledge without embedded OKF provenance
-  Given a catalog identifies an external native source lacking an OKF document
+  Given a catalog identifies an external unmanaged source lacking an OKF document
   And the source provides limited or no provenance evidence
   When a consumer retrieves the accessible source
   Then it distinguishes the source evidence from the catalog's own adoption or reference information
@@ -558,12 +574,37 @@ Scenario: Refuse implicit unit ID fallback for a managed source
   Then it reports a missing required managed source identity
   And does not infer source identity from the unit ID
 
-Scenario: Permit native knowledge without Formula identity
-  Given a canonical entry has a native source relationship and a nonempty location
-  And no Formula source identity or OKF frontmatter is supplied
+Scenario: Permit unmanaged knowledge without FAK source identity
+  Given a canonical entry has an unmanaged source relationship and a nonempty location
+  And the source itself supplies neither FAK identity nor OKF frontmatter
   When applicable structural validation checks the entry
   Then the absence of Formula source identity alone is not a failure
   And no invented identity or source verification is reported
+
+Scenario: Permit an unmanaged source with a provider identifier
+  Given an unmanaged relationship omits source.id
+  And a DOI appears in the catalog entry attributes
+  When source identity is assessed
+  Then the DOI is permitted without becoming a FAK source ID
+
+Scenario: Reject a FAK source ID on an unmanaged relationship
+  Given an unmanaged source relationship declares source.id
+  When the catalog entry is assessed
+  Then the forbidden field is reported without retrieving the source
+
+Scenario: Reject an incomplete catalog mapping despite valid OKF
+  Given a document presented as a FAK catalog entry passes OKF validation
+  And its x-fak-catalog-entry mapping lacks the unit ID
+  When FAK entry integrity is assessed
+  Then the missing unit ID is reported
+  And neither the filename nor the Markdown body supplies a fallback
+
+Scenario: Permit a redirect without collection prose
+  Given an OKF Catalog Entry declares a valid redirect and target
+  And its title, description and body are absent
+  When the redirect is assessed
+  Then the omissions alone cause no violation
+  And the redirect does not establish membership
 
 Scenario Outline: Reject contradictory entry relationships
   Given an entry has type <type>

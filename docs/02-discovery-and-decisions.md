@@ -92,7 +92,7 @@ Behavioral decisions are traced to the authoritative [candidate MVP requirements
 
 | Decision | Behavioral coverage |
 |---|---|
-| D012 | MVP-01: adopt embedded OKF and discover external native sources |
+| D012 | MVP-01: adopt embedded OKF and discover external unmanaged sources |
 | D013 | MVP-01: catalog-only, embedded and mixed bases |
 | D014 | MVP-04 and MVP-07: canonical identity reuse, identifier grammar and identity consistency |
 | D015 | MVP-04, MVP-05 and MVP-07: membership versus redirects, relocation, per-base unit UUID uniqueness, mismatches and cycles |
@@ -105,9 +105,9 @@ Behavioral decisions are traced to the authoritative [candidate MVP requirements
 | D022 | MVP-03, MVP-05, MVP-06 and MVP-07: adoption boundary, provenance/lifecycle signals, revision evidence and optional metadata |
 | D023 | MVP-03 and MVP-07: distinct conformance layers, scoped diagnostics, read-only and versioned contracts |
 | D024 | ENG-DOC-01: cross-cutting human-first engineering standard; human review, not a runtime scenario |
-| D025 | MVP-01 and MVP-07: collective per-record file-backed discovery and cross-record integrity |
+| D025 | MVP-01, MVP-06 and MVP-07: collective OKF Markdown catalog, collection guidance and cross-record integrity |
 | D026 | MVP-02, MVP-06 and MVP-07: permitted knowledge scope, authorized hops, untrusted input and returned attribution/provenance |
-| D027 | MVP-01, MVP-04–MVP-07: separate unit and managed source identities, nested typed relationships, shared-source selection, and relocation |
+| D027 | MVP-01, MVP-04–MVP-07: managed and unmanaged participation, separate unit and source identities, nested typed relationships, shared-source selection, and relocation |
 | D028 | Public FAK specification, extension namespace and versioning; MVP-01/MVP-07. |
 | D029 | Reference implementation technology and repository boundaries; no new behavioral requirement. |
 | D030 | MVP-01/MVP-06/MVP-07: independent roles, strict core and flexible metadata. |

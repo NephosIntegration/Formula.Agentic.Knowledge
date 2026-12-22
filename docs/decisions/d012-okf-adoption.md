@@ -35,6 +35,8 @@ Adopt OKF as the initial preferred internal knowledge-document representation. T
 
 Retain Formula.Agentic.Knowledge's separate logical responsibilities: knowledge bases, an independently discoverable catalog, optional registry-based goal-oriented discovery, stable identity, canonical references, intentional ingestion/curation/consumption and applicable deterministic validation. External canonical sources may remain in their native representation; catalog participation does not require conversion to OKF.
 
+[D025](d025-file-backed-collective-catalog.md) also adopts OKF Markdown for catalog entries. The entry and its designated source have independent roles. Either can use OKF without requiring the other to do so.
+
 Incrementally dogfood OKF for suitable project knowledge documents (e.g., architecture, principles, decisions and research) in this repository. Do not indiscriminately convert operational Markdown, such as README, AGENTS, CONTRIBUTING or OpenSpec artifacts; their established purposes and native contracts remain valid. Exact document grouping and bundle boundaries remain design questions.
 
 This is an architectural adoption decision, not approval of a final interchange schema, required extension keys, a specific tool installation or an implementation claim.
