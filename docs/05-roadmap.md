@@ -122,7 +122,7 @@ Review [refactored feasibility evidence](validation/unit-source-refactor.md) and
 1. Maintain the established GitHub repository as the authoritative, version-controlled project baseline. The original discovery archive is a historical snapshot, not the maintained source of truth.
 2. Iterate architecture and open decisions with ChatGPT and repository-aware tools. Keep agreed changes in versioned Markdown rather than solely in conversation.
 3. Use Codex to create small reproducible examples and test feasibility. Avoid claiming implementation or conformance before evidence.
-4. Initialize OpenSpec when ready and translate the reviewed MVP behaviors into change proposals, design/spec/tasks. Make changes incremental and explicitly note non-goals.
+4. Use the initialized OpenSpec workspace to translate reviewed MVP behaviors into development changes when ready. Make changes incremental and explicitly note non-goals.
 5. Choose detailed implementation tools after contract needs are clear; D029 selects TypeScript/Node.js for the separate validator change. Run schema/structural tests and behavioral evaluations; document failures and risks.
 6. Re-evaluate future work using PEP, maintaining PIE's emphasis on human understanding and purposeful collaboration.
 

@@ -8,7 +8,7 @@ status: draft
 
 # Candidate MVP behavioral requirements
 
-**Status:** Proposed acceptance baseline for architecture review; not yet an OpenSpec change or finalized executable tests. These scenarios express desired observable behavior, not implementation choices.
+**Status:** Candidate acceptance baseline. The OpenSpec workspace is initialized. The formal public FAK Specification, its companion schemas and the `establish-fak-specification` change have yet to be created. These scenarios describe observable behavior and are not executable tests.
 
 ## Scope
 
@@ -16,7 +16,7 @@ A person can maintain, intentionally adopt, discover, reference, reorganize and 
 
 ## Acceptance scenarios
 
-The current scenario owners are MVP-01–MVP-08. The decision references in their headings associate the behavioral requirements with their architectural rationale. Stable descriptive scenario names identify individual acceptance cases. These requirements and scenarios are the working specification until OpenSpec is initialized; ADRs should link here rather than duplicate them.
+The current scenario owners are MVP-01–MVP-08. The decision references in their headings associate the behavioral requirements with their architectural rationale. Stable descriptive scenario names identify individual acceptance cases. Use these candidate requirements and scenarios for traceability until the relevant behavior is established in OpenSpec. ADRs should link here rather than duplicate the scenarios. The public specification and schemas have separate normative responsibilities under [D028](decisions/d028-fak-specification-and-versioning.md).
 
 ### MVP-01 — Standalone knowledge base (D001, D002, D009, D012, D013, D017, D021, D025, D027, D028, D030)
 
@@ -53,6 +53,19 @@ Scenario: Discover knowledge from a catalog directory of individual records
   When a consumer discovers knowledge from the catalog
   Then it can consider the records as one logical collection
   And no consolidated catalog-list artifact is required
+
+Scenario: Discover marked entries throughout one catalog
+  Given the declared catalog directory contains marked entries at its root and in ordinary subdirectories
+  And it contains unmarked Markdown with OKF type Catalog Entry and unrelated non-Markdown files
+  And nested index.md and log.md files also contain the marker
+  When a consumer inspects the complete catalog
+  Then only the marked entries outside reserved files participate
+  And membership is independent of directory depth, ordering and navigation index contents
+
+Scenario: Preserve the manifest anchor for entries in subdirectories
+  Given a catalog entry in a subdirectory has a relative source locator
+  When a consumer resolves the location
+  Then it uses the declaring manifest directory as the anchor
 
 Scenario: Read a catalog entry independently of its designated source
   Given an OKF Catalog Entry has discovery labels and x-fak-catalog-entry
@@ -94,6 +107,34 @@ Scenario: Discover a base home and metadata vocabulary by catalog identity
   When a consumer inspects the base for context
   Then it can locate both through the declaring catalog without a duplicate source locator
   And retrieval remains subject to the consumer's permission boundary
+
+Scenario Outline: Discover advertised units through eligible entries
+  Given the manifest advertises a home or vocabulary unit ID
+  And its catalog contains a matching <entry> entry
+  And the unit has a <source> source
+  When an implementation assesses the local relationship
+  Then the entry and source types are eligible
+  And further retrieval remains subject to independent authorization
+
+  Examples:
+    | entry     | source    |
+    | canonical | managed   |
+    | canonical | unmanaged |
+    | reference | managed   |
+    | reference | unmanaged |
+
+Scenario: Reject a redirect as an advertised home or vocabulary
+  Given the advertised unit identity matches a redirect in the declaring catalog
+  When local relationship integrity is assessed
+  Then the entry is reported as ineligible
+
+Scenario: Distinguish eligible local membership from a source access limitation
+  Given an advertised unit has an eligible declaring catalog entry
+  And the external target or designated external source is inaccessible or unauthorized
+  When the relationship is assessed within permitted scope
+  Then local eligibility is retained
+  And external verification remains unverified
+  And no unauthorized destination is retrieved
 
 Scenario: Omit optional manifest advertisements
   Given a base satisfies its required manifest and catalog contracts
@@ -462,6 +503,52 @@ Scenario: Interpret metadata without imposing universal policy
 ### MVP-07 — Deterministic conformance (D008, D009, D014, D015, D017, D018, D019, D020, D021, D022, D023, D025, D026, D027, D028, D030)
 
 ```gherkin
+Scenario: Parse portable YAML frontmatter
+  Given a FAK mapping uses a finite acyclic alias within enforced limits
+  And an attributes value uses the unquoted scalar yes
+  And its attributes contain a literal key named <<
+  When YAML 1.2 Core Schema parsing completes
+  Then the alias resolves to JSON-compatible data
+  And yes is a string
+  And the literal key performs no merge
+
+Scenario Outline: Reject invalid serialization or incompatible logical data
+  Given otherwise valid FAK frontmatter contains <condition>
+  When the artifact is parsed and its logical data is assessed
+  Then the observed violation is reported before structural schema validation
+
+  Examples:
+    | condition                 |
+    | a duplicate mapping key   |
+    | an unsupported custom tag |
+    | a cyclic alias            |
+    | a non-finite number       |
+    | a non-string mapping key  |
+
+Scenario: Distinguish incomplete parsing from a known violation
+  Given a parser reaches an enforced resource limit before assessment is complete
+  And no conformance violation has been established
+  When it reports the result
+  Then it discloses the resource limit
+  And affected checks remain unverified
+
+Scenario: Report a marked entry with invalid data
+  Given a readable nonreserved Markdown file contains the FAK catalog marker
+  And its catalog entry mapping is invalid
+  When the catalog is assessed
+  Then the invalid entry is reported as a conformance finding
+
+Scenario: Disclose incomplete catalog discovery
+  Given a candidate document is unreadable or cannot be accessed within permitted scope
+  When collection integrity is assessed
+  Then the inspection limitation is reported
+  And absence or collection-wide uniqueness is not claimed from that inspection
+
+Scenario: Keep directory indirection within discovery scope
+  Given a symbolic link or junction points outside the declared catalog root or permitted scope
+  When the catalog is discovered
+  Then the destination is not inspected through that route
+
 Scenario: Validate maintained declarative artifacts
   Given fixtures conform to the selected machine-readable schemas
   When a maintainer runs the provided validation mechanism
@@ -750,10 +837,25 @@ Scenario: Accept source-specific selector syntax without claiming resolution
 
 Scenario: Detect missing advertised home or vocabulary unit
   Given a manifest advertises a home or vocabulary unit ID
+  And the declaring catalog has been completely inspected
   And that ID does not resolve within the declaring catalog
   When applicable validation checks the advertised relationship
-  Then it reports the unresolved unit
+  Then it reports a missing local relationship violation
   And does not fabricate content or infer a replacement
+
+Scenario: Leave an unobserved home or vocabulary relationship unverified
+  Given a manifest advertises a home or vocabulary unit ID
+  And no matching entry is found in a partially inspected catalog
+  When local relationship integrity is assessed
+  Then the relationship remains unverified
+  And absence is not asserted
+
+Scenario: Accept distinct units with the same managed source and selection
+  Given two conforming canonical entries have distinct unit identities
+  And they designate the same managed-source identity and identical selections
+  When collection integrity is assessed
+  Then both unit identities remain distinct
+  And the shared source and selection cause no conformance violation
 
 Scenario: Reject a catalog entry without the knowledge unit identity
   Given a canonical, reference or redirect entry lacks its own id

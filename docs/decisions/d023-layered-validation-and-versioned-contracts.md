@@ -23,11 +23,21 @@ Use reusable, portable, read-only validation capabilities with distinct logical 
 | Layer | Responsibility | Non-goal |
 |---|---|---|
 | Native OKF | Validate OKF manifests, registries, catalog documents and embedded OKF sources against the selected upstream version; reuse appropriate upstream validator/tools | Unmanaged sources do not have a FAK-imposed format |
-| Formula structural contract | Parse declarative records safely, reject duplicate keys, enforce role-specific core fields and adopted identifier/address grammar; use JSON Schema Draft 2020-12 for portable schemas (D028) | No universal vocabulary enforcement or selector interpretation |
+| YAML serialization | Safely parse the YAML 1.2 frontmatter using Core Schema scalar interpretation and enforce the parsing rules below | A parse result does not establish structural or relationship conformance |
+| JSON-compatible logical data | Establish that the result is a finite, acyclic tree of JSON-compatible values with string mapping keys | No runtime-specific numeric range or precision requirement |
+| FAK structural contract | Apply Draft 2020-12 JSON Schemas to the resulting data for the applicable roles, fields and lexical grammar (D028) | No cross-record equality, semantic judgment or authorization claims |
 | Referential integrity | Verify applicable base/unit identities and managed source identities against explicit source relationships, per-base unit identity uniqueness across all roles (D015), competing canonical claims in inspected scope, local paths and reference/redirect resolution, cycles, missing or inaccessible targets | No global reverse-reference index or network-wide identity search |
 | Knowledge and evidence evaluation | Human/agent workflows assess meaning, relevance, provenance claims, currency, completeness and adoption decisions, with explicit limits | No claim of deterministic truth, governance enforcement, or model correctness |
 
-Use machine-readable schema artifacts and a shared runnable checker for cross-record rules that cannot usefully be expressed in a schema. For the D025 examples, read OKF discovery fields and the nested FAK mapping together. A valid OKF concept alone cannot establish a valid FAK entry. Check managed source IDs on the designated sources independently of their catalog documents. D028 adopts YAML 1.2 as a readable authoring serialization and JSON Schema Draft 2020-12 over parsed contract data, subject to testing safe parsing and portability. Keep unknown domain attributes permissible in designated extension areas under D020/D030; do not interpret extension values as executable instructions. No custom DSL, mandatory agent host or runtime packaging selection yet.
+Use machine-readable schema artifacts and a shared runnable checker for cross-record rules that cannot usefully be expressed in a schema. For the D025 examples, read OKF discovery fields and the nested FAK mapping together. A valid OKF concept alone cannot establish a valid FAK entry. Check managed source IDs on the designated sources independently of their catalog documents. Keep unknown domain attributes permissible in designated extension areas under D020/D030; do not interpret extension values as executable instructions. No custom DSL, mandatory agent host or runtime packaging selection yet.
+
+### Safe YAML parsing
+
+The selected file-backed representation uses OKF Markdown with YAML 1.2 frontmatter. Use YAML 1.2 Core Schema to interpret scalars. Parsing must not construct arbitrary application objects. Reject unsupported custom tags and duplicate mapping keys before running structural schema checks. The key `<<` has no special merge semantics. Its use as a literal key is subject to the ordinary field rules.
+
+Anchors and aliases are permitted when they safely resolve to finite, acyclic JSON-compatible data within enforced parsing and expansion limits. Reject cycles, non-finite numbers and other values incompatible with the JSON data model. Implementations enforce their own resource limits. If a limit or another interruption prevents full assessment, disclose the reason and leave affected checks unverified. A violation independently established before interruption remains reportable. A runtime precision limit alone does not make a JSON-compatible value invalid. Preserve the value on rewrite or decline the affected edit if the value cannot be preserved.
+
+MVP-07 covers parsing, data compatibility and assessment limits. The feasibility scripts exercise known PyYAML fixtures. They do not establish YAML 1.2 conformance.
 
 ### Diagnostics and scope
 

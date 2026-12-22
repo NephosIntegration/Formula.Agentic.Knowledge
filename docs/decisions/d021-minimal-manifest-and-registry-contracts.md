@@ -33,6 +33,10 @@ A standalone base has its own identity and discoverable catalog. A registry is o
 
 The manifest need not include an OKF bundle, registry association, organizational hierarchy, user permissions, or rich policies. A manifest and catalog have different logical responsibilities; their physical separation or combination is not fixed by this decision.
 
+### Home and vocabulary relationships
+
+When advertised, `home.id` and `vocabulary.id` identify units in the declaring base's catalog. Canonical and membership reference entries are eligible, and relocation redirects are ineligible. Either managed or unmanaged sources can serve these roles. Assess local eligibility separately from target and source resolution. An absent match in a completely inspected catalog is a relationship violation. If inspection is incomplete and existence cannot be established, disclose that the local relationship is unverified. An inaccessible external target or source leaves remote verification unverified while independently established local eligibility still stands. Retrieval requires independent authorization at each hop under D026. See the [logical model](../logical-data-model.md#manifest-and-registry) and MVP-01.
+
 ### Optional registry
 
 If a registry is established, it has an independent descriptor.identity (required for the registry artifact, not required for an environment or base), a human-readable title, and a collection of base discovery entries. Its own description and extensible attributes are optional. An empty explicitly represented collection is permitted during setup. Registry identity is not a prefix of base or unit identity.

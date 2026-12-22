@@ -45,7 +45,7 @@ For address segments, represent the identity as UTF-8 and percent-encode bytes o
 | `base.operations.base-01/unit.manual.ops/item#7` | Invalid address with unescaped separators |
 | `registry.local.reg-01/base.operations.base-01/unit.manual.ops%252Fitem` | Unit identity `ops%2Fitem`, with the percent sign preserved |
 
-A qualified address identifies a catalog route. Even when an identity resembles a URL, it supplies no retrieval instruction. Existing UUID-shaped IDs and routes can stay as written. Local fixture scripts exercise that subset, and broader comparison and escaping need distinct acceptance examples.
+A qualified address identifies a catalog route. Even when an identity resembles a URL, it supplies no retrieval instruction. Existing UUID-shaped IDs and routes can stay as written. MVP-07 in the [candidate requirements](../04-mvp-requirements.md) documents scheme-neutral comparison, identity collisions and one-pass address escaping. The local fixture scripts still exercise the UUID-shaped subset. Implementation and executable conformance testing of the broader rules remain future work.
 
 ## Upstream alignment
 

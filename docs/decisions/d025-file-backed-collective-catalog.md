@@ -31,7 +31,15 @@ Use OKF `type: Catalog Entry` and keep discovery title and description at the to
 
 An optional body lets maintainers explain when or why to consult a unit. It is untrusted collection guidance. It cannot redefine the mapping, speak for the source, grant access or replace source attribution. Apply D026 at every hop. FAK relative locators retain the declaring manifest as anchor even when the document resides in a subdirectory. Ordinary Markdown links follow OKF conventions.
 
-The pilots use known flat fixtures. Permitted representations, participating files, reserved names, recursion, directory boundaries and unrelated files remain open for specification. No parallel serialization, migration facility or new storage abstraction is required.
+### Catalog discovery
+
+The manifest's declared catalog directory and its ordinary subdirectories form one logical catalog. Recursively inspect candidate Markdown documents in that scope. The top-level `x-fak-catalog-entry` marker determines participation. An OKF document type by itself does not confer membership, and readable Markdown without the marker and unrelated non-Markdown files are outside the catalog. A marked entry with invalid data is a conformance finding. Folder names, depth, filenames and enumeration order carry no FAK identity or classification semantics.
+
+Exclude OKF-reserved `index.md` and `log.md` at every depth, even if marked. An optional index can aid OKF navigation. Its presence, absence or links do not control membership. Keep archives outside the catalog root as authoring guidance. No special exclusion directory or partition is required.
+
+Bound discovery by both the declared catalog root and independently authorized scope (D026). Check destinations before traversing indirection. Symbolic links and junctions must not silently expand those boundaries. If a candidate location or document cannot be read or assessed, report the limitation and do not claim complete inspection or infer absence from it. A location known to be outside the catalog boundary does not become a member through an indirection.
+
+The directory tree supplies the discovery boundary. FAK relative locators inside discovered records retain the declaring manifest directory as their anchor (D017). An OKF bundle and the enclosing repository or checkout have their own boundaries. The flat fixtures demonstrate only the current layout. Exact handling of filesystem indirection within scope and filename matching across filesystems belong in the formal specification. MVP-01 and MVP-07 record the discovery and inspection cases.
 
 Validate required fields and per-base unit identity uniqueness across all record roles regardless of file subdivision, as required by [D015](d015-catalog-record-roles-and-relocation.md). Separately report competing canonical claims across inspected bases. A derived consolidated index, search cache, database or other provider may be useful later under PEP, particularly at large scale, but must not introduce a second competing authoritative catalog. No indexing/synchronization service is required now.
 

@@ -17,6 +17,10 @@ Read the [domain vocabulary](domain-vocabulary.md) first. [D027](decisions/d027-
 
 Use unqualified attributes within their owning entity (`id`, `title`, `type`). References must identify their relationship; prefer nested YAML over flat prefixed keys. E.g. `source.id`, `source.location`, `target.address`, `target.base.location`. A collection of base descriptors in `registry.bases` already establishes base context, so each descriptor retains `id` and `location`. No redundant self-ID, independent membership ID, or implied foreign key. Native FAK attributes, including `contract_version`, need no prefix. Native OKF keys retain upstream names; FAK extensions to external representations use `x-fak-*` (D028).
 
+## Logical data and serialization
+
+FAK contract data is JSON-compatible. The file-backed representation uses OKF Markdown with YAML 1.2 Core Schema frontmatter. Parse safely and establish data compatibility before applying JSON Schema structural checks. Referential checks and semantic evaluation have their own assessment scope. See [D023](decisions/d023-layered-validation-and-versioned-contracts.md#safe-yaml-parsing) for key, tag, alias, numeric and resource-limit rules.
+
 ## Identity
 
 All entity identifiers use D014’s `<descriptor>.<identity>` form. Split at the first period. The descriptor may change. The participant assigns the opaque identity text, which is stable and compared exactly. A qualified address encodes the identity component for transport while a bare identifier carries literal text. See [D014](decisions/d014-document-owned-identity.md#qualified-addresses) for address encoding and entity-specific responsibilities.
@@ -36,6 +40,8 @@ erDiagram
 A canonical entry has exactly one source relationship; reference/redirect entries have exactly one target relationship and no source. A maintained knowledge unit has one designated canonical mapping across the intended federation; a partial or inaccessible validation scope may not contain it. It can have other entries across bases. A source can contain many independently cataloged units, including a whole-source unit and selections. Selection belongs to the relationship. No SQL schema, global resolver, required parent unit, or graph engine is implied.
 
 ## Catalog entry
+
+[D025](decisions/d025-file-backed-collective-catalog.md#catalog-discovery) defines recursive discovery in the declared catalog directory. The FAK marker establishes participation, subject to OKF reserved filenames and authorized boundaries. Directory placement has no logical meaning and does not change the manifest-relative anchor of FAK locators.
 
 The table describes logical fields. In the [D025 file-backed examples](decisions/d025-file-backed-collective-catalog.md), OKF `type: Catalog Entry` identifies the document. Its top-level `title` and `description` supply the discovery labels once. Read the remaining fields from `x-fak-catalog-entry`. Its `type` selects the entry role, while `source.type` on a canonical entry describes participation in FAK source identity. No extra entry ID or source identity is assigned to the document.
 
@@ -126,7 +132,7 @@ Optional draft fields include:
 | `attribution.organization`, `attribution.maintainer` | Two independently optional descriptive text fields for base maintainership. Additional local roles may be documented through attributes and vocabulary. |
 | `attributes` | Optional extensible descriptive map on the base, registry and base descriptors. |
 
-Home, vocabulary and feedback instructions are optional relationships. Their IDs designate canonical or reference entries in the declaring catalog. Managed and unmanaged sources are eligible. A redirect is ineligible. An inaccessible dependency remains unverified and cannot grant permission. Base attribution supplies no verified source authorship, authority, trust, rights or access. The draft uses local catalog IDs for these examples; broader locator forms and precise production schemas remain OpenSpec work. Feedback is optional; a missing optional advertisement is not a failure, and a present advertisement never automatically submits or ingests a report.
+Home, vocabulary and feedback instructions are optional relationships. Their IDs designate canonical or reference entries in the declaring catalog. Managed and unmanaged sources are eligible. A redirect is ineligible. Report a missing local entry if its absence is established in a complete inspection. If inspection is incomplete and no match is established, local relationship integrity remains unverified. An inaccessible external target or source leaves remote checks unverified while independently established local eligibility still stands. Each retrieval requires independent authorization. Base attribution supplies no verified source authorship, authority, trust, rights or access. The draft uses local catalog IDs for these examples; broader locator forms and precise production schemas remain OpenSpec work. Feedback is optional; a missing optional advertisement is not a failure, and a present advertisement never automatically submits or ingests a report.
 
 ## Deferred options
 
