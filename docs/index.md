@@ -10,14 +10,14 @@ description: Project foundations, architecture, decisions, candidate requirement
 
 ## Understand FAK
 
-* [Foundations](foundations/) - Project vision and the principles used to evaluate its design.
-* [Architecture](architecture/) - Conceptual views, responsibility boundaries and the logical data model.
-* [Architectural decisions](decisions/) - Decision register, individual records and their rationale.
-* [Reference](reference/) - Framework terminology and project-specific metadata vocabulary.
+* [Foundations](foundations/index.md) - Project vision and the principles used to evaluate its design.
+* [Architecture](architecture/index.md) - Conceptual views, responsibility boundaries and the logical data model.
+* [Architectural decisions](decisions/index.md) - Decision register, individual records and their rationale.
+* [Reference](reference/index.md) - Framework terminology and project-specific metadata vocabulary.
 
 ## Adopt and contribute
 
-* [Adopter guides](guides/) - Practical composition patterns for standalone bases and communities.
-* [Engineering](engineering/) - Engineering and knowledge authoring conventions.
-* [Project](project/) - Candidate requirements and the implementation roadmap.
-* [Validation](validation/) - Architectural exercises and feasibility evidence.
+* [Adopter guides](guides/index.md) - Practical composition patterns for standalone bases and communities.
+* [Engineering](engineering/index.md) - Engineering and knowledge authoring conventions.
+* [Project](project/index.md) - Candidate requirements and the implementation roadmap.
+* [Validation](validation/index.md) - Architectural exercises and feasibility evidence.

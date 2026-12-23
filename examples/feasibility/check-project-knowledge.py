@@ -191,9 +191,10 @@ def check_navigation(bundle, concepts):
         if path.parent != bundle:
             directories.add(path.parent)
     for directory in directories:
-        relative = directory.relative_to(bundle).as_posix() + "/"
+        # Name the file so GitHub opens the curated overview directly.
+        relative = (directory / "index.md").relative_to(bundle).as_posix()
         require(len(re.findall(r"^\* .*\]\(" + re.escape(relative) + r"\)", root_index, re.M)) == 1,
-                f"{bundle.name} index: missing or duplicate directory {relative}")
+                f"{bundle.name} index: missing or duplicate link to {relative}")
 
 
 def check_publication_series(release_entries, revision_sources):

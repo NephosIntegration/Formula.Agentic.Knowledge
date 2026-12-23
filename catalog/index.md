@@ -10,11 +10,11 @@ Browse by primary subject below, or search the entries by native OKF tag. The [k
 
 ## Browse the catalog
 
-* [Foundations](foundations/) - Project vision and architectural principles.
-* [Architecture](architecture/) - Design views, information model and worked architectural exercises.
-* [Architectural decisions](decisions/) - Accepted design decisions and their rationale.
-* [FAK specification](specification/) - Release navigation, the complete revision and selected contract sections.
-* [Engineering](engineering/) - Standards for contributing, authoring and maintaining knowledge.
-* [Guides](guides/) - Practical adoption and composition patterns.
-* [Project](project/) - Knowledge-base orientation, requirements, roadmap and local vocabulary.
-* [References](references/) - Framework terminology and the pinned upstream OKF specification.
+* [Foundations](foundations/index.md) - Project vision and architectural principles.
+* [Architecture](architecture/index.md) - Design views, information model and worked architectural exercises.
+* [Architectural decisions](decisions/index.md) - Accepted design decisions and their rationale.
+* [FAK specification](specification/index.md) - Release navigation, the complete revision and selected contract sections.
+* [Engineering](engineering/index.md) - Standards for contributing, authoring and maintaining knowledge.
+* [Guides](guides/index.md) - Practical adoption and composition patterns.
+* [Project](project/index.md) - Knowledge-base orientation, requirements, roadmap and local vocabulary.
+* [References](references/index.md) - Framework terminology and the pinned upstream OKF specification.
