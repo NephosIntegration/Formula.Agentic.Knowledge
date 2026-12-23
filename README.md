@@ -23,7 +23,7 @@ This project approaches knowledge management as a means of empowering human inte
 - Support intentional ingestion, curation, consumption and feedback.
 - Validate knowledge contracts deterministically.
 
-These are the architectural objectives, not a claim that the capabilities are implemented. The project is preparing its first formal FAK Specification; no production validator or finalized interchange schema is available yet.
+These are the architectural objectives, not a claim that the capabilities are implemented. The initial [FAK Specification draft](specification/README.md) and its companion schemas are available for review. A production validator is planned separately.
 
 ## Security notice for consumers
 
@@ -42,6 +42,7 @@ The optional [project registry](registry.md) advertises the project base. The [f
 | Resource | Description |
 |---|---|
 | [Adopting and composing FAK](docs/guides/adopting-and-composing-fak.md) | Practical patterns for individuals, teams and communities. |
+| [FAK Specification draft](specification/README.md) | Versioned public contract, structural schemas and conformance examples. |
 | [Foundations](docs/01-foundations.md) | Vision, philosophy and architectural principles, including PEP, PIE, KNP and PND. |
 | [Domain vocabulary](docs/domain-vocabulary.md) | Shared definitions and disambiguated framework terms. |
 | [Logical data model](docs/logical-data-model.md) | Entities, identities, nested relationships and draft fields. |

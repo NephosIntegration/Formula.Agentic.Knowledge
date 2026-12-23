@@ -8,11 +8,11 @@ Defines discoverable catalog membership and scoped resolution across independent
 
 ### Requirement: Recursive catalog participation
 
-Catalog discovery SHALL inspect the declared root and ordinary subdirectories within permitted scope. A nonreserved Markdown document participates through its top-level `x-fak-catalog-entry` marker. Reserved `index.md` and `log.md` SHALL be excluded at every depth. Indexes and paths SHALL NOT establish membership. (D025 and MVP-01, MVP-07)
+Catalog discovery SHALL inspect the declared root and ordinary subdirectories within permitted scope. A nonreserved Markdown document participates through its top-level `x-fak-catalog-entry` marker. Only exact lowercase `.md` suffixes are eligible. Reserved `index.md` and `log.md` and dot-prefixed files and subdirectories SHALL be excluded at every depth. Indexes and paths SHALL NOT establish membership. (D025 and MVP-01, MVP-07)
 
 #### Scenario: Nested entries and navigation
 
-- **WHEN** an authorized tree contains a marked nested entry, an unmarked OKF concept and a reserved index linking to both
+- **WHEN** an authorized tree contains a marked nested entry, an unmarked OKF concept, a marked entry in a dot-prefixed subtree and a reserved index
 - **THEN** only the marked nonreserved entry participates
 
 #### Scenario: Redirect participates without current membership
@@ -36,7 +36,7 @@ Relative FAK catalog, source and direct base locators SHALL be interpreted from 
 
 ### Requirement: Scoped filesystem discovery and lookup
 
-File-backed traversal SHALL respect both the declared catalog root for discovery and independently authorized location boundaries for retrieval. Implementations SHALL assess the actual destination of supported indirection before traversing it. A destination that cannot be determined or safely accessed SHALL remain unverified without claiming complete discovery. (D017, D025, D026 and MVP-01, MVP-02, MVP-07)
+File-backed traversal SHALL respect both the declared catalog root for discovery and independently authorized location boundaries for retrieval. For supported indirection, implementations SHALL verify its destination before traversal and detect cycles. Indirection support is optional. A destination that cannot be determined or safely accessed SHALL remain unverified without claiming complete discovery. (D017, D025, D026 and MVP-01, MVP-02, MVP-07)
 
 #### Scenario: Apparent in-root path redirects beyond a boundary
 
@@ -45,7 +45,7 @@ File-backed traversal SHALL respect both the declared catalog root for discovery
 
 ### Requirement: Targeted dependency resolution
 
-Consumers SHALL distinguish ordinary discovery from targeted resolution of relevant, identified dependencies. They SHALL permit a supported dependency route outside the discovery set only within independently authorized scope and SHALL NOT expand ordinary discovery by resolving it. (D016, D017, D026 and MVP-02, MVP-06)
+Consumers adopting targeted dependency resolution SHALL distinguish it from ordinary discovery. They SHALL resolve supported, relevant identified dependencies outside discovery only within independently authorized scope and SHALL NOT expand ordinary discovery by resolving them. Standalone participation requires no cross-base resolution. (D016, D017, D026 and MVP-02, MVP-06)
 
 #### Scenario: Resolve a permitted dependency outside discovery
 

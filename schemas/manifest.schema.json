@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/NephosIntegration/Formula.Agentic.Knowledge/schemas/0.1.0-draft.1/manifest.schema.json",
+  "title": "Manifest",
+  "description": "Projected base manifest. Copy the FAK mapping and add title and description from the outer OKF frontmatter per SPEC 3.2. This schema does not validate OKF or catalog relationships.",
+  "type": "object",
+  "properties": {
+    "contract_version": {
+      "$ref": "common.schema.json#/$defs/contractVersion"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/identifier",
+      "description": "Stable identity of this knowledge base."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Discovery title taken from the outer OKF frontmatter."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Discovery description taken from the outer OKF frontmatter."
+    },
+    "catalog": {
+      "$ref": "common.schema.json#/$defs/relativeLocator",
+      "description": "Catalog directory anchored at the manifest."
+    },
+    "home": {
+      "$ref": "common.schema.json#/$defs/catalogUnit"
+    },
+    "vocabulary": {
+      "$ref": "common.schema.json#/$defs/catalogUnit"
+    },
+    "feedback": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Existing feedback channel. An advertisement grants no permission to submit."
+        },
+        "guidance": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Informative brief feedback guidance."
+        },
+        "instructions": {
+          "$ref": "common.schema.json#/$defs/catalogUnit",
+          "description": "Optional catalog unit for fuller guidance."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "location"
+      ],
+      "description": "Optional feedback advertisement."
+    },
+    "attribution": {
+      "type": "object",
+      "properties": {
+        "organization": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Descriptive organization responsible for this base."
+        },
+        "maintainer": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Descriptive maintainer of this base."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Base maintainership metadata. It does not identify source authorship."
+    },
+    "attributes": {
+      "$ref": "common.schema.json#/$defs/attributes"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "id",
+    "title",
+    "description",
+    "catalog"
+  ]
+}

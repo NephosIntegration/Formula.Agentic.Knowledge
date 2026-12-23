@@ -1,0 +1,388 @@
+[
+  {
+    "id": "standalone",
+    "schema": "manifest",
+    "valid": true,
+    "record": {
+      "contract_version": "0.1.0-draft.1",
+      "id": "Ops.base-01",
+      "title": "Operations",
+      "description": "Portable operating notes.",
+      "catalog": "catalog/"
+    },
+    "reason": "Minimal base declares no optional capability."
+  },
+  {
+    "id": "advertised-instructions",
+    "schema": "manifest",
+    "valid": true,
+    "record": {
+      "contract_version": "0.1.0-draft.1",
+      "id": "Ops.base-01",
+      "title": "Operations",
+      "description": "Portable operating notes.",
+      "catalog": "catalog/",
+      "feedback": {
+        "location": "https://example.invalid/issues",
+        "instructions": {
+          "id": "Report.how-to"
+        }
+      }
+    },
+    "reason": "Instructions do not require inline guidance. Eligibility is assessed separately."
+  },
+  {
+    "id": "wrong-field-case",
+    "schema": "manifest",
+    "valid": false,
+    "record": {
+      "contract_version": "0.1.0-draft.1",
+      "id": "Ops.base-01",
+      "title": "Operations",
+      "description": "Portable operating notes.",
+      "catalog": "catalog/",
+      "Title": "Unexpected"
+    },
+    "reason": "Core names are exact."
+  },
+  {
+    "id": "absolute-catalog-path",
+    "schema": "manifest",
+    "valid": false,
+    "record": {
+      "contract_version": "0.1.0-draft.1",
+      "id": "Ops.base-01",
+      "title": "Operations",
+      "description": "Portable operating notes.",
+      "catalog": "/catalog"
+    },
+    "reason": "The catalog locator must be relative."
+  },
+  {
+    "id": "empty-parent-component",
+    "schema": "manifest",
+    "valid": false,
+    "record": {
+      "contract_version": "0.1.0-draft.1",
+      "id": "Ops.base-01",
+      "title": "Operations",
+      "description": "Portable operating notes.",
+      "catalog": "a//b"
+    },
+    "reason": "A path component is empty."
+  },
+  {
+    "id": "feedback-missing-location",
+    "schema": "manifest",
+    "valid": false,
+    "record": {
+      "contract_version": "0.1.0-draft.1",
+      "id": "Ops.base-01",
+      "title": "Operations",
+      "description": "Portable operating notes.",
+      "catalog": "catalog/",
+      "feedback": {
+        "instructions": {
+          "id": "Report.how-to"
+        }
+      }
+    },
+    "reason": "Feedback needs a location."
+  },
+  {
+    "id": "registry-relative",
+    "schema": "registry",
+    "valid": true,
+    "record": {
+      "contract_version": "0.1.0-draft.1",
+      "id": "Team.Registry-1",
+      "title": "Local federation",
+      "bases": [
+        {
+          "id": "Ops.base-01",
+          "title": "Operations",
+          "description": "Portable operating notes.",
+          "location": "../base/knowledge.md"
+        }
+      ]
+    },
+    "reason": "Base locations may use authorized parent traversal."
+  },
+  {
+    "id": "registry-empty",
+    "schema": "registry",
+    "valid": true,
+    "record": {
+      "contract_version": "0.1.0-draft.1",
+      "id": "Team.Registry-1",
+      "title": "Local federation",
+      "bases": []
+    },
+    "reason": "A registry may be empty."
+  },
+  {
+    "id": "stringless-registry-description",
+    "schema": "registry",
+    "valid": false,
+    "record": {
+      "contract_version": "0.1.0-draft.1",
+      "id": "Team.Registry-1",
+      "title": "Local federation",
+      "bases": [
+        {
+          "id": "Ops.base-01",
+          "title": "Operations",
+          "description": false,
+          "location": "../base/knowledge.md"
+        }
+      ]
+    },
+    "reason": "Each descriptor needs discovery text."
+  },
+  {
+    "id": "managed-selected",
+    "schema": "catalog-entry",
+    "valid": true,
+    "record": {
+      "id": "Manual.ops/item#7%2F",
+      "type": "canonical",
+      "title": "Operating manual",
+      "description": "Operating limits for one installation.",
+      "source": {
+        "type": "managed",
+        "id": "Handbook.edition.A",
+        "location": "docs/manual%20notes.md",
+        "selection": "Section 4, first table"
+      },
+      "attributes": {
+        "community:reviewed": true,
+        "custom": {
+          "labels": [
+            "a",
+            null
+          ]
+        }
+      }
+    },
+    "reason": "Non-UUID identity, selector text and flexible attributes are allowed."
+  },
+  {
+    "id": "unmanaged-without-id",
+    "schema": "catalog-entry",
+    "valid": true,
+    "record": {
+      "id": "External.native.12",
+      "type": "canonical",
+      "title": "Operating manual",
+      "description": "Operating limits for one installation.",
+      "source": {
+        "type": "unmanaged",
+        "location": "provider:manual/12"
+      }
+    },
+    "reason": "Provider-native location, with no managed identity."
+  },
+  {
+    "id": "unmanaged-with-id",
+    "schema": "catalog-entry",
+    "valid": false,
+    "record": {
+      "id": "External.native.12",
+      "type": "canonical",
+      "title": "Operating manual",
+      "description": "Operating limits for one installation.",
+      "source": {
+        "type": "unmanaged",
+        "location": "provider:manual/12",
+        "id": "extra.local"
+      }
+    },
+    "reason": "Unmanaged sources prohibit source.id."
+  },
+  {
+    "id": "managed-without-id",
+    "schema": "catalog-entry",
+    "valid": false,
+    "record": {
+      "id": "Manual.ops/item#7%2F",
+      "type": "canonical",
+      "title": "Operating manual",
+      "description": "Operating limits for one installation.",
+      "source": {
+        "type": "managed",
+        "location": "docs/source.md"
+      }
+    },
+    "reason": "Managed sources need source.id."
+  },
+  {
+    "id": "unicode-identity",
+    "schema": "managed-source",
+    "valid": true,
+    "record": {
+      "x-fak-source-id": "source.Å.編%"
+    },
+    "reason": "The identity is opaque literal Unicode."
+  },
+  {
+    "id": "descriptor-hyphens",
+    "schema": "managed-source",
+    "valid": false,
+    "record": {
+      "x-fak-source-id": "source--id.key"
+    },
+    "reason": "Descriptor groups have single hyphens between them."
+  },
+  {
+    "id": "reference-escaping",
+    "schema": "catalog-entry",
+    "valid": true,
+    "record": {
+      "id": "Manual.ops/item#7%2F",
+      "type": "reference",
+      "title": "Operating manual",
+      "description": "Operating limits for one installation.",
+      "target": {
+        "address": "ReGiStRy.Team.Registry-1/bAsE.Ops.base-01/UNIT.Manual.ops%2fitem%237%252F",
+        "base": {
+          "location": "../base/knowledge.md"
+        }
+      }
+    },
+    "reason": "Mixed-case typed prefixes and percent hex are allowed."
+  },
+  {
+    "id": "redirect-no-labels",
+    "schema": "catalog-entry",
+    "valid": true,
+    "record": {
+      "id": "Manual.ops/item#7%2F",
+      "type": "redirect",
+      "target": {
+        "address": "ReGiStRy.Team.Registry-1/bAsE.Ops.base-01/UNIT.Manual.ops%2fitem%237%252F"
+      }
+    },
+    "reason": "A redirect can omit title and description."
+  },
+  {
+    "id": "bad-target-query",
+    "schema": "catalog-entry",
+    "valid": false,
+    "record": {
+      "id": "Manual.ops/item#7%2F",
+      "type": "redirect",
+      "target": {
+        "address": "ReGiStRy.Team.Registry-1/bAsE.Ops.base-01/UNIT.Manual.ops%2fitem%237%252F?q=1"
+      }
+    },
+    "reason": "No raw query syntax."
+  },
+  {
+    "id": "bad-target-fragment",
+    "schema": "catalog-entry",
+    "valid": false,
+    "record": {
+      "id": "Manual.ops/item#7%2F",
+      "type": "redirect",
+      "target": {
+        "address": "ReGiStRy.Team.Registry-1/bAsE.Ops.base-01/UNIT.Manual.ops%2fitem%237%252F#part"
+      }
+    },
+    "reason": "No raw fragment syntax."
+  },
+  {
+    "id": "bad-escape",
+    "schema": "catalog-entry",
+    "valid": false,
+    "record": {
+      "id": "Manual.ops/item#7%2F",
+      "type": "redirect",
+      "target": {
+        "address": "base.Ops.base-01/unit.Manual.ops%2Z"
+      }
+    },
+    "reason": "A percent escape requires two hex digits."
+  },
+  {
+    "id": "target-extra-segment",
+    "schema": "catalog-entry",
+    "valid": false,
+    "record": {
+      "id": "Manual.ops/item#7%2F",
+      "type": "redirect",
+      "target": {
+        "address": "ReGiStRy.Team.Registry-1/bAsE.Ops.base-01/UNIT.Manual.ops%2fitem%237%252F/more"
+      }
+    },
+    "reason": "Exactly the defined segment order and count."
+  },
+  {
+    "id": "target-terminal-newline",
+    "schema": "catalog-entry",
+    "valid": false,
+    "record": {
+      "id": "Manual.ops/item#7%2F",
+      "type": "redirect",
+      "target": {
+        "address": "ReGiStRy.Team.Registry-1/bAsE.Ops.base-01/UNIT.Manual.ops%2fitem%237%252F\n"
+      }
+    },
+    "reason": "The entire address must match."
+  },
+  {
+    "id": "invalid-address-utf8-lexical-only",
+    "schema": "catalog-entry",
+    "valid": true,
+    "record": {
+      "id": "Manual.ops/item#7%2F",
+      "type": "redirect",
+      "target": {
+        "address": "base.Ops.base-01/unit.Manual.%ED%A0%80"
+      }
+    },
+    "reason": "The schema accepts lexical escapes. Strict UTF-8 decoding independently fails."
+  },
+  {
+    "id": "same-unit-and-source-shape-only",
+    "schema": "catalog-entry",
+    "valid": true,
+    "record": {
+      "id": "Manual.ops/item#7%2F",
+      "type": "canonical",
+      "title": "Operating manual",
+      "description": "Operating limits for one installation.",
+      "source": {
+        "type": "managed",
+        "id": "source.ops/item#7%2F",
+        "location": "docs/manual%20notes.md",
+        "selection": "Section 4, first table"
+      }
+    },
+    "reason": "The shape passes. Identity independence fails outside schema."
+  },
+  {
+    "id": "duplicate-registry-shape-only",
+    "schema": "registry",
+    "valid": true,
+    "record": {
+      "contract_version": "0.1.0-draft.1",
+      "id": "Team.Registry-1",
+      "title": "Local federation",
+      "bases": [
+        {
+          "id": "Ops.base-01",
+          "title": "Operations",
+          "description": "Portable operating notes.",
+          "location": "../base/knowledge.md"
+        },
+        {
+          "id": "Ops.base-01",
+          "title": "Operations",
+          "description": "Portable operating notes.",
+          "location": "../base/knowledge.md"
+        }
+      ]
+    },
+    "reason": "The shape passes. Scoped duplicate-base assessment fails."
+  }
+]

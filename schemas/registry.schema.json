@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/NephosIntegration/Formula.Agentic.Knowledge/schemas/0.1.0-draft.1/registry.schema.json",
+  "title": "Registry",
+  "description": "Projected optional registry, with title and optional description supplied by the OKF frontmatter. This schema cannot verify a destination base or grant permission.",
+  "type": "object",
+  "properties": {
+    "contract_version": {
+      "$ref": "common.schema.json#/$defs/contractVersion"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/identifier",
+      "description": "Stable identity of the adopted registry."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Discovery title taken from the outer OKF frontmatter."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Discovery description taken from the outer OKF frontmatter."
+    },
+    "bases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/identifier",
+            "description": "Identity expected in the target base manifest."
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Registry discovery title for the base."
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Registry discovery description for the base."
+          },
+          "location": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Locator for the target base manifest. Local relative locations anchor at this registry."
+          },
+          "attributes": {
+            "$ref": "common.schema.json#/$defs/attributes"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "description",
+          "location"
+        ],
+        "description": "Base descriptor. Identity uniqueness is assessed across descriptors, outside schema."
+      },
+      "description": "Base discovery descriptors. An empty list is allowed."
+    },
+    "attributes": {
+      "$ref": "common.schema.json#/$defs/attributes"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "id",
+    "title",
+    "bases"
+  ]
+}

@@ -23,7 +23,7 @@ Use these terms in contracts, architecture, specifications, examples, code and d
 | Knowledge Source | A document, resource or other representation containing one or more knowledge units. |
 | Source Location | Physical or logical address at which a knowledge source can be accessed. |
 | Source Selection | Human- and agent-readable description of the portion of a source relevant to a unit. Belongs to the entry-to-source relationship, not the source itself. |
-| Catalog Entry | Record identifying a knowledge unit for discovery or resolution. Its optional collection guidance and OKF envelope do not make it the designated knowledge source. |
+| Catalog Entry | Record identifying a knowledge unit for discovery or resolution. Redirect entries participate in the catalog without establishing current membership. Its optional collection guidance and OKF envelope do not make it the designated knowledge source. |
 | Catalog | Collective set of entries belonging to a knowledge base. No separate catalog ID or master index is required. |
 | Knowledge Base | Strategically organized collection of knowledge, primarily represented by a catalog and optionally containing its own sources. |
 | Base Manifest | Identifies and describes a base, locates its catalog and advertises optional context or feedback. The current file-backed form uses OKF Markdown. |

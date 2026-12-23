@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/NephosIntegration/Formula.Agentic.Knowledge/schemas/0.1.0-draft.1/catalog-entry.schema.json",
+  "title": "Catalog Entry",
+  "description": "Projected catalog entry. Classifies the canonical, reference or redirect shape. Collection membership, equality and resolution require independent checks.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/identifier",
+          "description": "Stable knowledge-unit identity. The record has no additional catalog-entry ID."
+        },
+        "type": {
+          "const": "canonical",
+          "description": "FAK catalog role, distinct from the native OKF document type."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Discovery title taken from the outer OKF frontmatter."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Discovery description taken from the outer OKF frontmatter."
+        },
+        "attributes": {
+          "$ref": "common.schema.json#/$defs/attributes"
+        },
+        "source": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "managed",
+                  "description": "Participation in the FAK managed source identity contract."
+                },
+                "location": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Source location. Local relative paths anchor at the declaring manifest. Provider-native locators retain their own interpretation."
+                },
+                "selection": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Optional source-specific, human-readable text. Structural validity does not show that the selection has been resolved."
+                },
+                "id": {
+                  "$ref": "common.schema.json#/$defs/identifier",
+                  "description": "Expected managed source identity. Compare it with the source extension and verify that it differs from the unit identity."
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "type",
+                "location",
+                "id"
+              ],
+              "description": "Managed source relationship."
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "unmanaged",
+                  "description": "Participation in the FAK managed source identity contract."
+                },
+                "location": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Source location. Local relative paths anchor at the declaring manifest. Provider-native locators retain their own interpretation."
+                },
+                "selection": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Optional source-specific, human-readable text. Structural validity does not show that the selection has been resolved."
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "type",
+                "location"
+              ],
+              "description": "Unmanaged source relationship."
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "title",
+        "description",
+        "source"
+      ],
+      "description": "Canonical catalog role."
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/identifier",
+          "description": "Stable knowledge-unit identity. The record has no additional catalog-entry ID."
+        },
+        "type": {
+          "const": "reference",
+          "description": "FAK catalog role, distinct from the native OKF document type."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Discovery title taken from the outer OKF frontmatter."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Discovery description taken from the outer OKF frontmatter."
+        },
+        "attributes": {
+          "$ref": "common.schema.json#/$defs/attributes"
+        },
+        "target": {
+          "type": "object",
+          "properties": {
+            "address": {
+              "$ref": "common.schema.json#/$defs/qualifiedAddress"
+            },
+            "base": {
+              "type": "object",
+              "properties": {
+                "location": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Optional direct base hint interpreted relative to the declaring manifest when a local relative path."
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "location"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "address"
+          ],
+          "description": "Target of a reference or redirect. It carries a claim of unit identity continuity."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "title",
+        "description",
+        "target"
+      ],
+      "description": "Reference catalog role."
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/identifier",
+          "description": "Stable knowledge-unit identity. The record has no additional catalog-entry ID."
+        },
+        "type": {
+          "const": "redirect",
+          "description": "FAK catalog role, distinct from the native OKF document type."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Discovery title taken from the outer OKF frontmatter."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Discovery description taken from the outer OKF frontmatter."
+        },
+        "attributes": {
+          "$ref": "common.schema.json#/$defs/attributes"
+        },
+        "target": {
+          "type": "object",
+          "properties": {
+            "address": {
+              "$ref": "common.schema.json#/$defs/qualifiedAddress"
+            },
+            "base": {
+              "type": "object",
+              "properties": {
+                "location": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Optional direct base hint interpreted relative to the declaring manifest when a local relative path."
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "location"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "address"
+          ],
+          "description": "Target of a reference or redirect. It carries a claim of unit identity continuity."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "target"
+      ],
+      "description": "Redirect catalog role."
+    }
+  ]
+}

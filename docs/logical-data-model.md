@@ -9,7 +9,7 @@ status: draft
 
 # Logical data model and naming conventions
 
-**Status:** Founder-approved draft direction, pending branch review; not a released schema. The pilot uses FAK `0.1.0-draft.1`. OKF v0.3 is versioned independently.
+**Status:** Architectural model for FAK `0.1.0-draft.1`. The [specification draft](../specification/SPEC.md) and [companion schemas](../schemas/README.md) contain the contract under review. OKF is versioned independently.
 
 Read the [domain vocabulary](domain-vocabulary.md) first. [D027](decisions/d027-unit-source-identity-and-vocabulary.md) owns the rationale. [MVP-01–MVP-08](04-mvp-requirements.md) own observable acceptance behavior.
 
@@ -132,7 +132,7 @@ Optional draft fields include:
 | `attribution.organization`, `attribution.maintainer` | Two independently optional descriptive text fields for base maintainership. Additional local roles may be documented through attributes and vocabulary. |
 | `attributes` | Optional extensible descriptive map on the base, registry and base descriptors. |
 
-Home, vocabulary and feedback instructions are optional relationships. Their IDs designate canonical or reference entries in the declaring catalog. Managed and unmanaged sources are eligible. A redirect is ineligible. Report a missing local entry if its absence is established in a complete inspection. If inspection is incomplete and no match is established, local relationship integrity remains unverified. An inaccessible external target or source leaves remote checks unverified while independently established local eligibility still stands. Each retrieval requires independent authorization. Base attribution supplies no verified source authorship, authority, trust, rights or access. The draft uses local catalog IDs for these examples; broader locator forms and precise production schemas remain OpenSpec work. Feedback is optional; a missing optional advertisement is not a failure, and a present advertisement never automatically submits or ingests a report.
+Home, vocabulary and feedback instructions are optional relationships. Their IDs designate canonical or reference entries in the declaring catalog. Managed and unmanaged sources are eligible. A redirect is ineligible. Report a missing local entry if its absence is established in a complete inspection. If inspection is incomplete and no match is established, local relationship integrity remains unverified. An inaccessible external target or source leaves remote checks unverified while independently established local eligibility still stands. Each retrieval requires independent authorization. Base attribution supplies no verified source authorship, authority, trust, rights or access. The draft uses local catalog IDs for these examples; broader provider locator forms are outside the initial portable file-backed contract. Feedback is optional; a missing optional advertisement is not a failure, and a present advertisement never automatically submits or ingests a report.
 
 ## Deferred options
 

@@ -8,6 +8,8 @@ These are design experiments, not supported framework tooling or published schem
 - [feedback-example.md](feedback-example.md): synthetic unreviewed report, not submitted or cataloged.
 - `check-pilot.py`: exercises the local fixture contracts and temporary relocation cases.
 
+The [FAK conformance examples](../conformance/README.md) are maintained separately. The feasibility scripts here demonstrate historical and working local cases, including flat catalog enumeration and UUID-shaped test values. They do not exercise all allowed identifiers or filesystem shapes in the draft specification.
+
 ## Reading the examples
 
 Start at the manifest’s `catalog` location. The [project PEP entry](../../catalog/progressive-extensibility-principle.f4d3ca45-9c31-4669-a61e-966514b06856.md) adds collection guidance after the frontmatter. Compare its unit UUID with the [synthetic redirect](catalog-only/catalog/progressive-extensibility-principle.f4d3ca45-9c31-4669-a61e-966514b06856.md) and its managed source ID with the [foundations document](../../docs/01-foundations.md). The [unmanaged example](catalog-only/catalog/prov-derivation-and-revision.933ec864-4ff0-41b2-90c1-cad0b2141b68.md) needs only a locator and its optional selection in addition to the source type.

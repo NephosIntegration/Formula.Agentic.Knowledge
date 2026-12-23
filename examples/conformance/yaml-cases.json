@@ -1,0 +1,45 @@
+[
+  {
+    "id": "core-alias-literal-merge",
+    "yaml": "label: yes\nvalue: &number 12\ncopy: *number\nmetadata:\n  <<: literal\n",
+    "expect": "parsed",
+    "logical": {
+      "label": "yes",
+      "value": 12,
+      "copy": 12,
+      "metadata": {
+        "<<": "literal"
+      }
+    }
+  },
+  {
+    "id": "duplicate-key",
+    "yaml": "label: first\nlabel: second\n",
+    "expect": "invalid"
+  },
+  {
+    "id": "unresolved-custom-tag",
+    "yaml": "label: !unknown sample\n",
+    "expect": "invalid"
+  },
+  {
+    "id": "cyclic-alias",
+    "yaml": "value: &value [*value]\n",
+    "expect": "invalid"
+  },
+  {
+    "id": "nonfinite",
+    "yaml": "value: .inf\n",
+    "expect": "invalid"
+  },
+  {
+    "id": "non-string-key",
+    "yaml": "42: sample\n",
+    "expect": "invalid"
+  },
+  {
+    "id": "resource-limit",
+    "yaml": "value: &value [1, 2]\ncopy: *value\n",
+    "expect": "unverified if configured expansion budget prevents assessment"
+  }
+]

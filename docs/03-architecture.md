@@ -8,7 +8,7 @@ status: draft
 
 # Foundational conceptual and logical architecture
 
-**Status:** Specification-preparation baseline reflecting the architectural decisions through D030. This document describes the framework’s responsibilities and logical boundaries. The public specification and companion schemas will define the normative contract. See the [decision register](02-discovery-and-decisions.md) and [D028](decisions/d028-fak-specification-and-versioning.md).
+**Status:** Specification-preparation baseline reflecting the architectural decisions through D030. This document describes the framework’s responsibilities and logical boundaries. The [FAK Specification draft](../specification/SPEC.md) and companion schemas define the contract under review. See the [decision register](02-discovery-and-decisions.md) and [D028](decisions/d028-fak-specification-and-versioning.md).
 
 ## Architectural forces
 
@@ -108,7 +108,7 @@ Design the following separately, keeping fields minimal:
 - **Attributes:** [D020](decisions/d020-minimal-core-and-extensible-vocabulary.md) adopts a minimal required universal core and optional extensible metadata. A base may advertise a vocabulary clarifying meanings and recommended value conventions; unfamiliar domain attributes alone do not invalidate core conformance or acquire universal meaning/authority. D020 and D027 establish the approved type-specific nested catalog fields; metadata vocabulary representation and production schema remain open.
 - **Base locator and source/context:** [D017](decisions/d017-source-locators-and-registry-free-resolution.md) distinguishes locating a base manifest (known context, registry or optional direct location) from locating a canonical representation (portable base-relative path for embedded knowledge; suitable external locator otherwise). Verify requested base and unit identities and accessible managed source identities separately. D017 establishes local relative anchors; exact locator normalization and supported provider forms remain open; sufficient context and revision information are still needed.
 
-Core draft field shapes are established in the logical data model. Production JSON Schema, optional extension details, version compatibility and provider locator syntax remain open. OKF Markdown with YAML frontmatter is the demonstrated file-backed format; Draft 2020-12 JSON Schemas will define the normative structural constraints alongside the public specification. OpenSpec holds development changes and implementation requirements. The reference validator will implement applicable deterministic checks. None defines all possible storage or presentation formats.
+Core draft field shapes are established in the logical data model. The companion schemas cover the file-backed logical contract. Additional provider locator syntax remains deferred. OKF Markdown with YAML frontmatter is the demonstrated file-backed format; The [Draft 2020-12 schemas](../schemas/README.md) define structural constraints alongside the public specification. OpenSpec holds development changes and implementation requirements. The reference validator will implement applicable deterministic checks. None defines all possible storage or presentation formats.
 
 ## Discovery and consumption
 

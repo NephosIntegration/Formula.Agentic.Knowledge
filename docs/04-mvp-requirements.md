@@ -8,7 +8,7 @@ status: draft
 
 # Candidate MVP behavioral requirements
 
-**Status:** Candidate acceptance baseline. The OpenSpec workspace is initialized. The formal public FAK Specification, its companion schemas and the `establish-fak-specification` change have yet to be created. These scenarios describe observable behavior and are not executable tests.
+**Status:** Candidate acceptance baseline. The [initial FAK Specification draft](../specification/SPEC.md), companion schemas and `establish-fak-specification` change are available for review. See [traceability](../specification/TRACEABILITY.md) for coverage and deferred behavior. These scenarios describe observable behavior and are not executable tests.
 
 ## Scope
 
@@ -61,6 +61,13 @@ Scenario: Discover marked entries throughout one catalog
   When a consumer inspects the complete catalog
   Then only the marked entries outside reserved files participate
   And membership is independent of directory depth, ordering and navigation index contents
+
+Scenario: Exclude dot-prefixed descendants and use pinned filename matching
+  Given a declared catalog contains marked .md files in ordinary subdirectories
+  And it contains a marked .MD file, reserved index.md and log.md, and marked files with dot-prefixed paths
+  When discovery applies the pinned OKF filename rules
+  Then only eligible nonreserved .md files outside dot-prefixed descendants participate
+  And the result does not depend on host case matching
 
 Scenario: Preserve the manifest anchor for entries in subdirectories
   Given a catalog entry in a subdirectory has a relative source locator
@@ -548,6 +555,12 @@ Scenario: Keep directory indirection within discovery scope
   Given a symbolic link or junction points outside the declared catalog root or permitted scope
   When the catalog is discovered
   Then the destination is not inspected through that route
+
+Scenario: Disclose unsupported filesystem indirection and detect supported traversal cycles
+  Given an eligible catalog path requires filesystem indirection to inspect
+  When inspection cannot verify it or follows an authorized route that revisits an active path destination
+  Then it stops the affected route and discloses that discovery is incomplete
+  And a supported traversal reports an observed cycle without claiming structural failure
 
 Scenario: Validate maintained declarative artifacts
   Given fixtures conform to the selected machine-readable schemas

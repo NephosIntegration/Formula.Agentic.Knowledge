@@ -17,12 +17,12 @@ The public contract SHALL distinguish producer, consumer and validator obligatio
 
 ### Requirement: Layered results and assessment limits
 
-Assessments SHALL distinguish serialization, logical data, structural conformance, applicable OKF document and bundle checks, referential integrity, and semantic or execution-boundary evaluation. Assessments SHALL distinguish Passed, Failed, Unverified and Not applicable or Not requested. (D023, D026, D028, D030 and MVP-07)
+Assessments SHALL distinguish serialization, logical data, structural conformance, applicable OKF document and bundle checks, referential integrity, and semantic or execution-boundary evaluation. Assessments SHALL identify the check, artifact, scope and reason and distinguish Passed, Failed and Unverified. The reason SHALL distinguish Not applicable from Not requested. No serialization is prescribed. (D023, D026, D028, D030 and MVP-07)
 
 #### Scenario: Report independent assessment outcomes
 
 - **WHEN** an applicable check completes and satisfies its rule, an applicable check observes a violation, another cannot complete, and a fourth is inapplicable or was not requested
-- **THEN** the corresponding outcomes are Passed, Failed, Unverified and Not applicable or Not requested, with scope and relevant limitations disclosed
+- **THEN** the corresponding outcomes are Passed, Failed, Unverified and either Not applicable or Not requested, with the subject, scope and reason identifying why the fourth check was omitted
 
 #### Scenario: Resource-limited assessment
 

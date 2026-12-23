@@ -8,7 +8,7 @@ Preserves identity independently of names and placement and defines the integrit
 
 ### Requirement: Scheme-neutral durable identity
 
-Identifiers SHALL split at the first period into a descriptor matching `[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*` and a nonempty opaque Unicode scalar sequence. Producers SHALL choose durable, collision-resistant identities within applicable scope and preserve them across moves, revisions and ownership changes. Readers SHALL compare only the identity sequence, with no trimming, normalization, case folding or alias resolution. (D014, D027 and MVP-05, MVP-07)
+Identifiers SHALL split at the first period into a descriptor matching `[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*` and a nonempty opaque Unicode scalar sequence. Producers SHALL assign stable, distinguishable identities within applicable interoperability scope and preserve them across moves, revisions and ownership changes. Readers SHALL compare only the identity sequence, with no trimming, normalization, case folding or alias resolution. (D014, D027 and MVP-05, MVP-07)
 
 #### Scenario: Mixed case and non-UUID values
 
