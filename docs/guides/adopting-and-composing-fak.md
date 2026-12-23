@@ -27,6 +27,8 @@ FAK gives independently maintained collections a common way to identify, describ
 
 See the [logical data model](../logical-data-model.md) for the draft artifacts and relationships, and the [architecture](../03-architecture.md) for discovery, resolution and policy boundaries.
 
+The project’s [Versioned Knowledge Publication Pattern](../metadata-vocabulary.md#versioned-knowledge-publication-pattern) is another example of composition. A stable index can point to the current revision while each historical revision remains independently retrievable.
+
 ## Six ways to compose a knowledge environment
 
 ### 1. Keep one standalone knowledge base

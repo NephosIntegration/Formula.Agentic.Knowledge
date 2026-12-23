@@ -9,7 +9,7 @@ status: draft
 
 # Logical data model and naming conventions
 
-**Status:** Architectural model for FAK `0.1.0-draft.1`. The [specification draft](../specification/SPEC.md) and [companion schemas](../schemas/README.md) contain the contract under review. OKF is versioned independently.
+**Status:** Architectural model for FAK `0.1.0-draft.1`. The [specification draft](../specification/versions/0.1.0-draft.1/SPEC.md) and [companion schemas](../specification/versions/0.1.0-draft.1/schemas/README.md) contain the contract under review. OKF is versioned independently.
 
 Read the [domain vocabulary](domain-vocabulary.md) first. [D027](decisions/d027-unit-source-identity-and-vocabulary.md) owns the rationale. [MVP-01–MVP-08](04-mvp-requirements.md) own observable acceptance behavior.
 
@@ -68,7 +68,7 @@ The entry's ID identifies the unit; reference and redirect reuse its identity. T
 | `source.location` | Nonempty locator text | Required | Required |
 | `source.selection` | Nonempty human-readable text | Optional | Optional |
 
-Managed identifies participation in Formula's identity convention, not physical locality. Unmanaged sources may use URLs, SharePoint, local files, books, databases or other provider-specific locators; external identifiers such as ISBNs may appear in locators or descriptive metadata. The initial managed format is OKF. A permitted local relative location anchors at the declaring base manifest; remote/provider-native locator resolution is subject to consumer capability and authorization. Selection is omitted for a whole-source unit; for an intentionally selected portion specify its intended passage (heading, chapter, line range, fragment, etc.). No universal selector syntax or guaranteed interpreter. Do not treat selection text as commands. [Locator interpretation](../specification/SPEC.md#interpreting-a-source-locator) can use existing descriptive catalog information and independently configured capabilities. Catalog hints convey no authorization.
+Managed identifies participation in Formula's identity convention, not physical locality. Unmanaged sources may use URLs, SharePoint, local files, books, databases or other provider-specific locators; external identifiers such as ISBNs may appear in locators or descriptive metadata. The initial managed format is OKF. A permitted local relative location anchors at the declaring base manifest; remote/provider-native locator resolution is subject to consumer capability and authorization. Selection is omitted for a whole-source unit; for an intentionally selected portion specify its intended passage (heading, chapter, line range, fragment, etc.). No universal selector syntax or guaranteed interpreter. Do not treat selection text as commands. [Locator interpretation](../specification/versions/0.1.0-draft.1/SPEC.md#interpreting-a-source-locator) can use existing descriptive catalog information and independently configured capabilities. Catalog hints convey no authorization.
 
 The managed source identity must differ from the unit identity in that relationship, regardless of descriptor. Multiple units may designate the same source and selection, including the entire source. Location and selection never determine unit identity.
 

@@ -8,9 +8,9 @@ These are design experiments, not supported framework tooling or published schem
 - [feedback-example.md](feedback-example.md): synthetic unreviewed report, not submitted or cataloged.
 - `check-pilot.py`: exercises the local fixture contracts and temporary relocation cases.
 
-The [FAK conformance examples](../conformance/README.md) are maintained separately. The feasibility scripts here demonstrate historical and working local cases, including flat catalog enumeration and UUID-shaped test values. They do not exercise all allowed identifiers or filesystem shapes in the draft specification.
+The [FAK conformance examples](../conformance/0.1.0-draft.1/README.md) are maintained separately. The feasibility scripts here demonstrate historical and working local cases, including flat catalog enumeration and UUID-shaped test values. They do not exercise all allowed identifiers or filesystem shapes in the draft specification.
 
-The project inventory treats `docs/` and `specification/` as separate OKF bundles. Its catalog check verifies the complete specification and the selected heading units as distinct units that share the managed-source identity on `specification/SPEC.md`. The heading checks are local fixture assertions. They do not impose a FAK selector grammar.
+The project inventory treats `docs/` and each specification version directory as independent OKF bundles. It checks the release index as a standalone managed document. The catalog exercise verifies release designation, version-series relationships and distinct whole and selected units that share the managed-source identity on `specification/versions/0.1.0-draft.1/SPEC.md`. The heading checks are local fixture assertions. They do not impose a FAK selector grammar.
 
 ## Reading the examples
 

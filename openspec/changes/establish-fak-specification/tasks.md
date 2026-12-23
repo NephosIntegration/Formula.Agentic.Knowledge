@@ -2,7 +2,7 @@
 
 ## 1. Public prose and traceability
 
-- [x] 1.1 Draft `specification/SPEC.md`, the directory introduction and draft revision notes for `0.1.0-draft.1`. Verify the separate roles of public prose, schemas, OpenSpec, examples and reference tooling against D028 and D029.
+- [x] 1.1 Draft `specification/versions/0.1.0-draft.1/SPEC.md`, the release index and draft revision notes for `0.1.0-draft.1`. Verify the separate roles of public prose, schemas, OpenSpec, examples and reference tooling against D028 and D029.
 - [x] 1.2 Write the artifact, YAML and versioning sections from the logical model. Check field ownership for the three OKF envelopes, managed source extension, independent version inheritance and pinned OKF applicability. Review the minimal standalone and independent registry cases alongside the text.
 - [x] 1.3 Write identity, relationship, discovery and authorization sections. Verify first-period splitting, exact Unicode equality, mixed-case prefixes, entity-specific identities, collisions, malformed encoding, reserved delimiters and one-pass decoding against D014. Reconcile qualified addresses and local locators without applying address decoding to filesystem names.
 - [x] 1.4 Define role-specific obligations and scoped outcome distinctions. Review significant mandatory constraints against decisions and candidate requirements. Use the five worked exercises to verify that composition, varied identity mechanisms and local governance retain the agreed invariants.
@@ -28,3 +28,9 @@
 - [x] 4.1 Clarify source locator interpretation, local target continuity and version declaration assessment. Check the new candidate scenarios, expected outcomes and architecture exercise against the normative text.
 - [x] 4.2 Adopt the specification as one managed OKF source with whole and selected units. Verify shared source identity, distinct unit identities, heading selectors, local descriptions and separate OKF scopes.
 - [x] 4.3 Document and run the isolated pinned dependency setup. Record example, feasibility, OKF and strict OpenSpec results and limitations.
+
+## 5. Versioned project publication
+
+- [x] 5.1 Relocate the publication artifacts and their matching example corpus. Check local links and schema references and verify that the schema documents and established identities retain their content.
+- [x] 5.2 Catalog the stable release index and apply the advertised publication metadata. Verify current designation and shared series across the complete revision and selections. Document a hypothetical successor without publishing it.
+- [x] 5.3 Reconcile D028, project guidance and scoped verification. Rerun strict OpenSpec validation and the structural, OKF and feasibility checks using the new locations.

@@ -8,7 +8,7 @@ status: draft
 
 # Candidate MVP behavioral requirements
 
-**Status:** Candidate acceptance baseline. The [initial FAK Specification draft](../specification/SPEC.md), companion schemas and `establish-fak-specification` change are available for review. See [traceability](../specification/TRACEABILITY.md) for coverage and deferred behavior. These scenarios describe observable behavior and are not executable tests.
+**Status:** Candidate acceptance baseline. The [initial FAK Specification draft](../specification/versions/0.1.0-draft.1/SPEC.md), companion schemas and `establish-fak-specification` change are available for review. See [traceability](../specification/versions/0.1.0-draft.1/TRACEABILITY.md) for coverage and deferred behavior. These scenarios describe observable behavior and are not executable tests.
 
 ## Scope
 
@@ -996,6 +996,27 @@ Scenario: Exclude unreviewed feedback from maintained grounding
   When a consumer discovers maintained knowledge for an ordinary objective
   Then the feedback is not treated as maintained knowledge or execution authority
   And admission requires separate intentional ingestion and curation
+```
+
+## Project publication acceptance
+
+These scenarios exercise this repository’s use of the [Versioned Knowledge Publication Pattern](metadata-vocabulary.md#versioned-knowledge-publication-pattern) under D028. They add no FAK core requirements.
+
+```gherkin
+Scenario: Discover the current specification through the release index
+  Given the stable release-index unit designates the current development draft
+  And its catalog contains a complete revision unit and selected section units
+  When the project publication relationships are assessed
+  Then the designation identifies the complete revision unit
+  And all its units carry the exact content version and point to the same series
+  And their separate unit identities share the revision's managed-source identity
+
+Scenario: Publish a successor without rewriting its predecessor
+  Given a published complete revision already has its own managed source and unit identities
+  When the maintainer publishes a subsequent revision in that series
+  Then the successor receives its own source and unit identities and may point to its preceding published revision
+  And the stable release index designates the successor
+  And the predecessor remains independently discoverable with its applicable contract and evidence
 ```
 
 ## Test strategy

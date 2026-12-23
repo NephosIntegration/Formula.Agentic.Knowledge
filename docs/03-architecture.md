@@ -8,7 +8,7 @@ status: draft
 
 # Foundational conceptual and logical architecture
 
-**Status:** Specification-preparation baseline reflecting the architectural decisions through D030. This document describes the framework’s responsibilities and logical boundaries. The [FAK Specification draft](../specification/SPEC.md) and companion schemas define the contract under review. See the [decision register](02-discovery-and-decisions.md) and [D028](decisions/d028-fak-specification-and-versioning.md).
+**Status:** Specification-preparation baseline reflecting the architectural decisions through D030. This document describes the framework’s responsibilities and logical boundaries. The [FAK Specification draft](../specification/versions/0.1.0-draft.1/SPEC.md) and companion schemas define the contract under review. See the [decision register](02-discovery-and-decisions.md) and [D028](decisions/d028-fak-specification-and-versioning.md).
 
 ## Architectural forces
 
@@ -108,7 +108,7 @@ Design the following separately, keeping fields minimal:
 - **Attributes:** [D020](decisions/d020-minimal-core-and-extensible-vocabulary.md) adopts a minimal required universal core and optional extensible metadata. A base may advertise a vocabulary clarifying meanings and recommended value conventions; unfamiliar domain attributes alone do not invalidate core conformance or acquire universal meaning/authority. D020 and D027 establish the approved type-specific nested catalog fields; metadata vocabulary representation and production schema remain open.
 - **Base locator and source/context:** [D017](decisions/d017-source-locators-and-registry-free-resolution.md) distinguishes locating a base manifest (known context, registry or optional direct location) from locating a canonical representation (portable base-relative path for embedded knowledge; suitable external locator otherwise). Verify requested base and unit identities and accessible managed source identities separately. D017 establishes local relative anchors; exact locator normalization and supported provider forms remain open; sufficient context and revision information are still needed.
 
-Core draft field shapes are established in the logical data model. The companion schemas cover the file-backed logical contract. Additional provider locator syntax remains deferred. OKF Markdown with YAML frontmatter is the demonstrated file-backed format; The [Draft 2020-12 schemas](../schemas/README.md) define structural constraints alongside the public specification. OpenSpec holds development changes and implementation requirements. The reference validator will implement applicable deterministic checks. None defines all possible storage or presentation formats.
+Core draft field shapes are established in the logical data model. The companion schemas cover the file-backed logical contract. Additional provider locator syntax remains deferred. OKF Markdown with YAML frontmatter is the demonstrated file-backed format. The [Draft 2020-12 schemas](../specification/versions/0.1.0-draft.1/schemas/README.md) define structural constraints alongside the public specification. OpenSpec holds development changes and implementation requirements. The reference validator will implement applicable deterministic checks. None defines all possible storage or presentation formats.
 
 ## Discovery and consumption
 
@@ -130,6 +130,8 @@ Scoping is deliberately goal-oriented. [D016](decisions/d016-discovery-and-resol
 ## Community conventions and implementation notes
 
 Independent bases can share terminology through their existing vocabulary relationship and choose which conventions to adopt. Registries may apply community conventions to their own admission decisions. The base, registry and consuming implementation retain their own scope and responsibilities. See [D020 for vocabulary](decisions/d020-minimal-core-and-extensible-vocabulary.md) and [D021 for registry admission and manifest notes](decisions/d021-minimal-manifest-and-registry-contracts.md). A maintainer can explain adopted practices and limitations in the manifest body. Readers assess actual structures and behavior against the applicable contract.
+
+The project’s specification catalog applies the [Versioned Knowledge Publication Pattern](metadata-vocabulary.md#versioned-knowledge-publication-pattern). Its maintained index and independent revision bundles use ordinary FAK relationships and descriptive metadata under local governance.
 
 ## Consumer security boundary
 

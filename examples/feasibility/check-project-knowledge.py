@@ -45,10 +45,16 @@ def check_project(root):
     manifest = read_document(manifest_path, "x-fak-knowledge-base")
     catalog = root / manifest["catalog"]
     concepts = {}
-    # The repository adopts concepts from two independent OKF scopes. Keep
-    # their roots explicit so the repository itself is never treated as one
-    # bundle and only their native indexes govern their navigation.
-    bundle_roots = (root / "docs", root / "specification")
+    # A revision has an independent OKF index. The managed release index
+    # is checked separately as a document, outside these bundle roots.
+    publication = root / "specification"
+    release_source = publication / "README.md"
+    revisions = sorted(p for p in (publication / "versions").iterdir() if (p / "SPEC.md").is_file())
+    require(bool(revisions), "missing versioned specification source")
+    require(not (publication / "index.md").exists(), "publication directory is not an enclosing OKF bundle")
+    bundle_roots = (root / "docs", *revisions)
+    concepts[release_source] = read_concept(release_source)
+    require(bool(concepts[release_source]), "release index needs managed OKF frontmatter")
     for bundle_root in bundle_roots:
         for path in bundle_root.rglob("*.md"):
             metadata = read_concept(path)
@@ -60,7 +66,8 @@ def check_project(root):
     source_uuids = {}
     entries_by_id = {}
     unmanaged_count = 0
-    specification_entries = []
+    revision_sources = {revision / "SPEC.md": [] for revision in revisions}
+    release_entries = []
     # Each OKF source owns one UUID. A source path is not its identity;
     # record this mapping only for this bounded, local project inventory.
     for path, metadata in concepts.items():
@@ -98,8 +105,10 @@ def check_project(root):
         require(source_uuids.get(source_uuid) == source, f"{file.name}: source UUID mismatch")
         metadata = concepts[source]
         seen_sources[source] += 1
-        if source == root / "specification" / "SPEC.md":
-            specification_entries.append(record)
+        if source in revision_sources:
+            revision_sources[source].append(record)
+        if source == release_source:
+            release_entries.append(record)
         # Project-local convention: whole-source discovery fields are literal
         # projections. Selected entries intentionally use their own summaries.
         # This is not a general equality rule for catalog titles/descriptions.
@@ -114,7 +123,7 @@ def check_project(root):
     require(not (seen_ids & set(source_uuids)), "pilot unit/source UUIDs must be independent")
     require(any(count > 1 for count in seen_sources.values()), "missing shared-source example")
 
-    check_specification_units(root / "specification" / "SPEC.md", specification_entries)
+    check_publication_series(release_entries, revision_sources)
 
     # The populated project fixture intentionally exercises optional fields.
     # Resolve advertised unit IDs through the existing catalog rather than
@@ -157,6 +166,8 @@ def check_project(root):
     # competing Formula catalog. Check their simple Markdown link convention
     # here rather than inventing a general Markdown index parser.
     for source, metadata in concepts.items():
+        if source == release_source:
+            continue  # This managed document has no enclosing OKF index.
         index = source.parent / "index.md"
         lines = index.read_text(encoding="utf-8").splitlines()
         wanted = f"* [{metadata['title']}]({source.name}) - {metadata['description']}"
@@ -173,6 +184,50 @@ def check_project(root):
                     f"{bundle_root.name} index: missing or duplicate directory {relative}")
     print(f"PASS {len(concepts)} embedded sources, {len(seen_ids)} distinct unit UUIDs, "
           f"{len(source_uuids)} source UUIDs, {unmanaged_count} unmanaged entries, shared source and matching native indexes")
+
+
+def check_publication_series(release_entries, revision_sources):
+    """Check the project's local version-series metadata against whole units.
+
+    The fixture's identifiers use UUID-shaped identity components, so strip
+    the descriptor before comparing. Only this project's policy is exercised.
+    An ordinary FAK catalog can omit all of the publication attributes.
+    """
+    def identity(identifier):
+        """Extract the opaque suffix while ignoring its descriptive prefix."""
+        return identifier.split(".", 1)[1]
+
+    require(len(release_entries) == 1, "expected one managed release-index unit")
+    release = release_entries[0]
+    require("selection" not in release["source"], "release index must designate its whole source")
+    release_key = identity(release["id"])
+    attrs = release["attributes"]
+    require("specification_version" not in attrs, "the index is not itself a version")
+    current = identity(attrs["current_version"]["id"])
+
+    whole_units = {}
+    for source, records in revision_sources.items():
+        whole = check_specification_units(source, records)
+        key = identity(whole["id"])
+        whole_units[key] = whole
+        for record in records:
+            attrs = record["attributes"]
+            require(attrs["specification_version"] == source.parent.name,
+                    f"{record['id']}: version metadata must match its source directory")
+            require(identity(attrs["version_series"]["id"]) == release_key,
+                    f"{record['id']}: points to the wrong version series")
+            require("current_version" not in attrs, f"{record['id']}: current designation belongs on the index")
+            if record is not whole:
+                require("previous_version" not in attrs, f"{record['id']}: predecessor belongs on a complete revision")
+    require(current in whole_units, "current_version must designate a complete cataloged revision")
+    for key, record in whole_units.items():
+        predecessor = record["attributes"].get("previous_version")
+        if predecessor:
+            other = identity(predecessor["id"])
+            require(other != key and other in whole_units, "predecessor must name a different complete revision")
+    if len(whole_units) == 1:
+        require("previous_version" not in whole_units[current]["attributes"], "first revision has no predecessor")
+    print(f"PASS release index designates a whole revision and {len(whole_units)} revision bundle(s) point to its series")
 
 
 def check_specification_units(source, records):
@@ -201,7 +256,8 @@ def check_specification_units(source, records):
                 f"{record['id']}: expected distinct collection discovery description")
         selections.add(heading)
         descriptions.add(record["description"])
-    print(f"PASS specification source shared by one whole unit and {len(selected)} selected units")
+    print(f"PASS {source.parent.name} source shared by one whole unit and {len(selected)} selected units")
+    return whole[0]
 
 
 if __name__ == "__main__":

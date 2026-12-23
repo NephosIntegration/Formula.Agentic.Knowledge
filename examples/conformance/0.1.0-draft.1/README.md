@@ -1,6 +1,6 @@
 # FAK conformance examples
 
-These examples accompany [FAK 0.1.0-draft.1](../../specification/SPEC.md). They express expected outcomes for identifiable checks. See [verification](../../specification/VERIFICATION.md) for observed results and limits.
+These examples accompany [FAK 0.1.0-draft.1](../../../specification/versions/0.1.0-draft.1/SPEC.md). They express expected outcomes for identifiable checks. See [verification](../../../specification/versions/0.1.0-draft.1/VERIFICATION.md) for observed results and limits.
 
 - [Structural cases](structural-cases.json) contain projected logical records. Each case names its schema and expected schema result. A passing record can still fail a separate integrity check.
 - [YAML cases](yaml-cases.json) pair frontmatter samples with expected parsing and logical-data outcomes. The parsing probes in [check-examples.cjs](check-examples.cjs) demonstrate particular library behavior. General YAML conformance needs broader testing.

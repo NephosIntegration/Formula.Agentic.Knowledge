@@ -16,7 +16,7 @@ The [decision register](../../../docs/02-discovery-and-decisions.md) and [roadma
 
 ### Keep one public contract and separate acceptance evidence
 
-Write `specification/SPEC.md` with a directory introduction and substantive revision notes. Keep the initial prose in one entry point. Pair it with the structural schemas under `schemas/` and small examples with expected outcomes under `examples/`. D028 gives prose authority over meaning and applicability and gives schemas authority over machine-readable structural constraints. Review them together. Resolve discrepancies before publication rather than adopting a precedence rule. OpenSpec records development acceptance and future maintained implementation behavior. D029 keeps the public artifacts usable without Node.js.
+Use `specification/versions/0.1.0-draft.1/` for normative prose, the companion schemas, traceability and verification. Keep one independently scoped OKF bundle per revision and an exact companion corpus at `examples/conformance/0.1.0-draft.1/`. The maintained release index and cumulative changelog live at `specification/`, outside the revision bundles. D028 gives prose authority over meaning and applicability and gives schemas authority over machine-readable structural constraints. Review them together. Resolve discrepancies before publication rather than adopting a precedence rule. OpenSpec records development acceptance and future maintained implementation behavior. D029 keeps the public artifacts usable without Node.js.
 
 Use BCP 14 where requirements apply. Keep each significant MUST or MUST NOT traceable to the problem prevented and the obligated party or scope. Use SHOULD only when departure has substantive consequences. Put preferred filename, descriptor casing and authoring conventions in informative guidance. “FAK should make the simple things simple and the sophisticated things possible” and “FAK provides the building blocks. Communities decide how to assemble them” belong in the introduction. Neither adds a requirement.
 
@@ -95,6 +95,10 @@ For the refinement, also use these candidate anchors. All are in [the MVP requir
 - Determine an address-unit mismatch from the local entry before retrieval. D014 and D015 govern identity continuity. Use MVP-05 “Detect a target unit mismatch before retrieval” as distinct from downstream mismatch and loop cases.
 - Assess declaration syntax before selecting a version schema. D023 and D028 distinguish invalid or absent declarations from unsupported versions and scope dependent checks accordingly. Use MVP-07 “Reject an invalid contract version declaration locally” and “Disclose a well-formed but unsupported version”.
 - Adopt the specification as one managed OKF source under D025 and D027, with a whole-source unit and selected heading units. Keep specification navigation separate from the documentation bundle. Reproduce the same AJV and YAML checks using a dedicated temporary installation. The publication structure and D028 strategy stay unchanged.
+
+### Versioned project publication
+
+Use the [project vocabulary](../../../docs/metadata-vocabulary.md#versioned-knowledge-publication-pattern) for the release index and revision associations. The index owns the mutable designation. Each published revision retains independently cataloged units, its own managed source and matching verification evidence. Existing identities survive the current relocation. A subsequent publication uses new identities and can link to its predecessor without rewriting historical entries. The catalog's optional metadata is project-local. D028 preserves versioned Git tags and GitHub Releases as complementary ways to identify the exact repository snapshot.
 
 ## Risks / Trade-offs
 

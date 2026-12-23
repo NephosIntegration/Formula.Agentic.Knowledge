@@ -1,0 +1,60 @@
+# Verification for FAK 0.1.0-draft.1
+
+This report corresponds to the schema and prose in this version directory and the version-matched corpus at `examples/conformance/0.1.0-draft.1/`. The same repository snapshot supplies all three. Publication preserves that snapshot under its Git tag. The [examples](../../../examples/conformance/0.1.0-draft.1/README.md) distinguish expected outcomes from executable checks. The checks below can run from the repository root. Use local tools. Installing the verification tools may require registry access. The checks themselves use local files. No production validator, source retrieval, publishing step or repository dependency is required.
+
+## Reproduce the checks
+
+**Structural and parser examples.** Use Node.js and npm to install the tested AJV and YAML versions into an isolated temporary directory, then pass that directory to the check. If those exact packages are already available in a dedicated tool directory, use its absolute path and skip installation.
+
+```powershell
+$toolDir = Join-Path $env:TEMP ("fak-verify-" + [guid]::NewGuid())
+npm.cmd install --prefix $toolDir --cache (Join-Path $toolDir 'cache') --no-audit --no-fund --ignore-scripts --fetch-retries=0 --save-exact ajv@8.18.0 yaml@2.8.3
+if ($LASTEXITCODE -ne 0) { throw "Verification tool installation failed" }
+node examples/conformance/0.1.0-draft.1/check-examples.cjs $toolDir
+if ($LASTEXITCODE -ne 0) { throw "Conformance example checks failed" }
+```
+
+The installation writes package files and cache only within the temporary tool directory. The verification script loads local schemas by their declared IDs, checks selected frontmatter projections and probes known YAML snippets. It does not perform recursive discovery, authorization or destination retrieval. Node.js is used for these checks. Implementations may use other Draft 2020-12 tooling.
+
+**Repository and federation feasibility.** Use the established PyYAML environment.
+
+```powershell
+python -B examples/feasibility/check-project-knowledge.py
+python -B examples/feasibility/check-pilot.py
+openspec.cmd validate establish-fak-specification --strict --no-interactive --json
+git diff --check
+```
+
+**Pinned OKF.** Use the validator already obtained from the [exact pinned revision](https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/skills/okf-generate/scripts/validate.py). Set `$okfValidator` to that local file. Scope each run deliberately.
+
+```powershell
+foreach ($scope in @('docs', 'catalog', 'examples/feasibility/catalog-only/catalog', 'examples/conformance/0.1.0-draft.1/fixture', 'specification/versions/0.1.0-draft.1')) {
+    python -B $okfValidator $scope --json --now 2026-12-22T00:00:00Z
+    if ($LASTEXITCODE -ne 0) { throw "OKF check failed for $scope" }
+}
+```
+
+For the release index as a standalone OKF document, copy only `specification/README.md` into a fresh temporary directory. The OKF verifier takes a directory, so this isolate checks the document without treating the live publication directory as an enclosing bundle. Its link targets stay in the repository and are checked there separately.
+
+```powershell
+$releaseCheckDir = Join-Path $env:TEMP ("fak-release-index-" + [guid]::NewGuid())
+New-Item -ItemType Directory -Path $releaseCheckDir | Out-Null
+Copy-Item -LiteralPath 'specification/README.md' -Destination $releaseCheckDir
+python -B $okfValidator $releaseCheckDir --json --now 2026-12-22T00:00:00Z
+if ($LASTEXITCODE -ne 0) { throw "Release-index document check failed" }
+```
+
+## Observed results
+
+| Check | Observed outcome | Limits |
+|---|---|---|
+| AJV 8.18.0, Draft 2020-12 | 29 projected cases matched their expectations and 15 selected OKF projections passed structure from an isolated install of the tested packages. All local schema references loaded. | Schema success checks shape and lexical form. It does not confirm authorization, external retrieval, UTF-8 decoding of an address, identity continuity or scoped uniqueness. |
+| YAML 2.8.3 | Seven focused probes matched their expectations, including alias expansion, duplicate-key and tag diagnostics, and an intentionally exhausted alias setting. | These are parser observations on controlled examples. PyYAML fixture behavior and this set of probes do not establish full YAML 1.2 or FAK parser conformance. |
+| Existing project checks | 42 distinct units, 35 managed source documents, one unmanaged source entry, and project registry and native indexes passed. The release index points to the complete draft. Its whole and three selected units share one source identity and point back to the series. | The project pilot exercises its flat catalog and UUID-shaped identifiers. |
+| Existing federation checks | 27 cases passed. | These are local feasibility cases. They do not establish provider access or full consumer authorization enforcement. |
+| Pinned OKF validator | Zero errors for `docs/` (48 files), `catalog/` (42), the feasibility catalog (3), conformance fixture (11), revision bundle (5) and isolated release index (1). W120 non-concept findings were ten in `docs/` and three in the revision bundle. The catalogs, fixture and isolated release index each had one W125 optional-index recommendation. The isolated index had five W115 findings for links whose targets were outside that isolated copy. | Each result is bounded to the checked scope. The [earlier E004 result](../../../examples/feasibility/README.md#okf-validation-scopes) from treating the entire repository as one bundle remains part of the record. |
+| OpenSpec and documentation | Strict change validation passed. Checked 557 local links with 54 anchors and verified OpenSpec traceability. The five schema files and synthetic fixture data were preserved through relocation, as were the four revision unit identities, shared source identity and selectors. | The planning artifacts and example checks are not a production validator or general conformance suite. |
+
+Filesystem cases involving actual indirection, multiple contract implementations, denied retrieval, layered provenance and semantic judgment are reviewed expected outcomes. They need execution or human evidence to claim runtime conformance. The [traceability map](TRACEABILITY.md) and [worked exercises](../../../docs/validation/architectural-scenario-exercises.md) identify that evidence without requiring a particular runtime or response format.
+
+Publication still requires founder review, third-party rights and notices review, and resolution of any prose–schema discrepancy found during review. This verification does not publish the draft.

@@ -9,9 +9,12 @@ x-fak-catalog-entry:
   source:
     type: managed
     id: fak-specification-source.54391439-55da-422f-9a9d-ab0c1403003e
-    location: specification/SPEC.md
+    location: specification/versions/0.1.0-draft.1/SPEC.md
     selection: 'Heading: 5. Discovery, local locators and resolution'
   attributes:
     classification: reference
     domain: formula-knowledge
+    specification_version: 0.1.0-draft.1
+    version_series:
+      id: fak-specification-release-index.8699079e-b7d8-4282-ad5f-11c5280c5352
 ---

@@ -20,7 +20,7 @@ FAK provides the building blocks. Communities decide how to assemble them.
 
 This specification defines a portable contract for knowledge bases, stable knowledge-unit identities, scoped discovery, and relationships among independently maintained collections. A standalone base needs a manifest and a catalog. A registry, shared vocabulary, hosted service and common deployment are optional.
 
-The keywords MUST, MUST NOT, SHOULD and MAY have the meanings in [BCP 14](https://www.rfc-editor.org/info/bcp14/) when they appear in uppercase. The prose specifies meaning, applicability and behavior. The [companion JSON Schemas](../schemas/README.md) specify normative machine-readable constraints on projected logical records. Both apply. A disagreement is a specification defect to resolve before publication. The [examples](../examples/conformance/README.md), [traceability](TRACEABILITY.md), architectural decisions and tool results are informative.
+The keywords MUST, MUST NOT, SHOULD and MAY have the meanings in [BCP 14](https://www.rfc-editor.org/info/bcp14/) when they appear in uppercase. The prose specifies meaning, applicability and behavior. The [companion JSON Schemas](schemas/README.md) specify normative machine-readable constraints on projected logical records. Both apply. A disagreement is a specification defect to resolve before publication. The [examples](../../../examples/conformance/0.1.0-draft.1/README.md), [traceability](TRACEABILITY.md), architectural decisions and tool results are informative.
 
 ### 1.1 Terms and conformance subjects
 
@@ -53,10 +53,10 @@ Use the envelope below to select the named mapping. A base manifest, registry or
 
 | Artifact | Native OKF type | FAK data | Schema |
 |---|---|---|---|
-| Base manifest | `Knowledge Base` | `x-fak-knowledge-base` mapping and native title and description | [manifest](../schemas/manifest.schema.json) |
-| Registry | `Knowledge Base Registry` | `x-fak-registry` mapping and native title and description | [registry](../schemas/registry.schema.json) |
-| Catalog entry | `Catalog Entry` | `x-fak-catalog-entry` mapping and native title and description | [catalog entry](../schemas/catalog-entry.schema.json) |
-| Managed source | Applicable OKF concept type | `x-fak-source-id` as a one-property object | [managed source](../schemas/managed-source.schema.json) |
+| Base manifest | `Knowledge Base` | `x-fak-knowledge-base` mapping and native title and description | [manifest](schemas/manifest.schema.json) |
+| Registry | `Knowledge Base Registry` | `x-fak-registry` mapping and native title and description | [registry](schemas/registry.schema.json) |
+| Catalog entry | `Catalog Entry` | `x-fak-catalog-entry` mapping and native title and description | [catalog entry](schemas/catalog-entry.schema.json) |
+| Managed source | Applicable OKF concept type | `x-fak-source-id` as a one-property object | [managed source](schemas/managed-source.schema.json) |
 
 Core FAK mappings MUST use the defined case-sensitive field names. The schemas close those mappings. A designated `attributes` map permits arbitrary string keys and JSON-compatible values. Unfamiliar permitted metadata alone does not fail conformance. Authorized editors MUST preserve such metadata unless explicitly asked to remove it. Metadata may help interpret knowledge. It does not change a relationship or grant access. Communities can share vocabulary or apply local admission policies without adding FAK obligations to other participants.
 
@@ -166,4 +166,4 @@ For each reported result, make the applicable check, artifact or subject, inspec
 | Not applicable | The rule does not apply to this subject. Report why. |
 | Not requested | The rule could apply but was outside the assessment requested. Report why. |
 
-A producer or consumer can participate without adopting every optional capability. Report any impact of unsupported behavior on the result. Use the [examples](../examples/conformance/README.md) to distinguish expected rule outcomes from observed tool results. A no-fetch expectation needs execution-boundary evidence when an implementation claims to meet it. Semantic and interpretive evaluation can use human review, representative scenarios and criteria for evidence and uncertainty.
+A producer or consumer can participate without adopting every optional capability. Report any impact of unsupported behavior on the result. Use the [examples](../../../examples/conformance/0.1.0-draft.1/README.md) to distinguish expected rule outcomes from observed tool results. A no-fetch expectation needs execution-boundary evidence when an implementation claims to meet it. Semantic and interpretive evaluation can use human review, representative scenarios and criteria for evidence and uncertainty.

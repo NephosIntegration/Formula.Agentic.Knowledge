@@ -61,6 +61,11 @@ The draft SHALL include traceable conforming and nonconforming examples with sco
 - **WHEN** a well-shaped reference changes unit identity at the target
 - **THEN** its expected outcomes distinguish passing structure from failing identity continuity and identify what was actually evaluated
 
+#### Scenario: Keep evidence with the versioned publication
+
+- **WHEN** the project prepares a revision for publication
+- **THEN** its version directory pairs normative prose with the matching schemas and verification for its exact example corpus, and the stable release index advertises the currently designated complete revision without modifying preceding revisions
+
 #### Scenario: Review findings before publication
 
 - **WHEN** the normative prose and companion schema disagree about allowed metadata
