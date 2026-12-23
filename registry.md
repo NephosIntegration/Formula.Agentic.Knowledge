@@ -12,6 +12,10 @@ x-fak-registry:
     location: knowledge.md
 ---
 
-# Project knowledge
+# Project knowledge registry
 
-This registry advertises the [project knowledge base](knowledge.md). The [feasibility registry](examples/feasibility/registry.md) serves a separate federation exercise.
+This optional registry provides a simple discovery route to the maintained [Formula.Agentic.Knowledge base](knowledge.md). Its entry identifies the base and points to its manifest. Open that manifest to read its home and catalog relationships.
+
+The project maintains this registry as an example of registry adoption. Listing a base helps a reader find it. The listing does not transfer governance, verify every catalog relationship, or grant permission to retrieve the base's sources. Consumers establish their own permitted scope and access policy before following a listed location. A base can still participate in FAK without appearing in this registry.
+
+The [feasibility registry](examples/feasibility/registry.md) is a separate example with synthetic federation fixtures.
