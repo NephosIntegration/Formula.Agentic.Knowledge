@@ -4,13 +4,17 @@ title: "D016 — Distinguish discovery scope from dependency resolution scope"
 description: "Separate goal-oriented discovery from targeted dependency resolution and access permissions."
 x-fak-source-id: d016-discovery-and-resolution-scope-source.3d70ac15-5fed-43f9-a01c-560018c755e2
 status: draft
+tags:
+  - federation
+  - catalog
+  - security
 ---
 
 # D016 — Distinguish discovery scope from dependency resolution scope
 
 **Status:** Founder agreed; effective upon approved merge. Resolution mechanics and context selector syntax remain open.
 
-**Related:** [D003, D005, D006](../02-discovery-and-decisions.md), [D013](d013-catalog-centered-knowledge-base.md), [D015](d015-catalog-record-roles-and-relocation.md), [MVP-02 and MVP-06](../04-mvp-requirements.md).
+**Related:** [D003, D005, D006](02-discovery-and-decisions.md), [D013](d013-catalog-centered-knowledge-base.md), [D015](d015-catalog-record-roles-and-relocation.md), [MVP-02 and MVP-06](../project/04-mvp-requirements.md).
 
 ## Context and alternatives
 

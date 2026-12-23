@@ -9,7 +9,7 @@
 | Capability | Artifact / boundary |
 |---|---|
 | Standalone base and optional home | Root [current manifest](../../knowledge.md) points to the cataloged [home](../knowledge-base-home.md) by unit identity. |
-| Metadata vocabulary | Local [vocabulary](../metadata-vocabulary.md) has its own catalog entry and documents optional project attributes. |
+| Metadata vocabulary | Local [vocabulary](../reference/metadata-vocabulary.md) has its own catalog entry and documents optional project attributes. |
 | Feedback | Manifest advertises GitHub Issues and human-readable submission guidance; the [synthetic report](../../examples/feasibility/feedback-example.md) is not cataloged or submitted. |
 | Descriptive attribution and metadata | Base and registry examples use optional descriptive fields; these do not grant permissions or attest source authorship. |
 | Managed, selected and native knowledge | Root catalog covers whole OKF documents, PEP/KNP selections and the pinned upstream OKF specification as a native locator. |

@@ -4,13 +4,17 @@ title: "D022 — Reuse OKF provenance and lifecycle; defer additional policy mac
 description: "Reuse native OKF provenance and lifecycle semantics and defer richer governance machinery."
 x-fak-source-id: d022-reuse-okf-provenance-and-lifecycle-source.51e57884-9456-4fd3-b096-019707cbf634
 status: draft
+tags:
+  - okf
+  - provenance
+  - versioning
 ---
 
 # D022 — Reuse OKF provenance and lifecycle; defer additional policy machinery
 
 **Status:** Current architectural direction under the founder's PEP guidance and delegated design authority; proposed for repository review. Upstream conformance, exact optional catalog evidence field shapes and implementation remain to be exercised.
 
-**Related:** [D007, D008](../02-discovery-and-decisions.md), [D012](d012-okf-adoption.md), [D015](d015-catalog-record-roles-and-relocation.md), [D019](d019-catalog-discovery-and-provenance-ownership.md), [D020](d020-minimal-core-and-extensible-vocabulary.md), [MVP-03, MVP-05, MVP-06 and MVP-07](../04-mvp-requirements.md).
+**Related:** [D007, D008](02-discovery-and-decisions.md), [D012](d012-okf-adoption.md), [D015](d015-catalog-record-roles-and-relocation.md), [D019](d019-catalog-discovery-and-provenance-ownership.md), [D020](d020-minimal-core-and-extensible-vocabulary.md), [MVP-03, MVP-05, MVP-06 and MVP-07](../project/04-mvp-requirements.md).
 
 ## Fit-gap review
 

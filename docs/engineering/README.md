@@ -4,11 +4,15 @@ title: "Formula.Agentic engineering conventions"
 description: "TOGAF-inspired architecture, C4 views, documentation ownership and engineering collaboration conventions."
 x-fak-source-id: engineering-conventions-source.54c706f4-9609-41ea-b4b4-39691b99a1e0
 status: draft
+tags:
+  - engineering
+  - architecture
+  - agentic-engineering
 ---
 
 # Formula.Agentic engineering conventions
 
-**Status:** Proposed until approved and merged into `main`; effective upon that maintainer-approved merge as the initial Formula.Agentic engineering conventions for this repository. Intended as ecosystem-wide guidance, with Formula.Agentic.Knowledge as the first adopter. The existing project discovery artifacts and requirements remain intact. These conventions govern developing Formula projects, not the interchange format or governance of knowledge units.
+**Scope:** Maintained engineering conventions for Formula.Agentic.Knowledge. The [knowledge authoring standard](knowledge-organization-and-authoring.md) describes how to apply this guidance to project knowledge sources, catalog entries and navigation.
 
 ## Purpose
 
@@ -16,18 +20,18 @@ Use enough architectural and documentation discipline to preserve reasoning and 
 
 ## Architectural principles
 
-The canonical explanations of PEP, PIE and knowledge-specific maxims currently live in [01-foundations.md](../01-foundations.md). The following applies them to project engineering. Statements describe our preferred practice; rationale and implications make the principles actionable.
+The canonical explanations of PEP, PIE and knowledge-specific maxims currently live in [01-foundations.md](../foundations/01-foundations.md). The following applies them to project engineering. Statements describe our preferred practice; rationale and implications make the principles actionable.
 
 | Principle | Statement | Rationale | Implications |
 |---|---|---|---|
 | PEP — Progressive Extensibility | Design for evolution; implement demonstrated needs. | Avoid expensive lock-in and speculative complexity. | Record meaningful extension seams and non-goals; defer unused infrastructure and abstractions. |
 | PIE — Intellectual Elevation | AI augments human thought and implementation rather than replacing judgment. | Goal-setting and knowledge development are human intellectual work. | Make trade-offs, uncertainty, proposed changes and validation visible for review. |
-| [PND — Necessary Determinism](../01-foundations.md#pnd--principle-of-necessary-determinism) | Enforce constraints necessary for compatibility and integrity; leave contextual meaning flexible. | Avoid needless adoption barriers. | Strict shared structure, extensible metadata, explicit uncertainty and security boundaries. |
+| [PND — Necessary Determinism](../foundations/01-foundations.md#pnd--principle-of-necessary-determinism) | Enforce constraints necessary for compatibility and integrity; leave contextual meaning flexible. | Avoid needless adoption barriers. | Strict shared structure, extensible metadata, explicit uncertainty and security boundaries. |
 | Human-first source documentation | Source and scripts must teach a human developer how to understand and maintain them. | AI-generated work must not make human maintainers dependent on an agent. | Apply [ENG-DOC-01](source-documentation.md): substantial inline comments, doc blocks, usage and maintenance explanations, and human review. |
 | Evidence and traceability | Preserve the chain from objective to requirement, decision, behavior and evidence. | Decisions and claims must remain understandable beyond a conversation. | Link stable IDs and sources; distinguish observed behavior from assumptions. |
 | Single authoritative responsibility | Each maintained documentation type has a clear purpose. | Duplicated normative content drifts. | Link to its owner instead of restating it; reconcile conflicts deliberately. |
-| [Representation Independence](../01-foundations.md#representation-independence) | Reuse standards without coupling the framework's fundamental responsibilities to their internal representations. | Reduce reinvention without surrendering architectural independence. | Preserve clear contract boundaries; reuse native tooling; defer additional adapters until justified by PEP. |
-| [KNP — Knowledge Normalization Principle](../01-foundations.md#knp--knowledge-normalization-principle) | Normalize authoritative identities and relationships; allow traceable descriptive redundancy. | Avoid competing source claims without impeding focused discovery. | Reuse stable identifiers and source mappings; do not mandate relational storage or speculative joins. |
+| [Representation Independence](../foundations/01-foundations.md#representation-independence) | Reuse standards without coupling the framework's fundamental responsibilities to their internal representations. | Reduce reinvention without surrendering architectural independence. | Preserve clear contract boundaries; reuse native tooling; defer additional adapters until justified by PEP. |
+| [KNP — Knowledge Normalization Principle](../foundations/01-foundations.md#knp--knowledge-normalization-principle) | Normalize authoritative identities and relationships; allow traceable descriptive redundancy. | Avoid competing source claims without impeding focused discovery. | Reuse stable identifiers and source mappings; do not mandate relational storage or speculative joins. |
 | Portable, readable artifacts | Prefer version-controlled, human-readable source and open conventions. | Humans and agents should both participate; projects should not depend on one host. | Markdown, DOT and Mermaid; provider-neutral rules with tooling only as justified. |
 | Deterministic verification | Automate repeatable structural and behavioral checks where practical. | Neither generated prose nor a model's confidence proves correctness. | Maintain reusable checks, disclose coverage and observed failures. |
 | Incremental change | Review small, coherent changes with explicit boundaries. | Reduces churn and helps isolate consequences. | Versioned proposals and branch review; no required ceremony for routine edits. |
@@ -73,16 +77,16 @@ See [architecture template](templates/architecture.md), [C4 context DOT](templat
 | Artifact | Authority and location |
 |---|---|
 | README | Durable project purpose, entry points and usage; root `README.md`. No chronological WIP diary. |
-| Principles / vision | Stable motivations and design values; currently `docs/01-foundations.md`. |
-| Requirements | Objectives, constraints and acceptance intent; currently `docs/04-mvp-requirements.md` for candidate MVP behavior. Future maintained behavioral requirements belong in OpenSpec. |
-| Domain vocabulary | Definitions and consistent terms; `docs/domain-vocabulary.md`. |
-| Logical data model | Entity relationships, naming and draft fields; `docs/logical-data-model.md`. |
-| Architecture | Reviewed structural and logical design; currently `docs/03-architecture.md`. Future focused views under `docs/architecture/` as needed. |
-| Decisions | Why a consequential choice was made; currently `docs/02-discovery-and-decisions.md`. Future individual ADRs under `docs/decisions/` when useful. |
+| Principles / vision | Stable motivations and design values; currently `docs/foundations/01-foundations.md`. |
+| Requirements | Objectives, constraints and acceptance intent; currently `docs/project/04-mvp-requirements.md` for candidate MVP behavior. Maintained development requirements belong in [OpenSpec](../../openspec/specs/). |
+| Domain vocabulary | Definitions and consistent terms; `docs/reference/domain-vocabulary.md`. |
+| Logical data model | Entity relationships, naming and draft fields; `docs/architecture/logical-data-model.md`. |
+| Architecture | Reviewed structural and logical design; currently `docs/architecture/03-architecture.md`. Future focused views under `docs/architecture/` as needed. |
+| Decisions | Why a consequential choice was made; currently `docs/decisions/02-discovery-and-decisions.md`. Individual maintained ADRs also live in this directory. |
 | Public FAK Specification | Each `specification/versions/<version>/` contains `SPEC.md` for normative meaning and conformance and `schemas/` for structural constraints. The stable release index provides navigation. Publish together; conflicts block release (D028). Examples and code cannot supersede either. |
 | Development specifications | Once initialized, `openspec/specs/` owns maintained behavior; `openspec/changes/` owns proposed deltas until reviewed/implemented and archived according to the adopted workflow. |
 | Research | Evidence, references, fit-gaps and recommendations under `docs/research/`; does not automatically set policy. |
-| Roadmap | Planned sequencing, deferred work and open issues; currently `docs/05-roadmap.md`. |
+| Roadmap | Planned sequencing, deferred work and open issues; currently `docs/project/05-roadmap.md`. |
 | Validation | Actual results, context/revisions, evidence and known limitations under `docs/validation/` when useful. |
 | Guides | How to use and contribute; root CONTRIBUTING or `docs/guides/` when needed. |
 

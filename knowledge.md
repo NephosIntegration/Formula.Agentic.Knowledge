@@ -25,4 +25,4 @@ x-fak-knowledge-base:
 
 # About this collection
 
-Use the [catalog](catalog/) to find project knowledge and the [project home](docs/knowledge-base-home.md) for orientation.
+Start at the [project home](docs/knowledge-base-home.md), browse the [catalog](catalog/index.md), or consult the [project metadata vocabulary](docs/reference/metadata-vocabulary.md) for local terms. Use [GitHub Issues](https://github.com/NephosIntegration/Formula.Agentic.Knowledge/issues) to report knowledge gaps or inconsistencies.

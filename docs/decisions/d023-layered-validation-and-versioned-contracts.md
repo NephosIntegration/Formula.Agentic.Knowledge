@@ -4,13 +4,17 @@ title: "D023 — Layered deterministic validation and versioned contracts"
 description: "Separate native OKF, Formula structural and referential validation with explicit contract versions."
 x-fak-source-id: d023-layered-validation-and-versioned-contracts-source.c8edda7c-4fdf-4fdc-8caf-a4e64fa08785
 status: draft
+tags:
+  - validation
+  - versioning
+  - okf
 ---
 
 # D023 — Layered deterministic validation and versioned contracts
 
 **Status:** Current architecture direction under the founder's delegated design authority; proposed for repository review. No validator, schema, runtime or tooling dependency is implemented by this decision.
 
-**Related:** [D008, D009](../02-discovery-and-decisions.md), [D012](d012-okf-adoption.md), [D014](d014-document-owned-identity.md), [D015](d015-catalog-record-roles-and-relocation.md), [D016](d016-discovery-and-resolution-scope.md), [D020](d020-minimal-core-and-extensible-vocabulary.md), [D021](d021-minimal-manifest-and-registry-contracts.md), [D022](d022-reuse-okf-provenance-and-lifecycle.md), [MVP-03 and MVP-07](../04-mvp-requirements.md).
+**Related:** [D008, D009](02-discovery-and-decisions.md), [D012](d012-okf-adoption.md), [D014](d014-document-owned-identity.md), [D015](d015-catalog-record-roles-and-relocation.md), [D016](d016-discovery-and-resolution-scope.md), [D020](d020-minimal-core-and-extensible-vocabulary.md), [D021](d021-minimal-manifest-and-registry-contracts.md), [D022](d022-reuse-okf-provenance-and-lifecycle.md), [MVP-03 and MVP-07](../project/04-mvp-requirements.md).
 
 ## Context and alternatives
 

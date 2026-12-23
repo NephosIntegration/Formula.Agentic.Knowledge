@@ -4,13 +4,17 @@ title: "D017 — Source locators and registry-free reference resolution"
 description: "Use native source locators and optional direct base locations without requiring a registry."
 x-fak-source-id: d017-source-locators-and-registry-free-resolution-source.0bfe22d6-a3de-4216-ad9f-3a7467eb0b63
 status: draft
+tags:
+  - federation
+  - catalog
+  - okf
 ---
 
 # D017 — Source locators and registry-free reference resolution
 
 **Status:** Founder agreed to optional direct locations and local/external source locator distinction; effective upon approved merge. Founder-required security boundary recorded in D026; local anchors and resolution policy established for specification. D027 adopts nested source/target shapes. Supported locator forms and enforcement mechanisms remain design questions.
 
-**Related:** [D009](../02-discovery-and-decisions.md), [D013](d013-catalog-centered-knowledge-base.md), [D014](d014-document-owned-identity.md), [D015](d015-catalog-record-roles-and-relocation.md), [D016](d016-discovery-and-resolution-scope.md), [MVP-01, MVP-02, MVP-04, MVP-07](../04-mvp-requirements.md).
+**Related:** [D009](02-discovery-and-decisions.md), [D013](d013-catalog-centered-knowledge-base.md), [D014](d014-document-owned-identity.md), [D015](d015-catalog-record-roles-and-relocation.md), [D016](d016-discovery-and-resolution-scope.md), [MVP-01, MVP-02, MVP-04, MVP-07](../project/04-mvp-requirements.md).
 
 ## Context and alternatives
 

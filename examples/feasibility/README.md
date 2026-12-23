@@ -8,15 +8,15 @@ These are design experiments, not supported framework tooling or published schem
 - [feedback-example.md](feedback-example.md): synthetic unreviewed report, not submitted or cataloged.
 - `check-pilot.py`: exercises the local fixture contracts and temporary relocation cases.
 
-The [FAK conformance examples](../conformance/0.1.0-draft.1/README.md) are maintained separately. The feasibility scripts here demonstrate historical and working local cases, including flat catalog enumeration and UUID-shaped test values. They do not exercise all allowed identifiers or filesystem shapes in the draft specification.
+The [FAK conformance examples](../conformance/0.1.0-draft.1/README.md) are maintained separately. The feasibility scripts here demonstrate historical and working local cases, including recursive enumeration of our local catalog and UUID-shaped test values. They do not exercise all allowed identifiers or filesystem shapes in the draft specification.
 
-The project inventory treats `docs/` and each specification version directory as independent OKF bundles. It checks the release index as a standalone managed document. The catalog exercise verifies release designation, version-series relationships and distinct whole and selected units that share the managed-source identity on `specification/versions/0.1.0-draft.1/SPEC.md`. The heading checks are local fixture assertions. They do not impose a FAK selector grammar.
+The project inventory checks the source documentation, catalog navigation and each specification version within their independent OKF bundles. It checks the release index as a standalone managed document. The catalog exercise verifies release designation, version-series relationships and distinct whole and selected units that share the managed-source identity on `specification/versions/0.1.0-draft.1/SPEC.md`. The heading checks are local fixture assertions. They do not impose a FAK selector grammar.
 
 ## Reading the examples
 
-Start at the manifest’s `catalog` location. The [project PEP entry](../../catalog/progressive-extensibility-principle.f4d3ca45-9c31-4669-a61e-966514b06856.md) adds collection guidance after the frontmatter. Compare its unit UUID with the [synthetic redirect](catalog-only/catalog/progressive-extensibility-principle.f4d3ca45-9c31-4669-a61e-966514b06856.md) and its managed source ID with the [foundations document](../../docs/01-foundations.md). The [unmanaged example](catalog-only/catalog/prov-derivation-and-revision.933ec864-4ff0-41b2-90c1-cad0b2141b68.md) needs only a locator and its optional selection in addition to the source type.
+Start at the manifest’s `catalog` location. The [project PEP entry](../../catalog/foundations/progressive-extensibility-principle.f4d3ca45-9c31-4669-a61e-966514b06856.md) adds collection guidance after the frontmatter. Compare its unit UUID with the [synthetic redirect](catalog-only/catalog/progressive-extensibility-principle.f4d3ca45-9c31-4669-a61e-966514b06856.md) and its managed source ID with the [foundations document](../../docs/foundations/01-foundations.md). The [unmanaged example](catalog-only/catalog/prov-derivation-and-revision.933ec864-4ff0-41b2-90c1-cad0b2141b68.md) needs only a locator and its optional selection in addition to the source type.
 
-Both scripts use [catalog_fixture.py](catalog_fixture.py) to combine native OKF discovery labels with nested FAK fields for manifests, registries and entries. The project check reads the known flat catalog and reconciles sources and navigation. The federation check rewrites disposable copies only. Keep the scratch writer aligned with the [logical mapping](../../docs/logical-data-model.md#catalog-entry) when fixture fields change. The pilots assume these exact Markdown files and ordinary PyYAML inputs. They establish no general file discovery policy or full YAML 1.2 conformance. Their UUID-only checks exercise the current fixtures. D014’s scheme-neutral comparison and address escaping still need broader conformance examples.
+Both scripts use [catalog_fixture.py](catalog_fixture.py) to combine native OKF discovery labels with nested FAK fields for manifests, registries and entries. The project check starts at the manifest and reconciles marked entries, sources and navigation under the known recursive catalog. The federation check rewrites disposable copies only. Keep the scratch writer aligned with the [logical mapping](../../docs/architecture/logical-data-model.md#catalog-entry) when fixture fields change. The pilots assume these exact Markdown files and ordinary PyYAML inputs. They establish no general file discovery policy or full YAML 1.2 conformance. Their UUID-only checks exercise the current fixtures. The [draft conformance examples](../conformance/0.1.0-draft.1/README.md) cover additional scheme-neutral identity and escaping cases. The fixture scripts do not implement or execute those behaviors.
 
 ## Reproduce
 
@@ -27,9 +27,11 @@ python -B examples/feasibility/check-project-knowledge.py
 python -B examples/feasibility/check-pilot.py
 ```
 
-The federation script copies its inputs to a temporary directory before changing anything, verifies the expected resolution and failure cases, and deletes the temporary copy on exit. It does not access the network. Python and PyYAML are experiment dependencies, not production technology commitments. Run without Python's optimization flag so that assertions remain active.
+The federation script copies its inputs to a temporary directory before changing anything, verifies the expected resolution and failure cases, and deletes the temporary copy on exit. It does not access the network. Python and PyYAML are experiment dependencies, not production technology commitments. Run without Python's optimization flag so that assertions remain active. On Windows, if the sandbox's temporary directory makes the fixture copy exceed the usable path length, point the check's TEMP and TMP environment variables at a shorter writable directory for that run.
 
 ## Markdown manifest and registry check
+
+These results record the earlier Markdown conversion and its assessment scopes.
 
 The working examples now use OKF Markdown for both manifests and both registries. The project check resolves the one entry in the root registry to the actual project manifest. The federation exercise uses its own two-base registry and still covers both direct and registry-assisted resolution. All 27 federation checks passed.
 

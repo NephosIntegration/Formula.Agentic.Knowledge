@@ -4,6 +4,10 @@ title: "D029 — Technology-independent contracts and reference tooling boundari
 description: "Separate the standard from its optional tooling, with TypeScript as the initial reference implementation."
 x-fak-source-id: d029-reference-tooling-and-repository-boundaries-source.bc4505c1-5d0f-4440-b419-086c81da5835
 status: draft
+tags:
+  - engineering
+  - extensibility
+  - validation
 ---
 
 # D029 — Technology-independent contracts and reference tooling boundaries

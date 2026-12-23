@@ -4,13 +4,17 @@ title: "D024 — Human-first source documentation and maintainability"
 description: "Require human-first code, script and schema documentation and maintainability review."
 x-fak-source-id: d024-human-first-source-documentation-source.e2657f42-31a7-432c-b0d9-244da24c086d
 status: draft
+tags:
+  - engineering
+  - agentic-engineering
+  - validation
 ---
 
 # D024 — Human-first source documentation and maintainability
 
 **Status:** Explicit founder requirement; effective upon approved merge as engineering standard ENG-DOC-01.
 
-**Related:** [PIE and PEP](../01-foundations.md), [engineering conventions](../engineering/README.md), [ENG-DOC-01](../engineering/source-documentation.md).
+**Related:** [PIE and PEP](../foundations/01-foundations.md), [engineering conventions](../engineering/README.md), [ENG-DOC-01](../engineering/source-documentation.md).
 
 The founder emphasized that AI-assisted implementation must not leave human maintainers dependent on their AI partner to understand what was built. Even experienced developers may not know a generated language, library or technique. Detailed inline explanation, documentation blocks, practical instruction and teaching-oriented comments are central to the way Formula.Agentic projects are developed, not optional niceties.
 

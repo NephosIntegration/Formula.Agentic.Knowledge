@@ -21,3 +21,7 @@ x-fak-registry:
   attributes:
     purpose: feasibility
 ---
+
+# Feasibility bases
+
+This registry connects the [project knowledge base](../../knowledge.md) and the [Reference Library](catalog-only/knowledge.md) for the local federation exercise.

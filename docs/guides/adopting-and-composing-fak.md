@@ -4,6 +4,10 @@ title: Adopting and composing FAK
 description: Practical adoption patterns for standalone bases, communities and federated knowledge.
 x-fak-source-id: adopting-and-composing-fak-source.e9ab7f6c-ddff-41b2-bb93-fd40b38d606d
 status: draft
+tags:
+  - engineering
+  - federation
+  - governance
 ---
 
 # Adopting and composing FAK
@@ -25,9 +29,9 @@ FAK gives independently maintained collections a common way to identify, describ
 | Consumer policies | Establish permitted scope independently, select relevant bases, and resolve references and sources within that scope. Check authorization before each retrieval hop and retain available provenance. |
 | Optional tooling | Use validation or integration tooling as useful for your objectives. Automated checks can assess structural and relationship rules within scope. People and agents still assess relevance, meaning and evidence. |
 
-See the [logical data model](../logical-data-model.md) for the draft artifacts and relationships, and the [architecture](../03-architecture.md) for discovery, resolution and policy boundaries.
+See the [logical data model](../architecture/logical-data-model.md) for the draft artifacts and relationships, and the [architecture](../architecture/03-architecture.md) for discovery, resolution and policy boundaries.
 
-The project’s [Versioned Knowledge Publication Pattern](../metadata-vocabulary.md#versioned-knowledge-publication-pattern) is another example of composition. A stable index can point to the current revision while each historical revision remains independently retrievable.
+The project’s [Versioned Knowledge Publication Pattern](../reference/metadata-vocabulary.md#versioned-knowledge-publication-pattern) is another example of composition. A stable index can point to the current revision while each historical revision remains independently retrievable.
 
 ## Six ways to compose a knowledge environment
 
@@ -37,7 +41,7 @@ A maintenance team creates a manifest and a catalog of procedures and useful pas
 
 ### 2. Describe local metadata conventions
 
-The team adds a local vocabulary explaining how it describes maturity, audience and available evidence. A reader can tell whether “reviewed” means a peer read a procedure or a team tested it in the field. The base and its tooling decide how to use those terms. Other bases need no corresponding fields, and labels alone confer no trust or authority. See the [project metadata vocabulary](../metadata-vocabulary.md) for a working example and [D020](../decisions/d020-minimal-core-and-extensible-vocabulary.md) for the extension boundary.
+The team adds a local vocabulary explaining how it describes maturity, audience and available evidence. A reader can tell whether “reviewed” means a peer read a procedure or a team tested it in the field. The base and its tooling decide how to use those terms. Other bases need no corresponding fields, and labels alone confer no trust or authority. See the [project metadata vocabulary](../reference/metadata-vocabulary.md) for a working example and [D020](../decisions/d020-minimal-core-and-extensible-vocabulary.md) for the extension boundary.
 
 ### 3. Share vocabulary across a community
 

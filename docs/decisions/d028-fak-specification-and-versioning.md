@@ -4,6 +4,10 @@ title: "D028 — FAK naming, public specification and versioning"
 description: "Establish the public FAK contract, extension namespace and lightweight versioned release practices."
 x-fak-source-id: d028-fak-specification-and-versioning-source.f25a67a4-a66f-4b9d-be75-13346c330a77
 status: draft
+tags:
+  - versioning
+  - okf
+  - architecture
 ---
 
 # D028 — FAK naming, public specification and versioning
@@ -24,7 +28,7 @@ The first stable specification will be `1.0.0` once its compatibility commitment
 
 Use Git history, versioned release tags and GitHub Releases for immutable snapshots of prose and schemas together; do not move published tags or silently rewrite released assets. Use a changelog for substantive revisions, not the root README. GitHub Issues advertise feedback; OpenSpec tracks proposed changes. No standards board, website, certification or parallel-version support is required.
 
-Use the project's [Versioned Knowledge Publication Pattern](../metadata-vocabulary.md#versioned-knowledge-publication-pattern) for catalog discovery. The release index owns the mutable current designation. Each independently published revision owns a distinct managed source and independently identified units, with an optional link to a published predecessor. Existing identities survive changes to their locators. Publishing a successor does not rewrite historical artifacts or turn a predecessor into a redirect or deprecated source. This publication organization is project policy under KNP and PEP. It adds no universal contract fields or publication machinery.
+Use the project's [Versioned Knowledge Publication Pattern](../reference/metadata-vocabulary.md#versioned-knowledge-publication-pattern) for catalog discovery. The release index owns the mutable current designation. Each independently published revision owns a distinct managed source and independently identified units, with an optional link to a published predecessor. Existing identities survive changes to their locators. Publishing a successor does not rewrite historical artifacts or turn a predecessor into a redirect or deprecated source. This publication organization is project policy under KNP and PEP. It adds no universal contract fields or publication machinery.
 
 ## Standards selection for first-change exploration
 

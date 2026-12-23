@@ -4,6 +4,8 @@
 **Date:** YYYY-MM-DD  
 **Related:** [requirement IDs, architecture, research, related decisions]
 
+Use the [knowledge authoring standard](../knowledge-organization-and-authoring.md) when adopting this document into the project catalog.
+
 ## Context and drivers
 
 What problem or architectural force requires a decision? Include constraints, evidence, assumptions and why now.

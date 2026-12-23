@@ -4,11 +4,15 @@ title: Architectural scenario exercises
 description: Worked exercises for evaluating FAK principles, trade-offs and interoperability.
 x-fak-source-id: architectural-scenario-exercises-source.c00ace3e-392a-4b73-86d8-f9836fa5c77e
 status: draft
+tags:
+  - architecture
+  - validation
+  - architectural-principles
 ---
 
 # Architectural scenario exercises
 
-These worked design exercises apply the [scenario-driven architectural validation method](../01-foundations.md#scenario-driven-architectural-validation). Each starts with a practical tension, compares choices, and identifies evidence worth gathering. The [candidate MVP Gherkin scenarios](../04-mvp-requirements.md) separately describe expected observable behavior. Future specification conformance tests will check applicable requirements, and executable software or behavioral evaluations will supply evidence about particular implementations or agents.
+These worked design exercises apply the [scenario-driven architectural validation method](../foundations/01-foundations.md#scenario-driven-architectural-validation). Each starts with a practical tension, compares choices, and identifies evidence worth gathering. The [candidate MVP Gherkin scenarios](../project/04-mvp-requirements.md) separately describe expected observable behavior. Future specification conformance tests will check applicable requirements, and executable software or behavioral evaluations will supply evidence about particular implementations or agents.
 
 ## A. Standalone base and sophisticated federation
 
@@ -28,7 +32,7 @@ These worked design exercises apply the [scenario-driven architectural validatio
 
 ## C. Metadata vocabulary and community governance
 
-- **Scenario and tension.** Two laboratories want the same meaning for “reviewed.” A third base uses different terms, and a fourth carries no vocabulary. A registry wants to list only bases following its community convention. PND, PEP and [Descriptive Metadata, Contextual Interpretation](../01-foundations.md) ask where interoperability needs shared meaning and where a community rule should stop.
+- **Scenario and tension.** Two laboratories want the same meaning for “reviewed.” A third base uses different terms, and a fourth carries no vocabulary. A registry wants to list only bases following its community convention. PND, PEP and [Descriptive Metadata, Contextual Interpretation](../foundations/01-foundations.md) ask where interoperability needs shared meaning and where a community rule should stop.
 - **Alternatives.** Put one classification vocabulary in the core, let each base define terms without sharing them, or allow bases to advertise shared meanings and registries to choose local admission criteria.
 - **Invariant and variation.** The FAK core and relationship rules hold for each base. Bases can use a shared vocabulary, use another or omit it. A registry can apply a local criterion while authorization stays independently governed.
 - **Conclusion.** The same vocabulary can be referenced by both laboratories through their catalogs. Bases outside the registry retain their ability to participate. See [D020](../decisions/d020-minimal-core-and-extensible-vocabulary.md) and [D021](../decisions/d021-minimal-manifest-and-registry-contracts.md).

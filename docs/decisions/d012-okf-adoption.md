@@ -4,13 +4,17 @@ title: "D012 — Adopt Open Knowledge Format as the initial internal knowledge r
 description: "Adopt OKF for internal knowledge representations without equating it with the Formula framework."
 x-fak-source-id: d012-okf-adoption-source.1cad9af0-976c-4487-b72b-31454d0a9cc5
 status: draft
+tags:
+  - okf
+  - architecture
+  - extensibility
 ---
 
 # D012 — Adopt Open Knowledge Format as the initial internal knowledge representation
 
 **Status:** Agreed architectural direction; proposed for repository review. Effective as an adopted decision when approved and merged.
 
-**Related:** [D001, D003–D011](../02-discovery-and-decisions.md), [conceptual architecture](../03-architecture.md), [MVP requirements](../04-mvp-requirements.md), [roadmap and open decisions](../05-roadmap.md).
+**Related:** [D001, D003–D011](02-discovery-and-decisions.md), [conceptual architecture](../architecture/03-architecture.md), [MVP requirements](../project/04-mvp-requirements.md), [roadmap and open decisions](../project/05-roadmap.md).
 
 ## Context and drivers
 
@@ -18,7 +22,7 @@ Independent discovery established a domain-neutral, service-optional knowledge f
 
 The founder confirmed that Formula.Agentic.Knowledge should adopt OKF for internally authored or ingested knowledge, while keeping the catalog capable of referencing external canonical knowledge that does not conform to OKF. The founder also agreed to dogfood OKF for suitable knowledge-bearing project documents.
 
-PEP favors reusing an appropriate existing standard instead of creating an unnecessarily competing representation. PIE favors human-readable knowledge, deliberate selection and transparent intent. [Representation Independence](../01-foundations.md#representation-independence), endorsed by the founder after the dogfooding exercises, reinforces this decision: reuse OKF while keeping Formula's logical responsibilities distinct from the representation, without introducing speculative adapters.
+PEP favors reusing an appropriate existing standard instead of creating an unnecessarily competing representation. PIE favors human-readable knowledge, deliberate selection and transparent intent. [Representation Independence](../foundations/01-foundations.md#representation-independence), endorsed by the founder after the dogfooding exercises, reinforces this decision: reuse OKF while keeping Formula's logical responsibilities distinct from the representation, without introducing speculative adapters.
 
 ## Alternatives
 
