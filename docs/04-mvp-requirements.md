@@ -346,6 +346,17 @@ Scenario: Retain membership in the former base after canonical relocation
   And the former qualified address resolves to the same immutable unit identity
   And no separate redirect or competing canonical record is required in the former base
 
+Scenario Outline: Detect a target unit mismatch before retrieval
+  Given a <role> entry has a valid target address naming a different unit identity from the entry
+  When local identity continuity is assessed
+  Then the assessor reports a continuity violation from the entry alone
+  And no destination retrieval is required to establish the violation
+
+  Examples:
+    | role      |
+    | reference |
+    | redirect  |
+
 Scenario: Reject a mismatched reference chain
   Given a reference or redirect resolves to a different unit identity
   When applicable validation or consumption attempts resolution
@@ -390,6 +401,13 @@ Scenario: Consume an unit with a source-specific selector
   Then it identifies the intended portion and its necessary accessible context
   And retains the canonical source and available revision evidence
   And does not require a universal selector language
+
+Scenario: Interpret a source locator through an independently configured capability
+  Given an entry’s guidance and descriptive attributes suggest an interpretation under its advertised vocabulary
+  When a consumer considers a proprietary source locator
+  Then it uses only an independently configured capability for the interpretation
+  And retrieval still requires independently established authorization
+  And if the interpretation cannot be established it reports the limitation without attempting retrieval
 
 Scenario: Report an unverified selector
   Given a source selector is ambiguous, stale or unsupported by the consumer
@@ -630,12 +648,32 @@ Scenario: Declare the initial FAK draft version
   Then it declares 0.1.0-draft.1 with major, minor, patch and prerelease components
   And the governed records inherit the version from their declaring document
 
+Scenario Outline: Reject an invalid contract version declaration locally
+  Given a declaring document has <defect>
+  When the declaration is assessed before schema selection
+  Then a local conformance violation is reported
+  And the declaration is not treated as an unsupported version
+
+  Examples:
+    | defect                                        |
+    | no contract_version field                     |
+    | a contract_version value that is not a string |
+    | a contract_version string that is not SemVer  |
+
 Scenario: Report an unsupported draft revision
   Given an implementation supports only 0.1.0-draft.1
   And a declaring document specifies 0.1.0-draft.2
   When contract-dependent conformance is assessed
   Then the unsupported revision is disclosed
   And checks that depend on that revision remain unverified
+
+Scenario: Disclose a well-formed but unsupported version
+  Given a declaring document supplies the well-formed version 0.2.0
+  And the assessor does not support that version
+  When version applicability is assessed
+  Then the version is reported as unsupported
+  And version-dependent checks remain unverified
+  And no current-version schema failure is reported as a malformed declaration
 
 Scenario: Report an unsupported contract version
   Given a manifest or registry declares a Formula contract version not supported by the validator

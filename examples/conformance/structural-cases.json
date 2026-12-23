@@ -384,5 +384,64 @@
       ]
     },
     "reason": "The shape passes. Scoped duplicate-base assessment fails."
+  },
+  {
+    "id": "missing-contract-version",
+    "schema": "manifest",
+    "valid": false,
+    "record": {
+      "id": "Ops.base-01",
+      "title": "Operations",
+      "description": "Portable operating notes.",
+      "catalog": "catalog/"
+    },
+    "reason": "The version declaration is required."
+  },
+  {
+    "id": "malformed-contract-version",
+    "schema": "registry",
+    "valid": false,
+    "record": {
+      "contract_version": "0.1",
+      "id": "Team.Registry-1",
+      "title": "Local federation",
+      "bases": [
+        {
+          "id": "Ops.base-01",
+          "title": "Operations",
+          "description": "Portable operating notes.",
+          "location": "../base/knowledge.md"
+        }
+      ]
+    },
+    "reason": "The declaration is malformed SemVer. See the prose for the pre-schema distinction."
+  },
+  {
+    "id": "non-string-contract-version",
+    "schema": "manifest",
+    "valid": false,
+    "record": {
+      "contract_version": 0.1,
+      "id": "Ops.base-01",
+      "title": "Operations",
+      "description": "Portable operating notes.",
+      "catalog": "catalog/"
+    },
+    "reason": "The version must be a SemVer string."
+  },
+  {
+    "id": "local-target-unit-mismatch-shape-only",
+    "schema": "catalog-entry",
+    "valid": true,
+    "record": {
+      "id": "Manual.ops/item#7%2F",
+      "type": "reference",
+      "title": "Operating manual",
+      "description": "Operating limits for one installation.",
+      "target": {
+        "address": "base.Ops.base-01/unit.Terms.community.v1"
+      }
+    },
+    "reason": "The lexical shape passes. A continuity check against the entry identity fails locally without retrieving the destination."
   }
 ]

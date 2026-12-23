@@ -2,7 +2,8 @@
  * Exercises the FAK draft's synthetic examples using preinstalled AJV and YAML.
  *
  * Run from any directory with: node check-examples.cjs <tool-directory>
- * Supply an absolute directory containing node_modules/ajv and node_modules/yaml.
+ * Supply the dedicated tool directory described in specification/VERIFICATION.md.
+ * It contains pinned AJV and YAML packages installed outside this repository.
  * The script loads local schemas and known fixtures. Failure throws and exits
  * nonzero. It makes no network requests and never modifies knowledge. Its
  * parser probes inspect specific fixtures. They are not a FAK parsing or
@@ -58,7 +59,7 @@ function checkSchemaExamples() {
       'fixture/peer/catalog/manual.md', 'fixture/peer/catalog/former-terms.md']
       .map((file) => 'examples/conformance/' + file)],
     ['managed-source', 'x-fak-source-id', ['examples/conformance/fixture/base/docs/manual%20notes.md',
-      'examples/conformance/fixture/base/docs/terms.md']],
+      'examples/conformance/fixture/base/docs/terms.md', 'specification/SPEC.md']],
   ];
   let checked = 0;
   for (const [schema, extension, files] of projections) {

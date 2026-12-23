@@ -57,6 +57,11 @@ An assessment SHALL use YAML 1.2 Core Schema and safely establish finite, acycli
 
 A base manifest or registry SHALL declare its FAK contract version. Catalog entries and registry descriptors SHALL inherit the version of their declaring document. The initial draft SHALL be named `0.1.0-draft.1`. (D023, D028 and MVP-07)
 
+#### Scenario: Locally invalid version declaration
+
+- **WHEN** the manifest or registry lacks contract_version or supplies a value that is not a well-formed Semantic Versioning string
+- **THEN** declaration conformance fails before version-specific schema selection
+
 #### Scenario: Independent version declarations
 
 - **WHEN** a selected registry and a base manifest use different supported versions

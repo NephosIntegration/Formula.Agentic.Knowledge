@@ -418,7 +418,7 @@ def main():
             target = root / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(repo / relative, target)
-        for relative in ("catalog", "docs", "examples/feasibility/catalog-only"):
+        for relative in ("catalog", "docs", "specification", "examples/feasibility/catalog-only"):
             shutil.copytree(repo / relative, root / relative)
         target = root / "examples/feasibility/registry.md"
         shutil.copy2(repo / "examples/feasibility/registry.md", target)

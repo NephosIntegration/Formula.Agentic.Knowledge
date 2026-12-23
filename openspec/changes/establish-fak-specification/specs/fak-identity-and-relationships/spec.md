@@ -61,6 +61,11 @@ Assessors SHALL report duplicate unit identities within a base across all roles,
 
 A canonical entry SHALL designate a source. A reference SHALL represent intentional membership and a redirect SHALL preserve a relocated address without membership. Both SHALL designate a target and preserve the same unit identity through every verified hop. (D015, D017, D027 and MVP-04, MVP-05, MVP-07)
 
+#### Scenario: Detect a target unit mismatch before retrieval
+
+- **WHEN** a reference or redirect has a valid target address whose decoded unit identity differs from the entry's identity
+- **THEN** the assessor reports a local continuity violation without requiring destination retrieval
+
 #### Scenario: Move a unit across bases
 
 - **WHEN** an authorized redirect leads to a new base and a target entry with the original opaque identity

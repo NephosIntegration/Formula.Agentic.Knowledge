@@ -45,16 +45,22 @@ def check_project(root):
     manifest = read_document(manifest_path, "x-fak-knowledge-base")
     catalog = root / manifest["catalog"]
     concepts = {}
-    for path in (root / "docs").rglob("*.md"):
-        metadata = read_concept(path)
-        if metadata and metadata.get("type"):
-            concepts[path.resolve()] = metadata
+    # The repository adopts concepts from two independent OKF scopes. Keep
+    # their roots explicit so the repository itself is never treated as one
+    # bundle and only their native indexes govern their navigation.
+    bundle_roots = (root / "docs", root / "specification")
+    for bundle_root in bundle_roots:
+        for path in bundle_root.rglob("*.md"):
+            metadata = read_concept(path)
+            if metadata and metadata.get("type"):
+                concepts[path.resolve()] = metadata
 
     seen_ids = set()
     seen_sources = Counter()
     source_uuids = {}
     entries_by_id = {}
     unmanaged_count = 0
+    specification_entries = []
     # Each OKF source owns one UUID. A source path is not its identity;
     # record this mapping only for this bounded, local project inventory.
     for path, metadata in concepts.items():
@@ -62,7 +68,8 @@ def check_project(root):
         require(source_uuid not in source_uuids, f"{path.name}: duplicate managed source UUID")
         source_uuids[source_uuid] = path
 
-    # Both pilots use known flat fixtures only. Discovery policy remains open.
+    # These pilots exercise known flat fixtures. They do not test the full
+    # recursive discovery contract or opaque identifier comparison.
     for file in sorted(catalog.glob("*.md")):
         record = read_entry(file)
         require(record["type"] == "canonical", f"{file.name}: expected project canonical entry")
@@ -91,6 +98,8 @@ def check_project(root):
         require(source_uuids.get(source_uuid) == source, f"{file.name}: source UUID mismatch")
         metadata = concepts[source]
         seen_sources[source] += 1
+        if source == root / "specification" / "SPEC.md":
+            specification_entries.append(record)
         # Project-local convention: whole-source discovery fields are literal
         # projections. Selected entries intentionally use their own summaries.
         # This is not a general equality rule for catalog titles/descriptions.
@@ -104,6 +113,8 @@ def check_project(root):
     require(set(seen_sources) == set(concepts), "catalog and embedded source sets differ")
     require(not (seen_ids & set(source_uuids)), "pilot unit/source UUIDs must be independent")
     require(any(count > 1 for count in seen_sources.values()), "missing shared-source example")
+
+    check_specification_units(root / "specification" / "SPEC.md", specification_entries)
 
     # The populated project fixture intentionally exercises optional fields.
     # Resolve advertised unit IDs through the existing catalog rather than
@@ -150,14 +161,47 @@ def check_project(root):
         lines = index.read_text(encoding="utf-8").splitlines()
         wanted = f"* [{metadata['title']}]({source.name}) - {metadata['description']}"
         require(lines.count(wanted) == 1, f"{source.relative_to(root)}: missing or duplicate index entry")
-    # Check that the root index links each adopted child directory once.
-    root_index = (root / "docs/index.md").read_text(encoding="utf-8")
-    for directory in {source.parent for source in concepts if source.parent != root / "docs"}:
-        relative = directory.relative_to(root / "docs").as_posix() + "/"
-        require(len(re.findall(r"\]\(" + re.escape(relative) + r"\)", root_index)) == 1,
-                f"root index: missing or duplicate directory {relative}")
+    # Check child directory navigation only from its own bundle root. A
+    # specification-bundle directory is not a child of the docs bundle.
+    for bundle_root in bundle_roots:
+        root_index = (bundle_root / "index.md").read_text(encoding="utf-8")
+        children = {source.parent for source in concepts
+                    if source.is_relative_to(bundle_root) and source.parent != bundle_root}
+        for directory in children:
+            relative = directory.relative_to(bundle_root).as_posix() + "/"
+            require(len(re.findall(r"\]\(" + re.escape(relative) + r"\)", root_index)) == 1,
+                    f"{bundle_root.name} index: missing or duplicate directory {relative}")
     print(f"PASS {len(concepts)} embedded sources, {len(seen_ids)} distinct unit UUIDs, "
           f"{len(source_uuids)} source UUIDs, {unmanaged_count} unmanaged entries, shared source and matching native indexes")
+
+
+def check_specification_units(source, records):
+    """Verify the adopted whole specification and its heading-based selections.
+
+    The project catalog uses a small, explicit Heading convention for this
+    source. Check headings in the known Markdown file and distinct discovery
+    summaries. FAK itself does not require a heading selector or interpreter.
+    """
+    text = source.read_text(encoding="utf-8")
+    headings = set(re.findall(r"^## (.+)$", text, re.MULTILINE))
+    whole = [record for record in records if "selection" not in record["source"]]
+    selected = [record for record in records if "selection" in record["source"]]
+    require(len(whole) == 1 and len(selected) >= 2,
+            "specification needs one whole unit and several selected units")
+    selections = set()
+    descriptions = {whole[0]["description"]}
+    for record in selected:
+        selection = record["source"]["selection"]
+        # partition keeps the prefix and returns the literal heading after it.
+        prefix, separator, heading = selection.partition(": ")
+        require(prefix == "Heading" and separator and heading in headings,
+                f"{record['id']}: missing specification heading")
+        require(heading not in selections, f"{record['id']}: duplicate selected heading")
+        require(record["description"] not in descriptions,
+                f"{record['id']}: expected distinct collection discovery description")
+        selections.add(heading)
+        descriptions.add(record["description"])
+    print(f"PASS specification source shared by one whole unit and {len(selected)} selected units")
 
 
 if __name__ == "__main__":

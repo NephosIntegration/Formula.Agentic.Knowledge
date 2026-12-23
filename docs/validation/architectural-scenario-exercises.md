@@ -50,6 +50,14 @@ These worked design exercises apply the [scenario-driven architectural validatio
 - **Conclusion.** Compare observable results for supported shared behavior. A reader can leave an unfamiliar attribute uninterpreted without discarding the unit. See [D020](../decisions/d020-minimal-core-and-extensible-vocabulary.md), [D023](../decisions/d023-layered-validation-and-versioned-contracts.md) and [D026](../decisions/d026-consumer-security-and-provenance.md).
 - **Evidence and limit.** Give both consumers a valid reference and a wrong-target case. Check equality and resolution results at the same authorized scope. Review separately whether each summary stays relevant and communicates unknowns. A passing pair of cases does not establish parity across every provider, feature or agent response.
 
+## F. Interpreting a proprietary document locator
+
+- **Scenario and tension.** A maintenance catalog refers to `DMS:Manual-7021` in a proprietary document management system. Its collection guidance describes the locator, and its existing descriptive attributes are explained by an advertised vocabulary. Some consumers have a separately configured document-system connector and others do not. PND and Representation Independence ask whether these participants need a universal locator classification to share the catalog.
+- **Alternatives.** Require a FAK provider type, guess from the spelling alone, or use the existing guidance as context and let an independently configured capability determine whether it can interpret the locator.
+- **Invariant and variation.** The source locator and unit identity keep their existing meanings. Consumers may interpret the locator differently only insofar as their configured capabilities can establish the intended source. If the hints conflict or the capability is absent, source verification remains unverified. Authorization is checked independently before every retrieval hop.
+- **Conclusion.** Existing guidance is sufficient to communicate intended interpretation. It cannot install a connector, grant access or require a new field. See [D017](../decisions/d017-source-locators-and-registry-free-resolution.md), [D020](../decisions/d020-minimal-core-and-extensible-vocabulary.md) and [D026](../decisions/d026-consumer-security-and-provenance.md).
+- **Evidence and limit.** Review synthetic cases with a configured permitted capability, a denied route and no supported interpretation. Compare independently established findings and expected no-fetch behavior. This exercise does not demonstrate a connector or access to a real proprietary system.
+
 ## Scenario evaluation summary
 
 | Exercise | Principles exercised | Required invariants | Permitted variation | Potential evidence |
@@ -59,5 +67,6 @@ These worked design exercises apply the [scenario-driven architectural validatio
 | C. Shared vocabulary | PND, PEP, Descriptive Metadata, Contextual Interpretation | Shared core and locally scoped admission | Vocabulary, conventions and enforcement tooling | Independent base and registry admission assessments |
 | D. Manifest claims | PND, PEP, Representation Independence | Declared version and applicable structural and relationship checks | Informative prose and optional relationships | Paired manifest assessments with the same prose |
 | E. Independent implementations | PND, Representation Independence | Supported shared semantics, authorization and provenance | Metadata, sources, tooling and optional behavior | Cross-implementation checks and human review of summaries |
+| F. Proprietary locator interpretation | PND, Representation Independence | Independently configured interpretation and authorization | Provider capabilities and descriptive guidance | Permitted, denied and unsupported cases with synthetic locators |
 
 Suggested evidence remains prospective unless linked to recorded observations. These exercises can expose weaknesses and guide acceptance coverage. Each conclusion is bounded by its scenario and evidence.

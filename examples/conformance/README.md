@@ -17,7 +17,21 @@ These examples accompany [FAK 0.1.0-draft.1](../../specification/SPEC.md). They 
 | Peer reference and targeted scope | Select only the partner base for discovery, independently authorize the operations dependency and support targeted resolution. | The reference follows the relevant manual dependency while the operations base and its unrelated entries stay outside ordinary discovery. A denied dependency is not fetched. |
 | Retained route and relocation | Inspect the partner catalog and resolve its former-terms redirect through an authorized base. | The redirect participates in integrity and route resolution. It is absent from current membership. Terms identity `community.v1` survives the move. |
 | Advertised vocabulary and feedback | Assess local membership before visiting any source. | Both IDs name eligible canonical entries. Feedback guidance is optional. The unavailable unmanaged instructions resource leaves external verification Unverified and does not negate established local eligibility or authorize submission. |
+| Proprietary locator | Catalog guidance explains a DMS reference, attributes refer to the advertised vocabulary and a consumer has an independently configured capability. | The hints inform interpretation. A supported route still requires authorization. If unsupported or ambiguous, leave dependent checks unverified without retrieving a guessed destination. |
 | Source selection | Read the authorized managed manual and its selection. | Verify the source identity independently of the unit. If a reader cannot identify the intended table, report selection Unverified without changing structural or identity findings. |
+
+## Version declarations and locally detectable continuity
+
+Version syntax is assessed before selecting a version-specific schema.
+
+| Input | Applicable outcome |
+|---|---|
+| No `contract_version` on a manifest | **Failed.** The required declaration is missing. |
+| A registry declares `contract_version: "0.1"` | **Failed.** This string is not SemVer. |
+| A base declares `contract_version: 0.1` parsed as a YAML number | **Failed.** The declaration must be a SemVer string. |
+| A consumer supports only `0.1.0-draft.1` and encounters a base declaring `"0.2.0"` | The declaration syntax passes. Report version support as unsupported and version-dependent checks as **Unverified**. Do not run the draft schema as if the document declared its version. |
+
+For a local identity check, keep the fixture reference ID `manual-label.ops/item#7%2F` and replace only the target address with `base.Ops.base-01/unit.Terms.community.v1`. Its record is structurally valid. Comparing `ops/item#7%2F` to `community.v1` establishes a local continuity **Failure** for a reference or redirect, regardless of destination availability. No retrieval is needed. This differs from a route with matching declared identities that later resolves to the wrong record.
 
 ## Additional review cases
 

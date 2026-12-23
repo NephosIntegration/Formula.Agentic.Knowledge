@@ -89,6 +89,13 @@ For the refinement, also use these candidate anchors. All are in [the MVP requir
 | Returned evidence | D019, D022, D026 | MVP-06 “Return attributed knowledge and retrieval provenance”, “Return knowledge when source authorship is unavailable” and “Preserve separate attribution when synthesizing knowledge” |
 | Read-only validation, outcomes and OKF scope | D023, D026, D028, D030 | MVP-07 “Validate without modifying knowledge”, “Validate without retrieving unapproved dependency locations”, “Distinguish unverified checks from passed checks” and “Distinguish native conformance from Formula conformance” |
 
+### Founder review refinements
+
+- Use existing catalog guidance, descriptive attributes and vocabulary to inform a configured consumer’s interpretation of a proprietary locator. D017, D020 and D026 retain interpretation and authorization as separate concerns. Use MVP-06 “Interpret a source locator through an independently configured capability” and the proprietary-system exercise.
+- Determine an address-unit mismatch from the local entry before retrieval. D014 and D015 govern identity continuity. Use MVP-05 “Detect a target unit mismatch before retrieval” as distinct from downstream mismatch and loop cases.
+- Assess declaration syntax before selecting a version schema. D023 and D028 distinguish invalid or absent declarations from unsupported versions and scope dependent checks accordingly. Use MVP-07 “Reject an invalid contract version declaration locally” and “Disclose a well-formed but unsupported version”.
+- Adopt the specification as one managed OKF source under D025 and D027, with a whole-source unit and selected heading units. Keep specification navigation separate from the documentation bundle. Reproduce the same AJV and YAML checks using a dedicated temporary installation. The publication structure and D028 strategy stay unchanged.
+
 ## Risks / Trade-offs
 
 - **Portable lexical rules can drift.** Use the same positive and negative values for the prose grammar, schema patterns and address acceptance examples. Keep scalar comparison and UTF-8 interpretation explicit outside the schema.

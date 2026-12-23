@@ -1,3 +1,12 @@
+---
+type: Specification
+title: Formula for Agentic Knowledge Specification
+description: Normative FAK contract for portable artifacts, knowledge identity, discovery
+  and conformance.
+x-fak-source-id: fak-specification-source.54391439-55da-422f-9a9d-ab0c1403003e
+status: draft
+---
+
 # Formula for Agentic Knowledge Specification
 
 **Version** · `0.1.0-draft.1`  
@@ -24,7 +33,7 @@ A claim MUST identify its role or subject and its scope. Optional adoption creat
 
 ## 2. Versions and OKF applicability
 
-FAK contract versions follow [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html). A manifest and registry each declare `contract_version`. Catalog entries inherit their declaring manifest's version. Base descriptors inherit their registry's version. A target base declares its own version. When both contracts are supported, a difference alone MUST NOT prevent a relationship from being verified. An unsupported version MUST be disclosed and checks that depend on it remain unverified. Independently established results still apply. No implementation is required to support multiple versions. Published revisions are immutable. During 0.x, compatibility changes are documented explicitly. A future 1.0.0 release establishes stable compatibility commitments. A FAK version is independent of an OKF version, a source revision and a tool version.
+FAK contract versions follow [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html). A manifest and registry each MUST declare `contract_version` as a well-formed SemVer string. A missing declaration or malformed value is a locally determinable conformance violation. A well-formed version outside the implementation’s supported set leaves version-dependent checks unverified. Establish this distinction before choosing a version-specific schema. A schema’s version constant checks the version it describes and does not diagnose support for other versions. Catalog entries inherit their declaring manifest's version. Base descriptors inherit their registry's version. A target base declares its own version. When both contracts are supported, a difference alone MUST NOT prevent a relationship from being verified. An unsupported version MUST be disclosed and checks that depend on it remain unverified. Independently established results still apply. No implementation is required to support multiple versions. Published revisions are immutable. During 0.x, compatibility changes are documented explicitly. A future 1.0.0 release establishes stable compatibility commitments. A FAK version is independent of an OKF version, a source revision and a tool version.
 
 This draft pins [OKF v0.3 at revision `dfef2d1572aba0f9a1b7d305f6cf02836b62cce1`](https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md) for its OKF-dependent representations. Use the pinned rules applicable to the document, even if no OKF version is declared. If an applicable explicit declaration differs, disclose the discrepancy. The version difference alone establishes no violation. Report what satisfies the pinned rules independently and leave compatibility unverified where it cannot be established. An unmanaged source need not use OKF.
 
@@ -78,7 +87,7 @@ A canonical entry designates the unit's source. Its `source` mapping requires `t
 
 `source.selection` is optional nonempty, human-readable, source-specific text. Omit it for a whole-source unit. For a selected passage it can identify a heading, chapter or other natural portion. It is data. FAK imposes no universal grammar or mandatory interpreter. Structural acceptance does not establish that the passage was found. If the selection cannot be verified, report that limitation and distinguish any surrounding evidence from the intended passage. Several units can share a source and selection while retaining distinct identities.
 
-A reference states intentional membership of an existing unit. A redirect preserves the former route of the same unit after relocation. Both need `target.address` and can include `target.base.location` as a direct hint. A supplied `target.base` MUST contain `location`. A redirect is available for integrity and resolution and MUST NOT be returned as current membership. A catalog entry's descriptive body supplies collection guidance and cannot replace source content or provenance.
+A reference states intentional membership of an existing unit. A redirect preserves the former route of the same unit after relocation. Both need `target.address` and can include `target.base.location` as a direct hint. A supplied `target.base` MUST contain `location`. The unit identity encoded in `target.address` MUST match the entry’s own unit identity. After validating and decoding the address, a differing unit identity establishes a continuity violation from the entry alone. An assessor MUST NOT require destination retrieval to establish that finding. Matching identities provide no assurance about the destination record until it is independently assessed. A redirect is available for integrity and resolution and MUST NOT be returned as current membership. A catalog entry's descriptive body supplies collection guidance and cannot replace source content or provenance.
 
 ## 4. Identity and qualified addresses
 
@@ -124,6 +133,10 @@ A portable local relative locator consists of one or more nonempty slash-separat
 The catalog, local source and direct base locators anchor at the declaring base manifest's directory. Registry descriptor locations anchor at the registry document's directory. Authorized parent traversal can locate a sibling base. Embedded sources cannot silently escape their intended base or bundle. Separately authorize a locator used for an external source and do not infer that a destination is permitted from a string prefix or mere normalization.
 
 Catalog descent MUST stay within the actual catalog root as well as independently authorized locations. A consumer or validator MAY support indirection, including symbolic links and junctions. If supported, check the resolved destination before traverse or retrieval and detect cycles by tracking previously visited destinations on the active traversal path. Do not collapse dot segments across unresolved indirection to establish permission. A link route cannot admit out-of-root or dot-excluded content to the catalog. Stop on cycles and unauthorized or unverifiable routes and disclose affected limits. An implementation without safe support can skip the route and report incomplete assessment. Detecting a traversal cycle and reporting an incomplete inspection does not by itself establish an artifact structural violation.
+
+#### Interpreting a source locator
+
+When interpreting `source.location`, a consumer MAY use the catalog entry’s Markdown guidance, descriptive `attributes` and the declaring base’s advertised vocabulary alongside its independently configured capabilities. For example, collection guidance can explain that an opaque manual reference is meant for a proprietary document system. These hints describe the intended interpretation. They cannot activate a capability, select an unauthorized destination or confer permission. Use a supported, independently configured interpretation within permitted scope. If the intended interpretation cannot be established, including when relevant hints conflict and cannot be reconciled, report the limitation, leave source-dependent checks unverified and do not retrieve a guessed destination. No locator field, provider classification or additional schema is required.
 
 ### 5.3 Authorized scope and lookup
 

@@ -52,6 +52,11 @@ Consumers adopting targeted dependency resolution SHALL distinguish it from ordi
 - **WHEN** a selected unit requires an identified dependency in a base outside ordinary discovery and the necessary route is independently authorized
 - **THEN** the consumer can resolve that dependency without searching or admitting unrelated units from that base
 
+#### Scenario: Interpret a source locator using configured capabilities
+
+- **WHEN** catalog guidance, descriptive attributes and an advertised vocabulary suggest how to interpret a source locator
+- **THEN** the consumer can use those hints with an independently configured capability, and it discloses an unsupported or unresolved interpretation without attempting retrieval
+
 ### Requirement: Independently authorized retrieval
 
 Consumers SHALL establish permitted scope independently of retrieved content and check authority before each traversal or retrieval hop. Indirection, a registry registration, a redirect or a copied identity SHALL NOT expand permission. (D016, D025, D026 and MVP-02, MVP-06, MVP-07)
@@ -92,6 +97,11 @@ Consumers resolving a route SHALL respect established permitted base context, th
 ### Requirement: Independent version support
 
 Resolution SHALL assess each artifact under its declaring contract. Different supported versions SHALL interoperate when applicable relationship rules are satisfied. An unsupported target version SHALL be disclosed and shall leave dependent checks unverified without affecting independent established results. (D023, D028, D030 and MVP-02, MVP-07)
+
+#### Scenario: Well-formed unsupported contract version
+
+- **WHEN** a declaring document supplies a well-formed Semantic Versioning string that the assessor does not support
+- **THEN** the assessor reports the unsupported version and leaves dependent checks unverified without treating the declaration as malformed
 
 #### Scenario: Mixed contract versions
 

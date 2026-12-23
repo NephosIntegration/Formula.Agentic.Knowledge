@@ -20,6 +20,8 @@ This knowledge base maintains the shared project understanding required to devel
 
 The [manifest](../knowledge.md) identifies the base and advertises this home and feedback. The [catalog](../catalog/) is the primary discovery surface. The optional [project registry](../registry.md) points readers to this base’s manifest. Read the [entry mapping](logical-data-model.md#catalog-entry) to distinguish collection guidance from source content. The [native OKF index](index.md) navigates embedded sources; neither the index nor the repository README replaces the catalog. The catalog may also identify external unmanaged sources.
 
+The catalog includes the [complete FAK Specification](../specification/SPEC.md) and selected sections for identity, discovery and assessment. These units have independent identities and share one managed source. The specification directory has its own [OKF index](../specification/index.md) and is assessed separately from the project documentation bundle.
+
 ## Consuming this base
 
 Select relevant entries for a specific objective. Use the unit ID to refer to a unit, the source ID to verify a managed representation, and the source selection to interpret the intended passage. Verify source evidence and preserve attribution, distinguishing unknown authorship from verified authorship. Respect independently established permissions and the consumer security boundary in [D026](decisions/d026-consumer-security-and-provenance.md). Draft documentation is not necessarily an implemented capability.

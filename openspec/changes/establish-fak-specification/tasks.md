@@ -22,3 +22,9 @@
 - [x] 3.3 Add scoped expectations for Passed, Failed, Unverified, Not applicable and Not requested. Cover read-only validation with embedded instructions, denied retrieval and a feedback endpoint. Keep document and bundle OKF results separate, including no declaration and a different explicit declaration.
 - [x] 3.4 Review prose, schema constraints and example outcomes together. Record coverage and intentional limits against the candidate MVP scenarios and retain the existing scoped OKF evidence, including the whole-repository E004 finding. Reconcile contradictory wording and update navigation and affected status text without overwriting historical pilot observations.
 - [x] 3.5 Run strict OpenSpec validation, schema/example checks, local link checks and the existing project and federation feasibility checks. Record commands and actual results. Identify rights and notices review and unresolved prose–schema disagreement as publication gates.
+
+## 4. Founder review refinements
+
+- [x] 4.1 Clarify source locator interpretation, local target continuity and version declaration assessment. Check the new candidate scenarios, expected outcomes and architecture exercise against the normative text.
+- [x] 4.2 Adopt the specification as one managed OKF source with whole and selected units. Verify shared source identity, distinct unit identities, heading selectors, local descriptions and separate OKF scopes.
+- [x] 4.3 Document and run the isolated pinned dependency setup. Record example, feasibility, OKF and strict OpenSpec results and limitations.
