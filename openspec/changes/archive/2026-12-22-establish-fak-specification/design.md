@@ -4,7 +4,7 @@
 
 See the [proposal](proposal.md) for motivation. The project and feasibility bases already use OKF Markdown envelopes. Their checks cover the current flat catalogs, UUID-shaped identifiers and local federation fixtures. The pinned OKF runs assess selected documents and bundles. Scope-wide discovery, scheme-neutral identities, YAML 1.2 conformance, mixed versions and consumer authorization remain proposed verification targets. Whole-repository OKF validation produced E004 when the tool interpreted the existing source bundle index at the wrong scope. Preserve that observation.
 
-The [decision register](../../../docs/02-discovery-and-decisions.md) and [roadmap](../../../docs/05-roadmap.md) supply scope. The [logical model](../../../docs/logical-data-model.md), [domain vocabulary](../../../docs/domain-vocabulary.md) and accepted decisions guide the contract. [Candidate MVP scenarios](../../../docs/04-mvp-requirements.md) guide expected outcomes. The [adopter guide](../../../docs/guides/adopting-and-composing-fak.md) and [worked exercises](../../../docs/validation/architectural-scenario-exercises.md) are informative.
+The [decision register](../../../../docs/02-discovery-and-decisions.md) and [roadmap](../../../../docs/05-roadmap.md) supply scope. The [logical model](../../../../docs/logical-data-model.md), [domain vocabulary](../../../../docs/domain-vocabulary.md) and accepted decisions guide the contract. [Candidate MVP scenarios](../../../../docs/04-mvp-requirements.md) guide expected outcomes. The [adopter guide](../../../../docs/guides/adopting-and-composing-fak.md) and [worked exercises](../../../../docs/validation/architectural-scenario-exercises.md) are informative.
 
 ## Goals / Non-Goals
 
@@ -78,7 +78,7 @@ These choices implement the final scope agreed for the draft under D017, D025 an
 | [Scoped discovery](specs/fak-scoped-discovery/spec.md) | D016–D019, D021–D023, D025, D026, D028, D030 | MVP-01 “Discover marked entries throughout one catalog”, MVP-02 “Resolve across independently supported contract versions” and “Prevent an unauthorized destination from being fetched”, MVP-05 “Detect a circular reference chain”, MVP-06 “Return knowledge when source authorship is unavailable” |
 | [Conformance assessment](specs/fak-conformance-assessment/spec.md) | D023, D024, D026, D028–D030 | MVP-01 “Participate in FAK without implementing all conformance roles”, MVP-07 “Distinguish unverified checks from passed checks” and “Distinguish incomplete parsing from a known violation” |
 
-For the refinement, also use these candidate anchors. All are in [the MVP requirements](../../../docs/04-mvp-requirements.md).
+For the refinement, also use these candidate anchors. All are in [the MVP requirements](../../../../docs/04-mvp-requirements.md).
 
 | Review area | Decision basis | Candidate scenario anchors |
 |---|---|---|
@@ -94,11 +94,11 @@ For the refinement, also use these candidate anchors. All are in [the MVP requir
 - Use existing catalog guidance, descriptive attributes and vocabulary to inform a configured consumer’s interpretation of a proprietary locator. D017, D020 and D026 retain interpretation and authorization as separate concerns. Use MVP-06 “Interpret a source locator through an independently configured capability” and the proprietary-system exercise.
 - Determine an address-unit mismatch from the local entry before retrieval. D014 and D015 govern identity continuity. Use MVP-05 “Detect a target unit mismatch before retrieval” as distinct from downstream mismatch and loop cases.
 - Assess declaration syntax before selecting a version schema. D023 and D028 distinguish invalid or absent declarations from unsupported versions and scope dependent checks accordingly. Use MVP-07 “Reject an invalid contract version declaration locally” and “Disclose a well-formed but unsupported version”.
-- Adopt the specification as one managed OKF source under D025 and D027, with a whole-source unit and selected heading units. Keep specification navigation separate from the documentation bundle. Reproduce the same AJV and YAML checks using a dedicated temporary installation. The publication structure and D028 strategy stay unchanged.
+- Adopt the specification as one managed OKF source under D025 and D027, with a whole-source unit and selected heading units. Keep specification navigation separate from the documentation bundle. Reproduce the same AJV and YAML checks using a dedicated temporary installation. The final D028 strategy uses independently scoped version directories and a stable release index, as described below.
 
 ### Versioned project publication
 
-Use the [project vocabulary](../../../docs/metadata-vocabulary.md#versioned-knowledge-publication-pattern) for the release index and revision associations. The index owns the mutable designation. Each published revision retains independently cataloged units, its own managed source and matching verification evidence. Existing identities survive the current relocation. A subsequent publication uses new identities and can link to its predecessor without rewriting historical entries. The catalog's optional metadata is project-local. D028 preserves versioned Git tags and GitHub Releases as complementary ways to identify the exact repository snapshot.
+Use the [project vocabulary](../../../../docs/metadata-vocabulary.md#versioned-knowledge-publication-pattern) for the release index and revision associations. The index owns the mutable designation. Each published revision retains independently cataloged units, its own managed source and matching verification evidence. Existing identities survive the current relocation. A subsequent publication uses new identities and can link to its predecessor without rewriting historical entries. The catalog's optional metadata is project-local. D028 preserves versioned Git tags and GitHub Releases as complementary ways to identify the exact repository snapshot.
 
 ## Risks / Trade-offs
 

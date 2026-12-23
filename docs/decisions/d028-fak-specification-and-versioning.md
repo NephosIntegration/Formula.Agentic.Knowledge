@@ -34,4 +34,4 @@ Informative references include [UUID RFC 9562](https://www.rfc-editor.org/rfc/rf
 
 ## Trace and alternatives
 
-D012/D014/D021/D023/D027 remain applicable; D028 replaces the provisional extension name. Candidate MVP-01 and MVP-07 cover managed identity and supported versions. The rename and publication policy are contract/editorial decisions, not evidence of released tooling. Alternatives rejected: coupled tool/contract releases, permanent pre-publication alias, duplicated version folders and specification defined by implementation code.
+D012/D014/D021/D023/D027 remain applicable; D028 replaces the provisional extension name. Candidate MVP-01 and MVP-07 cover managed identity and supported versions. The rename and publication policy are contract/editorial decisions, not evidence of released tooling. Alternatives rejected: coupled tool/contract releases, permanent pre-publication alias, redundant copies of the same revision and specification defined by implementation code.
