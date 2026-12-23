@@ -17,7 +17,7 @@ description: Project foundations, architecture, decisions, candidate requirement
 
 ## Adopt and contribute
 
-* [Adopter guides](guides/index.md) - Practical composition patterns for standalone bases and communities.
+* [FAK adopter base](../examples/adopter/START-HERE.md) - A walkthrough and practical composition patterns.
 * [Engineering](engineering/index.md) - Engineering and knowledge authoring conventions.
 * [Project](project/index.md) - Candidate requirements and the implementation roadmap.
 * [Validation](validation/index.md) - Architectural exercises and feasibility evidence.

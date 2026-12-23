@@ -6,7 +6,14 @@
 
 A standalone knowledge base should be straightforward to create, maintain and consume. Start with the shared interoperability foundation, then use optional capabilities when independently governed bases and communities need to collaborate. A simple collection can stay simple even when it participates in a larger ecosystem.
 
-**FAK provides the building blocks. Communities decide how to assemble them.** Explore the [foundations](docs/foundations/01-foundations.md) and the [adopter’s guide](docs/guides/adopting-and-composing-fak.md).
+**FAK provides the building blocks. Communities decide how to assemble them.** Explore the [foundations](docs/foundations/01-foundations.md) and the [adopter base](examples/adopter/START-HERE.md).
+
+## Try FAK with your own knowledge
+
+Pick a recurring question whose answer is scattered across a few documents. Use FAK to give people and agents a shared catalog that points to the sources where they’re already maintained.
+
+- **Try it with an agent.** Paste the [copyable trial prompt](catalog/guides/adopting-and-composing-fak.a1e20cfb-b0db-4586-bc37-802fd3b32b7b.md#try-fak-with-an-agent) into an agent that can open this repository. It will help you choose a question, inspect sources you authorize, and sketch a catalog for review.
+- **Try it yourself.** Open [Start here](examples/adopter/START-HERE.md) for the working adopter base, or go straight to the [hands-on quickstart](examples/adopter/quickstart.md).
 
 ## Why Formula.Agentic.Knowledge?
 
@@ -35,13 +42,13 @@ This repository also serves as a [working knowledge base](docs/knowledge-base-ho
 
 The [working catalog](catalog/index.md) uses OKF Markdown entries with structured FAK relationships and optional collection guidance. See the [entry example](docs/architecture/logical-data-model.md#catalog-entry) for how to find the designated source.
 
-The optional [project registry](registry.md) advertises the project base. The [feasibility registry](examples/feasibility/registry.md) contains the separate federation experiment.
+The optional [project registry](registry.md) lists the project and adopter bases. The [feasibility registry](examples/feasibility/registry.md) contains the separate federation experiment.
 
 ## Documentation
 
 | Resource | Description |
 |---|---|
-| [Adopting and composing FAK](docs/guides/adopting-and-composing-fak.md) | Practical patterns for individuals, teams and communities. |
+| [FAK adopter base](examples/adopter/START-HERE.md) | Build and hand off a standalone base, then explore composition patterns. |
 | [FAK Specification draft](specification/README.md) | Versioned public contract, structural schemas and conformance examples. |
 | [Foundations](docs/foundations/01-foundations.md) | Vision, philosophy and architectural principles, including PEP, PIE, KNP and PND. |
 | [Domain vocabulary](docs/reference/domain-vocabulary.md) | Shared definitions and disambiguated framework terms. |

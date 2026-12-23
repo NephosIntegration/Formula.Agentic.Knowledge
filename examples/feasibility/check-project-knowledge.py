@@ -81,8 +81,6 @@ def check_project(root):
     for file in catalog_entries(catalog):
         record = read_entry(file)
         catalog_concepts[file] = record
-        require(record["type"] == "canonical", f"{file.name}: expected project canonical entry")
-        require("target" not in record, f"{file.name}: canonical entry has a target")
         # The UUID is the immutable suffix of the unit ID. Source UUIDs
         # belong to a different entity and are independently generated.
         require("id" in record, f"{file.name}: missing required knowledge unit ID")
@@ -90,6 +88,23 @@ def check_project(root):
         require(unit_uuid not in seen_ids, f"{file.name}: duplicate unit UUID")
         seen_ids.add(unit_uuid)
         entries_by_id[unit_uuid] = record
+        if record["type"] == "reference":
+            # The moved adopter guide is the project inventory's cross-base
+            # reference. Verify the expected local base and canonical target
+            # directly, without treating arbitrary references as trusted paths.
+            adopter_path = root / "examples/adopter/knowledge.md"
+            adopter_manifest = read_document(adopter_path, "x-fak-knowledge-base")
+            require("source" not in record, f"{file.name}: reference has a source")
+            require(record["target"] == {
+                "address": f"base.{adopter_manifest['id']}/unit.{record['id']}",
+                "base": {"location": "examples/adopter/knowledge.md"},
+            }, f"{file.name}: wrong adopter reference target")
+            destination = read_entry(adopter_path.parent / "catalog/adopting-and-composing-fak.md")
+            require(destination["type"] == "canonical" and destination["id"] == record["id"],
+                    f"{file.name}: missing canonical adopter guide")
+            continue
+        require(record["type"] == "canonical" and "target" not in record,
+                f"{file.name}: invalid project canonical entry")
         relationship = record.get("source")
         require(isinstance(relationship, dict) and relationship.get("type") in ("managed", "unmanaged"),
                 f"{file.name}: expected a managed or unmanaged source relationship")
@@ -147,22 +162,24 @@ def check_project(root):
     require(feedback_example.is_file(), "missing unreviewed feedback fixture")
     # Ensure the example is not adopted by this catalog. This does not
     # establish that a real agent will ignore a malicious issue or passage.
-    require(all(row["source"]["location"] != str(feedback_example.relative_to(root))
+    require(all(row.get("source", {}).get("location") != str(feedback_example.relative_to(root))
                 for row in entries_by_id.values()), "unreviewed feedback was cataloged")
     print("PASS populated home, vocabulary, feedback, attribution, attributes and unmanaged source")
 
     # Inspect the operational registry after proving standalone discovery.
-    # The one-entry assertion protects against accidentally advertising the
-    # synthetic federation base outside its experiment.
+    # Compare the exact operational manifest set before opening destinations.
+    # The synthetic federation base remains scoped to its exercise registry.
     registry_path = root / "registry.md"
     registry = read_document(registry_path, "x-fak-registry")
-    require(len(registry["bases"]) == 1, "project registry must list only the project base")
-    advertised = registry["bases"][0]
-    require((registry_path.parent / advertised["location"]).resolve() == manifest_path.resolve(),
-            "project registry: locator does not name the project manifest")
-    require(UUID(advertised["id"].rsplit(".", 1)[1]) == UUID(manifest["id"].rsplit(".", 1)[1]),
-            "project registry: advertised base UUID mismatch")
-    print("PASS project registry locates only the actual project base")
+    locations = {"knowledge.md", "examples/adopter/knowledge.md"}
+    require(len(registry["bases"]) == len(locations)
+            and {row["location"] for row in registry["bases"]} == locations,
+            "project registry must list the project and adopter bases")
+    for advertised in registry["bases"]:
+        destination = read_document(root / advertised["location"], "x-fak-knowledge-base")
+        require(advertised["id"] == destination["id"],
+                f"project registry: base ID mismatch for {advertised['location']}")
+    print("PASS project registry locates the project and adopter bases")
 
     # Check copy and navigation conventions separately for each bundle.
     # The release index is managed but intentionally has no enclosing bundle.
