@@ -4,13 +4,17 @@ title: Human-first source documentation standard (ENG-DOC-01)
 description: "Required teaching-oriented source documentation and human maintainability review."
 x-fak-source-id: human-first-source-documentation-source.26482730-8433-41b2-853f-366984aa26ec
 status: draft
+tags:
+  - engineering
+  - agentic-engineering
+  - validation
 ---
 
 # Human-first source documentation standard (ENG-DOC-01)
 
 **Status:** Founder-required engineering standard; effective upon approved merge. Applies to all maintained Formula.Agentic engineering source and scripts in this repository, and is intended as reusable guidance for the wider ecosystem.
 
-**Principles:** [PIE — Principle of Intellectual Elevation](../01-foundations.md), [PEP — Progressive Extensibility Principle](../01-foundations.md). See [engineering conventions](README.md).
+**Principles:** [PIE — Principle of Intellectual Elevation](../foundations/01-foundations.md), [PEP — Progressive Extensibility Principle](../foundations/01-foundations.md). See [engineering conventions](README.md).
 
 ## Purpose
 

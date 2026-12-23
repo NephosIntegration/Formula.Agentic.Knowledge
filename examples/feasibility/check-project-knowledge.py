@@ -19,7 +19,7 @@ from uuid import UUID
 
 import yaml
 
-from catalog_fixture import read_document, read_entry
+from catalog_fixture import catalog_entries, read_document, read_entry
 
 
 def require(condition, explanation):
@@ -66,6 +66,7 @@ def check_project(root):
     source_uuids = {}
     entries_by_id = {}
     unmanaged_count = 0
+    catalog_concepts = {}
     revision_sources = {revision / "SPEC.md": [] for revision in revisions}
     release_entries = []
     # Each OKF source owns one UUID. A source path is not its identity;
@@ -75,10 +76,11 @@ def check_project(root):
         require(source_uuid not in source_uuids, f"{path.name}: duplicate managed source UUID")
         source_uuids[source_uuid] = path
 
-    # These pilots exercise known flat fixtures. They do not test the full
-    # recursive discovery contract or opaque identifier comparison.
-    for file in sorted(catalog.glob("*.md")):
+    # This inventory exercises recursive discovery of our ordinary local
+    # layout, with fixture UUIDs rather than the full opaque ID grammar.
+    for file in catalog_entries(catalog):
         record = read_entry(file)
+        catalog_concepts[file] = record
         require(record["type"] == "canonical", f"{file.name}: expected project canonical entry")
         require("target" not in record, f"{file.name}: canonical entry has a target")
         # The UUID is the immutable suffix of the unit ID. Source UUIDs
@@ -129,7 +131,7 @@ def check_project(root):
     # Resolve advertised unit IDs through the existing catalog rather than
     # treating the source ID or filename as an implicit foreign key.
     for name, expected in (("home", "docs/knowledge-base-home.md"),
-                           ("vocabulary", "docs/metadata-vocabulary.md")):
+                           ("vocabulary", "docs/reference/metadata-vocabulary.md")):
         relationship = manifest[name]
         key = UUID(relationship["id"].rsplit(".", 1)[1])
         require(key in entries_by_id, f"manifest {name}: unknown unit UUID")
@@ -162,28 +164,36 @@ def check_project(root):
             "project registry: advertised base UUID mismatch")
     print("PASS project registry locates only the actual project base")
 
-    # The native OKF indexes are human-facing directory navigation, not a
-    # competing Formula catalog. Check their simple Markdown link convention
-    # here rather than inventing a general Markdown index parser.
-    for source, metadata in concepts.items():
-        if source == release_source:
-            continue  # This managed document has no enclosing OKF index.
-        index = source.parent / "index.md"
-        lines = index.read_text(encoding="utf-8").splitlines()
-        wanted = f"* [{metadata['title']}]({source.name}) - {metadata['description']}"
-        require(lines.count(wanted) == 1, f"{source.relative_to(root)}: missing or duplicate index entry")
-    # Check child directory navigation only from its own bundle root. A
-    # specification-bundle directory is not a child of the docs bundle.
+    # Check copy and navigation conventions separately for each bundle.
+    # The release index is managed but intentionally has no enclosing bundle.
     for bundle_root in bundle_roots:
-        root_index = (bundle_root / "index.md").read_text(encoding="utf-8")
-        children = {source.parent for source in concepts
-                    if source.is_relative_to(bundle_root) and source.parent != bundle_root}
-        for directory in children:
-            relative = directory.relative_to(bundle_root).as_posix() + "/"
-            require(len(re.findall(r"\]\(" + re.escape(relative) + r"\)", root_index)) == 1,
-                    f"{bundle_root.name} index: missing or duplicate directory {relative}")
+        check_navigation(bundle_root, {path: metadata for path, metadata in concepts.items()
+                                       if path.is_relative_to(bundle_root)})
+    check_navigation(catalog, catalog_concepts)
     print(f"PASS {len(concepts)} embedded sources, {len(seen_ids)} distinct unit UUIDs, "
           f"{len(source_uuids)} source UUIDs, {unmanaged_count} unmanaged entries, shared source and matching native indexes")
+
+
+
+def check_navigation(bundle, concepts):
+    """Compare the project's simple index lines with the known concept set.
+
+    This is a project editorial check. Navigation never determines FAK
+    participation, and this routine is not a general OKF index parser.
+    """
+    root_index = (bundle / "index.md").read_text(encoding="utf-8")
+    directories = set()
+    for path, metadata in concepts.items():
+        index = path.parent / "index.md"
+        lines = index.read_text(encoding="utf-8").splitlines()
+        wanted = f"* [{metadata['title']}]({path.name}) - {metadata['description']}"
+        require(lines.count(wanted) == 1, f"{path}: missing or duplicate index entry")
+        if path.parent != bundle:
+            directories.add(path.parent)
+    for directory in directories:
+        relative = directory.relative_to(bundle).as_posix() + "/"
+        require(len(re.findall(r"^\* .*\]\(" + re.escape(relative) + r"\)", root_index, re.M)) == 1,
+                f"{bundle.name} index: missing or duplicate directory {relative}")
 
 
 def check_publication_series(release_entries, revision_sources):

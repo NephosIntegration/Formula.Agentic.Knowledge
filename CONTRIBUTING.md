@@ -2,7 +2,7 @@
 
 Formula.Agentic.Knowledge is currently an architecture-first project. Contributions may be documentation, research, feasibility exercises, specifications, tests or implementation, according to the project's current phase.
 
-Read the [engineering conventions](docs/engineering/README.md) and [current roadmap](docs/05-roadmap.md) before proposing changes. The existing [discovery decisions](docs/02-discovery-and-decisions.md) are the baseline; don't reopen them without a concrete reason.
+Read the [engineering conventions](docs/engineering/README.md) and [current roadmap](docs/project/05-roadmap.md) before proposing changes. The existing [discovery decisions](docs/decisions/02-discovery-and-decisions.md) are the baseline; don't reopen them without a concrete reason.
 
 ## Licensing and participation
 
@@ -21,7 +21,7 @@ FAK does not change rights or restrictions on knowledge managed by adopters. See
 
 ## Documentation review checklist
 
-- [ ] Terms and nested relationship field names follow the [domain vocabulary](docs/domain-vocabulary.md) and [logical data model](docs/logical-data-model.md); change them deliberately alongside affected contracts.
+- [ ] Terms and nested relationship field names follow the [domain vocabulary](docs/reference/domain-vocabulary.md) and [logical data model](docs/architecture/logical-data-model.md); change them deliberately alongside affected contracts.
 
 - [ ] Objective, scope and non-goals are clear; changes honor PEP and PIE.
 - [ ] Current architecture, decisions and proposed/maintained specifications agree or explicitly identify differences. Reconcile normative prose and schema conflicts before any contract publication.
@@ -39,7 +39,7 @@ Approval of a proposed document is not proof of implementation. Report structura
 
 ## Organization and naming
 
-Use descriptive lowercase kebab-case file names for new prose documents; preserve established filenames and stable IDs for existing artifacts. Place new artifacts according to the [documentation ownership rules](docs/engineering/README.md#documentation-ownership-and-organization). Create directories only when useful. Reorganizing existing documents is a separate justified change, not a requirement of this initial convention.
+Follow the [knowledge organization and authoring standard](docs/engineering/knowledge-organization-and-authoring.md) when adding or moving maintained knowledge. Review catalog locators, source selections and reader-facing links together. After relocating a document, check incoming links as well as links in the moved document.
 
 ## Templates
 

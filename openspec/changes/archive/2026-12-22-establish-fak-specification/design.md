@@ -4,7 +4,7 @@
 
 See the [proposal](proposal.md) for motivation. The project and feasibility bases already use OKF Markdown envelopes. Their checks cover the current flat catalogs, UUID-shaped identifiers and local federation fixtures. The pinned OKF runs assess selected documents and bundles. Scope-wide discovery, scheme-neutral identities, YAML 1.2 conformance, mixed versions and consumer authorization remain proposed verification targets. Whole-repository OKF validation produced E004 when the tool interpreted the existing source bundle index at the wrong scope. Preserve that observation.
 
-The [decision register](../../../../docs/02-discovery-and-decisions.md) and [roadmap](../../../../docs/05-roadmap.md) supply scope. The [logical model](../../../../docs/logical-data-model.md), [domain vocabulary](../../../../docs/domain-vocabulary.md) and accepted decisions guide the contract. [Candidate MVP scenarios](../../../../docs/04-mvp-requirements.md) guide expected outcomes. The [adopter guide](../../../../docs/guides/adopting-and-composing-fak.md) and [worked exercises](../../../../docs/validation/architectural-scenario-exercises.md) are informative.
+The [decision register](../../../../docs/decisions/02-discovery-and-decisions.md) and [roadmap](../../../../docs/project/05-roadmap.md) supply scope. The [logical model](../../../../docs/architecture/logical-data-model.md), [domain vocabulary](../../../../docs/reference/domain-vocabulary.md) and accepted decisions guide the contract. [Candidate MVP scenarios](../../../../docs/project/04-mvp-requirements.md) guide expected outcomes. The [adopter guide](../../../../docs/guides/adopting-and-composing-fak.md) and [worked exercises](../../../../docs/validation/architectural-scenario-exercises.md) are informative.
 
 ## Goals / Non-Goals
 
@@ -78,7 +78,7 @@ These choices implement the final scope agreed for the draft under D017, D025 an
 | [Scoped discovery](specs/fak-scoped-discovery/spec.md) | D016–D019, D021–D023, D025, D026, D028, D030 | MVP-01 “Discover marked entries throughout one catalog”, MVP-02 “Resolve across independently supported contract versions” and “Prevent an unauthorized destination from being fetched”, MVP-05 “Detect a circular reference chain”, MVP-06 “Return knowledge when source authorship is unavailable” |
 | [Conformance assessment](specs/fak-conformance-assessment/spec.md) | D023, D024, D026, D028–D030 | MVP-01 “Participate in FAK without implementing all conformance roles”, MVP-07 “Distinguish unverified checks from passed checks” and “Distinguish incomplete parsing from a known violation” |
 
-For the refinement, also use these candidate anchors. All are in [the MVP requirements](../../../../docs/04-mvp-requirements.md).
+For the refinement, also use these candidate anchors. All are in [the MVP requirements](../../../../docs/project/04-mvp-requirements.md).
 
 | Review area | Decision basis | Candidate scenario anchors |
 |---|---|---|
@@ -98,7 +98,7 @@ For the refinement, also use these candidate anchors. All are in [the MVP requir
 
 ### Versioned project publication
 
-Use the [project vocabulary](../../../../docs/metadata-vocabulary.md#versioned-knowledge-publication-pattern) for the release index and revision associations. The index owns the mutable designation. Each published revision retains independently cataloged units, its own managed source and matching verification evidence. Existing identities survive the current relocation. A subsequent publication uses new identities and can link to its predecessor without rewriting historical entries. The catalog's optional metadata is project-local. D028 preserves versioned Git tags and GitHub Releases as complementary ways to identify the exact repository snapshot.
+Use the [project vocabulary](../../../../docs/reference/metadata-vocabulary.md#versioned-knowledge-publication-pattern) for the release index and revision associations. The index owns the mutable designation. Each published revision retains independently cataloged units, its own managed source and matching verification evidence. Existing identities survive the current relocation. A subsequent publication uses new identities and can link to its predecessor without rewriting historical entries. The catalog's optional metadata is project-local. D028 preserves versioned Git tags and GitHub Releases as complementary ways to identify the exact repository snapshot.
 
 ## Risks / Trade-offs
 

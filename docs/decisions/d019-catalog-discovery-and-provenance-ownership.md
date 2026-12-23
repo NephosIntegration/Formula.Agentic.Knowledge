@@ -4,13 +4,17 @@ title: "D019 — Catalog discovery and canonical knowledge/provenance ownership"
 description: "Distinguish catalog discovery metadata from canonical content and associated provenance."
 x-fak-source-id: d019-catalog-discovery-and-provenance-ownership-source.735b0169-7a35-4edd-aeb1-c8ee526d8a5d
 status: draft
+tags:
+  - catalog
+  - provenance
+  - metadata
 ---
 
 # D019 — Catalog discovery and canonical knowledge/provenance ownership
 
 **Status:** Founder agreed; effective upon approved merge. Founder approved collection-tailored discovery titles and descriptions. D027 adopts the draft nested field shapes; production schema and optional vocabulary conventions remain specification work.
 
-**Related:** [D005, D006, D008](../02-discovery-and-decisions.md), [D012](d012-okf-adoption.md), [D013](d013-catalog-centered-knowledge-base.md), [D014](d014-document-owned-identity.md), [D016](d016-discovery-and-resolution-scope.md), [MVP-02, MVP-06 and MVP-07](../04-mvp-requirements.md).
+**Related:** [D005, D006, D008](02-discovery-and-decisions.md), [D012](d012-okf-adoption.md), [D013](d013-catalog-centered-knowledge-base.md), [D014](d014-document-owned-identity.md), [D016](d016-discovery-and-resolution-scope.md), [MVP-02, MVP-06 and MVP-07](../project/04-mvp-requirements.md).
 
 ## Context and alternatives
 
@@ -32,7 +36,7 @@ For externally maintained knowledge the external source retains authority over i
 
 Discovery metadata can be missing or stale; a catalog hit is not evidence that the document was retrieved or that its provenance was verified. When applicable comparison exposes a conflict or stale projection, report or propose reconciliation rather than silently treating catalog summaries as authoritative source content. Respect source permissions and the discovery/resolution scope distinction. No mandatory synchronization service, semantic index, graph store, or implementation is required.
 
-The founder-endorsed [Knowledge Normalization Principle](../01-foundations.md#knp--knowledge-normalization-principle) explains this balance: normalize authoritative identity and source claims, but deliberately preserve collection-facing descriptions and derived representations with clear ownership.
+The founder-endorsed [Knowledge Normalization Principle](../foundations/01-foundations.md#knp--knowledge-normalization-principle) explains this balance: normalize authoritative identity and source claims, but deliberately preserve collection-facing descriptions and derived representations with clear ownership.
 
 In the [D025 Markdown representation](d025-file-backed-collective-catalog.md), OKF title and description supply the discovery fields once. Treat optional body text as collection commentary. Attribute it separately from retrieved passages and disclose unknown source authorship. Entry metadata cannot establish source provenance or authorize retrieval.
 

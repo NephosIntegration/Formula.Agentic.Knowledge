@@ -4,13 +4,17 @@ title: "D026 — Consumer security responsibilities and returned provenance"
 description: "Require consumer-controlled access boundaries, authorized reference traversal, and attributed knowledge results without a framework security service."
 x-fak-source-id: d026-consumer-security-and-provenance-source.4bedb8aa-ee7f-4193-b7ef-52ab47ec52c1
 status: draft
+tags:
+  - security
+  - provenance
+  - federation
 ---
 
 # D026 — Consumer security responsibilities and returned provenance
 
 **Status:** Founder-required security boundary and provenance direction; effective upon approved merge. Contract and candidate behavior only; no enforced security control or MCP implementation is provided.
 
-**Related:** [D016](d016-discovery-and-resolution-scope.md), [D017](d017-source-locators-and-registry-free-resolution.md), [D021](d021-minimal-manifest-and-registry-contracts.md), [D022](d022-reuse-okf-provenance-and-lifecycle.md), [D023](d023-layered-validation-and-versioned-contracts.md), [MVP-02, MVP-06 and MVP-07](../04-mvp-requirements.md).
+**Related:** [D016](d016-discovery-and-resolution-scope.md), [D017](d017-source-locators-and-registry-free-resolution.md), [D021](d021-minimal-manifest-and-registry-contracts.md), [D022](d022-reuse-okf-provenance-and-lifecycle.md), [D023](d023-layered-validation-and-versioned-contracts.md), [MVP-02, MVP-06 and MVP-07](../project/04-mvp-requirements.md).
 
 ## Context and risk
 

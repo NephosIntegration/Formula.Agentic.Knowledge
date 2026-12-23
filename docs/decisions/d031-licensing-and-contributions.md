@@ -4,6 +4,10 @@ title: "D031 — Permissive licensing and community contributions"
 description: "Select Apache 2.0 for original FAK materials while preserving independent knowledge licensing."
 x-fak-source-id: d031-licensing-and-contributions-source.e75755e0-ad6c-46d3-b7ea-a22e48a2c030
 status: draft
+tags:
+  - governance
+  - engineering
+  - provenance
 ---
 
 # D031 — Permissive licensing and community contributions

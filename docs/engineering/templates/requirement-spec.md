@@ -4,6 +4,8 @@
 **Source / rationale:** [objective, stakeholder, evidence]  
 **Related:** [decision IDs, architecture, specifications; applicability and coverage]
 
+Use the [knowledge authoring standard](../knowledge-organization-and-authoring.md) when adopting this document into the project catalog.
+
 ## Requirement
 
 The system SHALL [observable outcome or measurable constraint]. Document scope, applicability and non-goals. Avoid implementation prescriptions unless they are a real constraint.

@@ -21,7 +21,7 @@ import uuid
 
 import yaml
 
-from catalog_fixture import DOCUMENT_TYPES, read_document, read_entry
+from catalog_fixture import DOCUMENT_TYPES, catalog_entries, read_document, read_entry
 
 
 class FixtureError(Exception):
@@ -57,7 +57,7 @@ def split_target(target):
 
 
 def records(manifest_path):
-    """Load the flat pilot catalog relative to its own base manifest.
+    """Load the marked local pilot catalog relative to its own base manifest.
 
     Building an in-memory map is a convenience for these small fixtures,
     not a requirement to load all catalogs or a future performance design.
@@ -69,7 +69,7 @@ def records(manifest_path):
     if not directory.is_dir():
         raise FixtureError("missing catalog directory")
     result = {}
-    for path in sorted(directory.glob("*.md")):
+    for path in catalog_entries(directory):
         record = read_entry(path)
         # Do not derive missing unit identity from a filename or target.
         # The same invariant applies to every entry type, including entries for unmanaged sources.
@@ -261,7 +261,7 @@ def exercise(root):
     redirect, redirect_path = next(pair for pair in second_entries.values()
                                    if pair[0]["type"] == "redirect")
     target_entry, target_path = resolve(second, redirect["id"], root)
-    assert target_entry["id"] == redirect["id"] and target_path == Path("docs/01-foundations.md")
+    assert target_entry["id"] == redirect["id"] and target_path == Path("docs/foundations/01-foundations.md")
     assert redirect["type"] not in ("canonical", "reference")  # no membership
     print("PASS persisted synthetic redirect preserves unit identity")
     for entry, path in (second_entries[identity(external["id"])],
@@ -282,7 +282,7 @@ def exercise(root):
     # paths or source IDs. Use the same resolver as for an ordinary unit.
     project_manifest = read_mapping(project)
     for field, expected in (("home", "docs/knowledge-base-home.md"),
-                            ("vocabulary", "docs/metadata-vocabulary.md")):
+                            ("vocabulary", "docs/reference/metadata-vocabulary.md")):
         requested = project_manifest[field]["id"]
         resolved, actual_path = resolve(project, requested, root)
         assert resolved["id"] == requested and actual_path == Path(expected)
@@ -300,10 +300,11 @@ def exercise(root):
     # temporary tree. This tests catalog resolution and UUID preservation;
     # a full native OKF move would also require checking document-relative links.
     _, project_entries = records(project)
-    # The dogfood foundations file is used by two independently adopted
-    # principles and a whole-source entry; the selections are carried as text.
+    # Limit this relocation case to the foundations source. The catalog now
+    # also contains selected units from a different specification source.
     selected = [(entry, path) for entry, path in project_entries.values()
-                if entry.get("source", {}).get("type") == "managed" and entry["source"].get("selection")]
+                if entry.get("source", {}).get("location") == "docs/foundations/01-foundations.md"
+                and entry["source"].get("selection")]
     assert len(selected) >= 2
     first, first_path = selected[0]
     other, _ = selected[1]

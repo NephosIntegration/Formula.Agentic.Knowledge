@@ -5,13 +5,17 @@ description: Disambiguate units and sources, adopt nested attributes and preserv
   per-base unit identity.
 x-fak-source-id: d027-unit-source-identity-and-vocabulary-source.ad5f65ca-5757-4c5e-a0da-3635f968f0ff
 status: draft
+tags:
+  - identity
+  - catalog
+  - metadata
 ---
 
 # D027 — Separate knowledge-unit and source identity; adopt ubiquitous language
 
 **Status:** Founder approved this direction and authorized branch refactoring; effective on approved merge.
 
-**Related:** D004/D006/D011, [D014](d014-document-owned-identity.md), [D015](d015-catalog-record-roles-and-relocation.md), [D018](d018-permissive-context-selectors.md), [D019](d019-catalog-discovery-and-provenance-ownership.md), [D020](d020-minimal-core-and-extensible-vocabulary.md), [D026](d026-consumer-security-and-provenance.md), [MVP-01 and MVP-04–MVP-07](../04-mvp-requirements.md).
+**Related:** D004/D006/D011, [D014](d014-document-owned-identity.md), [D015](d015-catalog-record-roles-and-relocation.md), [D018](d018-permissive-context-selectors.md), [D019](d019-catalog-discovery-and-provenance-ownership.md), [D020](d020-minimal-core-and-extensible-vocabulary.md), [D026](d026-consumer-security-and-provenance.md), [MVP-01 and MVP-04–MVP-07](../project/04-mvp-requirements.md).
 
 ## Context and alternatives
 
@@ -28,7 +32,7 @@ The earlier draft treated a whole OKF document and a cataloged unit as a single 
 
 ## Decision
 
-Adopt the [domain vocabulary](../domain-vocabulary.md) and [logical data model](../logical-data-model.md). Retire “knowledge asset” as a normative domain term. A catalog entry identifies a knowledge unit by its own `id`, not a surrogate membership identifier. Managed sources have separately generated immutable identity, persisted as `x-fak-source-id` in OKF. Unmanaged source relationships prohibit `source.id`. Source identity is compared against the explicit `source.id`, never inferred from the unit ID. The pilot retained existing unit UUIDs and assigned separate source UUIDs. A unit may select a portion of any source; no mandatory parent unit or split document.
+Adopt the [domain vocabulary](../reference/domain-vocabulary.md) and [logical data model](../architecture/logical-data-model.md). Retire “knowledge asset” as a normative domain term. A catalog entry identifies a knowledge unit by its own `id`, not a surrogate membership identifier. Managed sources have separately generated immutable identity, persisted as `x-fak-source-id` in OKF. Unmanaged source relationships prohibit `source.id`. Source identity is compared against the explicit `source.id`, never inferred from the unit ID. The pilot retained existing unit UUIDs and assigned separate source UUIDs. A unit may select a portion of any source; no mandatory parent unit or split document.
 
 Keep canonical/reference/redirect as entry types, managed/unmanaged as source types. Adopt nested `source` and `target` mappings and `type` for entry classification. Adopt `base.<id>/unit.<id>` (optionally registry-qualified) instead of the old asset segment to match the domain vocabulary; apply the identity and address syntax in D014.
 

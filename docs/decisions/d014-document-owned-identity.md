@@ -4,13 +4,17 @@ title: "D014 — Stable identifiers and qualified addresses"
 description: "Define stable identity, readable identifiers and qualified addresses with participant-chosen identity mechanisms."
 x-fak-source-id: d014-document-owned-identity-source.db2d0be4-06ff-4d3b-a798-10eae23c5f2a
 status: draft
+tags:
+  - identity
+  - federation
+  - architecture
 ---
 
 # D014 — Stable identifiers and qualified addresses
 
 **Status:** Founder-approved identity architecture for specification drafting. The identity guarantees and qualified address model are retained. The earlier UUID-only requirement and UUID-specific comparison rules are superseded.
 
-**Related:** [D004, D006, D011](../02-discovery-and-decisions.md), [D012](d012-okf-adoption.md), [D013](d013-catalog-centered-knowledge-base.md), [O01–O03](../05-roadmap.md).
+**Related:** [D004, D006, D011](02-discovery-and-decisions.md), [D012](d012-okf-adoption.md), [D013](d013-catalog-centered-knowledge-base.md), [O01–O03](../project/05-roadmap.md).
 
 ## Context and rationale
 
@@ -45,7 +49,7 @@ For address segments, represent the identity as UTF-8 and percent-encode bytes o
 | `base.operations.base-01/unit.manual.ops/item#7` | Invalid address with unescaped separators |
 | `registry.local.reg-01/base.operations.base-01/unit.manual.ops%252Fitem` | Unit identity `ops%2Fitem`, with the percent sign preserved |
 
-A qualified address identifies a catalog route. Even when an identity resembles a URL, it supplies no retrieval instruction. Existing UUID-shaped IDs and routes can stay as written. MVP-07 in the [candidate requirements](../04-mvp-requirements.md) documents scheme-neutral comparison, identity collisions and one-pass address escaping. The local fixture scripts still exercise the UUID-shaped subset. Implementation and executable conformance testing of the broader rules remain future work.
+A qualified address identifies a catalog route. Even when an identity resembles a URL, it supplies no retrieval instruction. Existing UUID-shaped IDs and routes can stay as written. MVP-07 in the [candidate requirements](../project/04-mvp-requirements.md) documents scheme-neutral comparison, identity collisions and one-pass address escaping. The local fixture scripts still exercise the UUID-shaped subset. Implementation and executable conformance testing of the broader rules remain future work.
 
 ## Upstream alignment
 

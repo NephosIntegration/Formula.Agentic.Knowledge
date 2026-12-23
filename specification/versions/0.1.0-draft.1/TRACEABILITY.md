@@ -1,6 +1,6 @@
 # FAK draft traceability
 
-This map links the draft's normative sections to accepted decisions and [candidate MVP requirements](../../../docs/04-mvp-requirements.md). The named Gherkin-style scenarios are acceptance anchors. The OpenSpec deltas describe the work to establish this contract and the behavior to preserve. Neither this map nor the exercises adds normative requirements.
+This map links the draft's normative sections to accepted decisions and [candidate MVP requirements](../../../docs/project/04-mvp-requirements.md). The named Gherkin-style scenarios are acceptance anchors. The OpenSpec deltas describe the work to establish this contract and the behavior to preserve. Neither this map nor the exercises adds normative requirements.
 
 | Specification area | Decision rationale | Candidate acceptance anchors |
 |---|---|---|
@@ -14,7 +14,7 @@ This map links the draft's normative sections to accepted decisions and [candida
 
 The mandatory boundaries follow the problems identified in the decisions. Closed core fields catch otherwise ambiguous misspellings while the designated attributes remain open (D020/D030). Exact identity and scoped conflict reporting prevent competing claims from being silently conflated while leaving generation to producers (D014/D015). Anchors and pre-access boundary checks prevent the same locator from being read against different roots or outside permission (D017/D026). Layered outcomes avoid treating a partial check as complete proof (D023/D028). These constraints apply only where the relevant artifact, relationship or role is adopted.
 
-The project's versioned publication and catalog navigation are local practice under D028. See [Project publication acceptance](../../../docs/04-mvp-requirements.md#project-publication-acceptance) and the [advertised vocabulary](../../../docs/metadata-vocabulary.md#versioned-knowledge-publication-pattern). Neither contributes universal schema fields.
+The project's versioned publication and catalog navigation are local practice under D028. See [Project publication acceptance](../../../docs/project/04-mvp-requirements.md#project-publication-acceptance) and the [advertised vocabulary](../../../docs/reference/metadata-vocabulary.md#versioned-knowledge-publication-pattern). Neither contributes universal schema fields.
 
 The [worked architectural exercises](../../../docs/validation/architectural-scenario-exercises.md) guided five checks on scope. The contract keeps standalone participation viable, retains opaque identity, leaves vocabulary and listing policy to communities, distinguishes manifest claims from conformance, and preserves interoperable behavior across different implementations. Their conclusions are informative. The [conformance examples](../../../examples/conformance/0.1.0-draft.1/README.md) separate expected behavior from [observed tooling results](VERIFICATION.md).
 

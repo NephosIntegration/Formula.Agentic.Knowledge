@@ -4,13 +4,17 @@ title: "D025 — Prefer a collective per-record file-backed catalog"
 description: "Prefer individual record files forming a collective catalog without a mandatory aggregate index."
 x-fak-source-id: d025-file-backed-collective-catalog-source.301e5f3d-c967-4ace-93e7-0c89d2aebeee
 status: draft
+tags:
+  - catalog
+  - okf
+  - architecture
 ---
 
 # D025 — Prefer a collective per-record file-backed catalog
 
 **Status:** Founder-directed refinement for review. OKF Markdown supersedes standalone YAML entry files in the working examples. Other future storage representations remain possible.
 
-**Related:** [D013](d013-catalog-centered-knowledge-base.md), [D019](d019-catalog-discovery-and-provenance-ownership.md), [D020](d020-minimal-core-and-extensible-vocabulary.md), [D021](d021-minimal-manifest-and-registry-contracts.md), [MVP-01 and MVP-07](../04-mvp-requirements.md).
+**Related:** [D013](d013-catalog-centered-knowledge-base.md), [D019](d019-catalog-discovery-and-provenance-ownership.md), [D020](d020-minimal-core-and-extensible-vocabulary.md), [D021](d021-minimal-manifest-and-registry-contracts.md), [MVP-01 and MVP-07](../project/04-mvp-requirements.md).
 
 ## Context and alternatives
 
@@ -27,7 +31,7 @@ The first pilot used a single YAML list as a temporary expedient. The founder ex
 
 Use a catalog directory located by the base manifest. The preferred initial layout uses one OKF Markdown document per entry. Together the entries form the authoritative catalog. No monolithic unit list or separate generated index is a mandatory artifact. Record identity, role, source/reference locator and membership semantics remain the same; the identity comes from the record, not its filename. The pilot uses descriptor-plus-UUID filenames as a convention. This carries no identity semantics. Source paths retain the documented base-relative anchor.
 
-Use OKF `type: Catalog Entry` and keep discovery title and description at the top level. Put the logical role, unit ID and relationships in `x-fak-catalog-entry` as shown in the [logical model](../logical-data-model.md#catalog-entry). The mapping avoids a second type field with conflicting meaning at the same level. No catalog-entry ID or automatic `x-fak-source-id` follows from choosing Markdown. An OKF index may aid navigation but cannot establish membership.
+Use OKF `type: Catalog Entry` and keep discovery title and description at the top level. Put the logical role, unit ID and relationships in `x-fak-catalog-entry` as shown in the [logical model](../architecture/logical-data-model.md#catalog-entry). The mapping avoids a second type field with conflicting meaning at the same level. No catalog-entry ID or automatic `x-fak-source-id` follows from choosing Markdown. An OKF index may aid navigation but cannot establish membership.
 
 An optional body lets maintainers explain when or why to consult a unit. It is untrusted collection guidance. It cannot redefine the mapping, speak for the source, grant access or replace source attribution. Apply D026 at every hop. FAK relative locators retain the declaring manifest as anchor even when the document resides in a subdirectory. Ordinary Markdown links follow OKF conventions.
 

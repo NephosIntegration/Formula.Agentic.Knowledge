@@ -14,3 +14,5 @@ x-fak-catalog-entry:
 # Context and applicability
 
 Use this shared standard when reviewing feasibility scripts. Resolve the target through the permitted project base before relying on the guidance.
+
+Open [ENG-DOC-01 in the project catalog](../../../../catalog/engineering/human-first-source-documentation.1b681676-f4aa-43e3-a38a-fa041bbc4fcb.md) to see the destination entry.

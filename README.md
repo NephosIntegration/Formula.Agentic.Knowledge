@@ -6,7 +6,7 @@
 
 A standalone knowledge base should be straightforward to create, maintain and consume. Start with the shared interoperability foundation, then use optional capabilities when independently governed bases and communities need to collaborate. A simple collection can stay simple even when it participates in a larger ecosystem.
 
-**FAK provides the building blocks. Communities decide how to assemble them.** Explore the [foundations](docs/01-foundations.md) and the [adopter’s guide](docs/guides/adopting-and-composing-fak.md).
+**FAK provides the building blocks. Communities decide how to assemble them.** Explore the [foundations](docs/foundations/01-foundations.md) and the [adopter’s guide](docs/guides/adopting-and-composing-fak.md).
 
 ## Why Formula.Agentic.Knowledge?
 
@@ -23,7 +23,7 @@ This project approaches knowledge management as a means of empowering human inte
 - Support intentional ingestion, curation, consumption and feedback.
 - Validate knowledge contracts deterministically.
 
-These are the architectural objectives, not a claim that the capabilities are implemented. The initial [FAK Specification draft](specification/README.md) and its companion schemas are available for review. A production validator is planned separately.
+These are the architectural objectives, not a claim that the capabilities are implemented. The initial [FAK Specification draft](specification/README.md) and its version-specific schemas establish the unreleased contract baseline. The production reference validator is planned separately.
 
 ## Security notice for consumers
 
@@ -33,7 +33,7 @@ These are the architectural objectives, not a claim that the capabilities are im
 
 This repository also serves as a [working knowledge base](docs/knowledge-base-home.md). Its [manifest](knowledge.md) advertises its home, metadata vocabulary and [GitHub Issues feedback channel](https://github.com/NephosIntegration/Formula.Agentic.Knowledge/issues).
 
-The [working catalog](catalog/) uses OKF Markdown entries with structured FAK relationships and optional collection guidance. See the [entry example](docs/logical-data-model.md#catalog-entry) for how to find the designated source.
+The [working catalog](catalog/index.md) uses OKF Markdown entries with structured FAK relationships and optional collection guidance. See the [entry example](docs/architecture/logical-data-model.md#catalog-entry) for how to find the designated source.
 
 The optional [project registry](registry.md) advertises the project base. The [feasibility registry](examples/feasibility/registry.md) contains the separate federation experiment.
 
@@ -43,14 +43,15 @@ The optional [project registry](registry.md) advertises the project base. The [f
 |---|---|
 | [Adopting and composing FAK](docs/guides/adopting-and-composing-fak.md) | Practical patterns for individuals, teams and communities. |
 | [FAK Specification draft](specification/README.md) | Versioned public contract, structural schemas and conformance examples. |
-| [Foundations](docs/01-foundations.md) | Vision, philosophy and architectural principles, including PEP, PIE, KNP and PND. |
-| [Domain vocabulary](docs/domain-vocabulary.md) | Shared definitions and disambiguated framework terms. |
-| [Logical data model](docs/logical-data-model.md) | Entities, identities, nested relationships and draft fields. |
-| [Architecture](docs/03-architecture.md) | Conceptual model, responsibilities, lifecycle and boundaries. |
-| [Requirements](docs/04-mvp-requirements.md) | Candidate MVP capabilities and acceptance scenarios. |
-| [Decisions](docs/02-discovery-and-decisions.md) | Architectural rationale, alternatives and discovery baseline. |
-| [Roadmap](docs/05-roadmap.md) | Planned development, open decisions and deferred possibilities. |
-| [Engineering conventions](docs/engineering/README.md) | Shared architecture, documentation and specification practices. |
+| [Foundations](docs/foundations/01-foundations.md) | Vision, philosophy and architectural principles, including PEP, PIE, KNP and PND. |
+| [Domain vocabulary](docs/reference/domain-vocabulary.md) | Shared definitions and disambiguated framework terms. |
+| [Logical data model](docs/architecture/logical-data-model.md) | Entities, identities, nested relationships and draft fields. |
+| [Architecture](docs/architecture/03-architecture.md) | Conceptual model, responsibilities, lifecycle and boundaries. |
+| [Requirements](docs/project/04-mvp-requirements.md) | Candidate MVP capabilities and acceptance scenarios. |
+| [Decisions](docs/decisions/02-discovery-and-decisions.md) | Architectural rationale, alternatives and discovery baseline. |
+| [Roadmap](docs/project/05-roadmap.md) | Planned development, open decisions and deferred possibilities. |
+| [Knowledge authoring](docs/engineering/knowledge-organization-and-authoring.md) | Organizing, describing, moving and verifying project knowledge. |
+| [Documentation index](docs/index.md) | Browse project sources by responsibility. |
 
 ## License
 

@@ -12,3 +12,5 @@ x-fak-catalog-entry:
 # Context and applicability
 
 This synthetic former address exercises relocation. It records no historical membership in this collection.
+
+Open [PEP in the project catalog](../../../../catalog/foundations/progressive-extensibility-principle.f4d3ca45-9c31-4669-a61e-966514b06856.md) to see the destination entry.

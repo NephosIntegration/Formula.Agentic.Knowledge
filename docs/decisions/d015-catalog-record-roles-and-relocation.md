@@ -4,13 +4,17 @@ title: "D015 — Distinguish canonical records, membership references and reloca
 description: "Distinguish canonical, reference and redirect roles, with per-base identity uniqueness and relocation behavior."
 x-fak-source-id: d015-catalog-record-roles-and-relocation-source.e809e582-ce8f-41d5-9dca-af81078ac6f2
 status: draft
+tags:
+  - catalog
+  - identity
+  - federation
 ---
 
 # D015 — Distinguish canonical records, membership references and relocation redirects
 
 **Status:** Founder agreed to these record roles, declarative redirects and per-base unit identity uniqueness for MVP; effective upon approved merge. D027 establishes the nested draft shape; production resolution contract remains open.
 
-**Related:** [D004, D006, D011](../02-discovery-and-decisions.md), [D013](d013-catalog-centered-knowledge-base.md), [D014](d014-document-owned-identity.md), [MVP-04, MVP-05 and MVP-07](../04-mvp-requirements.md).
+**Related:** [D004, D006, D011](02-discovery-and-decisions.md), [D013](d013-catalog-centered-knowledge-base.md), [D014](d014-document-owned-identity.md), [MVP-04, MVP-05 and MVP-07](../project/04-mvp-requirements.md).
 
 ## Context and alternatives
 

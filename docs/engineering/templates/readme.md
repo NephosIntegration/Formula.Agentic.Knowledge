@@ -2,6 +2,8 @@
 
 [One or two sentences explaining the project, what it enables, and who it is for.]
 
+For a README adopted as a maintained knowledge source, follow the [knowledge authoring standard](../knowledge-organization-and-authoring.md).
+
 ## Why [project name]?
 
 [Describe the problem and why this project is useful. Keep the introduction focused on the reader and the project's differentiation.]

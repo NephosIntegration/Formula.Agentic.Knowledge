@@ -46,6 +46,8 @@ if ($LASTEXITCODE -ne 0) { throw "Release-index document check failed" }
 
 ## Observed results
 
+The table records the verification run for this specification baseline. The repository layout and working catalog have since evolved. See the [knowledge organization discovery exercises](../../../docs/validation/knowledge-organization-review.md) for the reorganized checkout. The original observations are preserved below.
+
 | Check | Observed outcome | Limits |
 |---|---|---|
 | AJV 8.18.0, Draft 2020-12 | 29 projected cases matched their expectations and 15 selected OKF projections passed structure from an isolated install of the tested packages. All local schema references loaded. | Schema success checks shape and lexical form. It does not confirm authorization, external retrieval, UTF-8 decoding of an address, identity continuity or scoped uniqueness. |

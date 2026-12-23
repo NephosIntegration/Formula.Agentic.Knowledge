@@ -4,6 +4,8 @@
 **Audience:** [stakeholders]  
 **Related:** [requirements, decisions, research, specifications]
 
+Use the [knowledge authoring standard](../knowledge-organization-and-authoring.md) when adopting this document into the project catalog.
+
 ## Purpose and drivers
 
 Problem, objectives, stakeholders, constraints, quality attributes and non-goals. Distinguish baseline, target and any transitional state where relevant.

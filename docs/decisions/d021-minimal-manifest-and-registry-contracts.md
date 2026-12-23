@@ -4,13 +4,17 @@ title: "D021 — Minimal knowledge base manifest and optional registry contracts
 description: "Define minimal standalone base and optional registry responsibilities and fields."
 x-fak-source-id: d021-minimal-manifest-and-registry-contracts-source.1b36ac02-1cf5-47a0-9426-da4ad707b036
 status: draft
+tags:
+  - catalog
+  - federation
+  - metadata
 ---
 
 # D021 — Minimal knowledge base manifest and optional registry contracts
 
 **Status:** Architectural minimum established under the founder's delegated direction; proposed for repository review and effective upon approved merge. The core and demonstrated optional fields follow the approved draft logical model, not a final production schema.
 
-**Related:** [D005, D009](../02-discovery-and-decisions.md), [D013](d013-catalog-centered-knowledge-base.md), [D014](d014-document-owned-identity.md), [D017](d017-source-locators-and-registry-free-resolution.md), [D019](d019-catalog-discovery-and-provenance-ownership.md), [D020](d020-minimal-core-and-extensible-vocabulary.md), [MVP-01, MVP-02 and MVP-07](../04-mvp-requirements.md).
+**Related:** [D005, D009](02-discovery-and-decisions.md), [D013](d013-catalog-centered-knowledge-base.md), [D014](d014-document-owned-identity.md), [D017](d017-source-locators-and-registry-free-resolution.md), [D019](d019-catalog-discovery-and-provenance-ownership.md), [D020](d020-minimal-core-and-extensible-vocabulary.md), [MVP-01, MVP-02 and MVP-07](../project/04-mvp-requirements.md).
 
 ## Context and rationale
 
@@ -35,7 +39,7 @@ The manifest need not include an OKF bundle, registry association, organizationa
 
 ### Home and vocabulary relationships
 
-When advertised, `home.id` and `vocabulary.id` identify units in the declaring base's catalog. Canonical and membership reference entries are eligible, and relocation redirects are ineligible. Either managed or unmanaged sources can serve these roles. Assess local eligibility separately from target and source resolution. An absent match in a completely inspected catalog is a relationship violation. If inspection is incomplete and existence cannot be established, disclose that the local relationship is unverified. An inaccessible external target or source leaves remote verification unverified while independently established local eligibility still stands. Retrieval requires independent authorization at each hop under D026. See the [logical model](../logical-data-model.md#manifest-and-registry) and MVP-01.
+When advertised, `home.id` and `vocabulary.id` identify units in the declaring base's catalog. Canonical and membership reference entries are eligible, and relocation redirects are ineligible. Either managed or unmanaged sources can serve these roles. Assess local eligibility separately from target and source resolution. An absent match in a completely inspected catalog is a relationship violation. If inspection is incomplete and existence cannot be established, disclose that the local relationship is unverified. An inaccessible external target or source leaves remote verification unverified while independently established local eligibility still stands. Retrieval requires independent authorization at each hop under D026. See the [logical model](../architecture/logical-data-model.md#manifest-and-registry) and MVP-01.
 
 ### Optional registry
 
@@ -65,7 +69,7 @@ Use OKF Markdown for the manifest and optional registry. The working conventions
 
 Moving from the earlier draft changes explicit manifest paths and requires coordinated updates to registry locators, direct reference hints, examples and fixture readers. IDs and locator anchors stay stable. OKF path conventions apply to native OKF fields. FAK extension fields follow [D017](d017-source-locators-and-registry-free-resolution.md). Neither manifest takes the place of an OKF bundle index. The presence of a registry does not trigger automatic discovery or enrollment.
 
-The [project manifest](../../knowledge.md) and [project registry](../../registry.md) exercise actual adoption. The [experimental registry](../../examples/feasibility/registry.md) serves the separate federation exercise. See the [logical data model](../logical-data-model.md#manifest-and-registry) for field ownership and MVP-01, MVP-02, MVP-07 and MVP-08 for candidate acceptance behavior.
+The [project manifest](../../knowledge.md) and [project registry](../../registry.md) exercise actual adoption. The [experimental registry](../../examples/feasibility/registry.md) serves the separate federation exercise. See the [logical data model](../architecture/logical-data-model.md#manifest-and-registry) for field ownership and MVP-01, MVP-02, MVP-07 and MVP-08 for candidate acceptance behavior.
 
 ### Optional implementation notes
 

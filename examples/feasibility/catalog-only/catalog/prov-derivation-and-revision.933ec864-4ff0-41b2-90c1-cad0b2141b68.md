@@ -13,4 +13,4 @@ x-fak-catalog-entry:
 
 # Context and applicability
 
-The locator identifies an external resource. Check permitted access and source provenance before relying on its contents.
+Read section 2.6, “Derivation and Revision,” in the [W3C PROV Model Primer](https://www.w3.org/TR/prov-primer/). Check permitted access and source provenance before relying on the external document.

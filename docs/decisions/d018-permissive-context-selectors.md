@@ -4,13 +4,17 @@ title: "D018 — Permit source-specific human-readable context selectors"
 description: "Allow human- and agent-readable context selectors without universal selector syntax."
 x-fak-source-id: d018-permissive-context-selectors-source.bd925e7a-88f2-49ba-b00a-1e9f2b9512fe
 status: draft
+tags:
+  - catalog
+  - metadata
+  - architecture
 ---
 
 # D018 — Permit source-specific human-readable context selectors
 
 **Status:** Founder agreed to permissive, human- and agent-readable context selectors; effective upon approved merge. D027 adopts source.selection; supported retrieval/evaluation mechanisms remain open.
 
-**Related:** [D003](../02-discovery-and-decisions.md), [D014](d014-document-owned-identity.md), [D016](d016-discovery-and-resolution-scope.md), [D017](d017-source-locators-and-registry-free-resolution.md), [MVP-06 and MVP-07](../04-mvp-requirements.md).
+**Related:** [D003](02-discovery-and-decisions.md), [D014](d014-document-owned-identity.md), [D016](d016-discovery-and-resolution-scope.md), [D017](d017-source-locators-and-registry-free-resolution.md), [MVP-06 and MVP-07](../project/04-mvp-requirements.md).
 
 ## Context and alternatives
 
