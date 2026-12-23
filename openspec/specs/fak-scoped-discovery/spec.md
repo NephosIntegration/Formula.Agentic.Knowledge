@@ -1,0 +1,132 @@
+# fak-scoped-discovery Specification
+
+## Purpose
+
+Defines discoverable catalog membership and scoped resolution across independently governed bases and registries.
+
+## Requirements
+
+### Requirement: Recursive catalog participation
+
+Catalog discovery SHALL inspect the declared root and ordinary subdirectories within permitted scope. A nonreserved Markdown document participates through its top-level `x-fak-catalog-entry` marker. Only exact lowercase `.md` suffixes are eligible. Reserved `index.md` and `log.md` and dot-prefixed files and subdirectories SHALL be excluded at every depth. Indexes and paths SHALL NOT establish membership. (D025 and MVP-01, MVP-07)
+
+#### Scenario: Nested entries and navigation
+
+- **WHEN** an authorized tree contains a marked nested entry, an unmarked OKF concept, a marked entry in a dot-prefixed subtree and a reserved index
+- **THEN** only the marked nonreserved entry participates
+
+#### Scenario: Redirect participates without current membership
+
+- **WHEN** a marked redirect is found in a nonreserved catalog document
+- **THEN** it is available for integrity checks and resolution of the former address but does not appear as current knowledge-unit membership
+
+#### Scenario: Invalid or unreadable candidate
+
+- **WHEN** a nonreserved candidate has a readable marker with invalid data or cannot be inspected
+- **THEN** an established violation is reported as such, while inability to inspect is disclosed without claiming complete discovery or absence
+
+### Requirement: Local locator anchors
+
+Relative FAK catalog, source and direct base locators SHALL be interpreted from the declaring base manifest directory. Relative registry base locators SHALL be interpreted from the registry directory. The logical address SHALL NOT serve as a locator by itself. (D017, D021, D025 and MVP-01, MVP-02)
+
+#### Scenario: Relocate an entry file within its catalog
+
+- **WHEN** an entry with an unchanged relative source locator is moved into a catalog subdirectory
+- **THEN** the source locator retains its manifest-relative anchor
+
+### Requirement: Scoped filesystem discovery and lookup
+
+File-backed traversal SHALL respect both the declared catalog root for discovery and independently authorized location boundaries for retrieval. For supported indirection, implementations SHALL verify its destination before traversal and detect cycles. Indirection support is optional. A destination that cannot be determined or safely accessed SHALL remain unverified without claiming complete discovery. (D017, D025, D026 and MVP-01, MVP-02, MVP-07)
+
+#### Scenario: Apparent in-root path redirects beyond a boundary
+
+- **WHEN** a catalog path appears local but a link or junction leads beyond the catalog root or permitted locations
+- **THEN** the path spelling does not authorize descent, the destination is not retrieved as a catalog member, and any affected limits are disclosed
+
+### Requirement: Targeted dependency resolution
+
+Consumers adopting targeted dependency resolution SHALL distinguish it from ordinary discovery. They SHALL resolve supported, relevant identified dependencies outside discovery only within independently authorized scope and SHALL NOT expand ordinary discovery by resolving them. Standalone participation requires no cross-base resolution. (D016, D017, D026 and MVP-02, MVP-06)
+
+#### Scenario: Resolve a permitted dependency outside discovery
+
+- **WHEN** a selected unit requires an identified dependency in a base outside ordinary discovery and the necessary route is independently authorized
+- **THEN** the consumer can resolve that dependency without searching or admitting unrelated units from that base
+
+#### Scenario: Interpret a source locator using configured capabilities
+
+- **WHEN** catalog guidance, descriptive attributes and an advertised vocabulary suggest how to interpret a source locator
+- **THEN** the consumer can use those hints with an independently configured capability, and it discloses an unsupported or unresolved interpretation without attempting retrieval
+
+### Requirement: Independently authorized retrieval
+
+Consumers SHALL establish permitted scope independently of retrieved content and check authority before each traversal or retrieval hop. Indirection, a registry registration, a redirect or a copied identity SHALL NOT expand permission. (D016, D025, D026 and MVP-02, MVP-06, MVP-07)
+
+#### Scenario: Denied hop causes no retrieval
+
+- **WHEN** a discovered reference, redirect, filesystem indirection or alternate locator leads outside its authorized boundary
+- **THEN** the consumer does not retrieve the destination or circumvent the denial through another route
+
+### Requirement: Explicit registry-membership authorization
+
+Consumers SHALL treat registry membership alone as discovery evidence. Authorization may depend on membership only when independently configured for a selected registry. That policy SHALL remain subject to location restrictions, existing permissions and explicit exclusions. (D016, D026 and MVP-02)
+
+#### Scenario: Selected registry policy permits only allowed destinations
+
+- **WHEN** an operator explicitly authorizes membership of a selected registry and two listed destinations differ in location permission
+- **THEN** only the separately permitted destination may be retrieved, an excluded destination is not fetched, and without the configured policy neither listing grants access by itself
+
+### Requirement: Resolution with optional registry context
+
+Consumers resolving a route SHALL respect established permitted base context, then an applicable selected registry, then an independently permitted direct hint as applicable under D017. They SHALL preserve explicit registry qualification and verify expected identities on retrieval. Conflicts and cycles SHALL be reported. (D015–D017, D021, D026 and MVP-02, MVP-05)
+
+#### Scenario: Direct lookup is usable independently
+
+- **WHEN** an authorized base-qualified reference names a destination usable through its direct hint and has no registry requirement
+- **THEN** a registry is not needed to resolve it when the base and unit identities match
+
+#### Scenario: A stale route and a denied route differ
+
+- **WHEN** a base-qualified registry route is stale and separately authorized direct fallback can verify the base
+- **THEN** the result discloses the stale route and fallback, and a denied destination cannot be treated as merely stale
+
+#### Scenario: Explicit registry and cycle boundaries
+
+- **WHEN** a named registry is unavailable or a reference chain revisits a base and unit identity pair
+- **THEN** no registry is silently substituted, and any established cycle is reported
+
+### Requirement: Independent version support
+
+Resolution SHALL assess each artifact under its declaring contract. Different supported versions SHALL interoperate when applicable relationship rules are satisfied. An unsupported target version SHALL be disclosed and shall leave dependent checks unverified without affecting independent established results. (D023, D028, D030 and MVP-02, MVP-07)
+
+#### Scenario: Well-formed unsupported contract version
+
+- **WHEN** a declaring document supplies a well-formed Semantic Versioning string that the assessor does not support
+- **THEN** the assessor reports the unsupported version and leaves dependent checks unverified without treating the declaration as malformed
+
+#### Scenario: Mixed contract versions
+
+- **WHEN** two linked bases declare distinct versions that the consumer supports
+- **THEN** the version difference alone causes no failure and the relationship is checked under the applicable contracts
+
+### Requirement: Attributed contextual consumption
+
+Consumers returning a unit or excerpt SHALL associate it, where known and permitted, with its canonical unit identity, originating base, designated source and managed source ID, retrieved location and observed revision, and relevant route or selector. Restricted details SHALL be withheld. No result serialization is prescribed. (D018, D019, D022, D026 and MVP-06)
+
+#### Scenario: Trace an excerpt to the observed source
+
+- **WHEN** an authorized reference and selector lead to an excerpt of a managed source with known unit and source identities, location and revision
+- **THEN** the returned excerpt retains those details and its originating base and route or selector where relevant, without exposing restricted location details or credentials
+
+### Requirement: Distinguish provenance and evidence claims
+
+Consumers SHALL preserve available source-claimed authorship, organizational attribution, contributors or generating actor and verification evidence as applicable. They SHALL distinguish author, generator, maintainer, reviewer and retrieving client, indicate unknown authorship, and separate catalog guidance and synthesis from attributed source evidence. Unverified context SHALL be disclosed. (D019, D022, D026 and MVP-06)
+
+#### Scenario: Preserve provenance in synthesis
+
+- **WHEN** a response combines two sources with different authorship and verification evidence and includes collection guidance
+- **THEN** source claims stay associated with their respective sources and the response distinguishes synthesis, guidance and observed verification from source authorship
+
+#### Scenario: Unverified context and source attribution
+
+- **WHEN** a permitted selection cannot be verified and its source has no known author
+- **THEN** the response discloses both limitations and avoids attributing collection guidance to the source

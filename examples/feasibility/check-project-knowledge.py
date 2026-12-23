@@ -19,6 +19,8 @@ from uuid import UUID
 
 import yaml
 
+from catalog_fixture import read_document, read_entry
+
 
 def require(condition, explanation):
     """Fail with an actionable message, even under Python's optimization flag."""
@@ -39,19 +41,33 @@ def read_concept(path):
 
 def check_project(root):
     """Reconcile canonical records with the project concept set and indexes."""
-    manifest = yaml.safe_load((root / "knowledge.yml").read_text(encoding="utf-8"))
+    manifest_path = root / "knowledge.md"
+    manifest = read_document(manifest_path, "x-fak-knowledge-base")
     catalog = root / manifest["catalog"]
     concepts = {}
-    for path in (root / "docs").rglob("*.md"):
-        metadata = read_concept(path)
-        if metadata and metadata.get("type"):
-            concepts[path.resolve()] = metadata
+    # A revision has an independent OKF index. The managed release index
+    # is checked separately as a document, outside these bundle roots.
+    publication = root / "specification"
+    release_source = publication / "README.md"
+    revisions = sorted(p for p in (publication / "versions").iterdir() if (p / "SPEC.md").is_file())
+    require(bool(revisions), "missing versioned specification source")
+    require(not (publication / "index.md").exists(), "publication directory is not an enclosing OKF bundle")
+    bundle_roots = (root / "docs", *revisions)
+    concepts[release_source] = read_concept(release_source)
+    require(bool(concepts[release_source]), "release index needs managed OKF frontmatter")
+    for bundle_root in bundle_roots:
+        for path in bundle_root.rglob("*.md"):
+            metadata = read_concept(path)
+            if metadata and metadata.get("type"):
+                concepts[path.resolve()] = metadata
 
     seen_ids = set()
     seen_sources = Counter()
     source_uuids = {}
     entries_by_id = {}
-    native_count = 0
+    unmanaged_count = 0
+    revision_sources = {revision / "SPEC.md": [] for revision in revisions}
+    release_entries = []
     # Each OKF source owns one UUID. A source path is not its identity;
     # record this mapping only for this bounded, local project inventory.
     for path, metadata in concepts.items():
@@ -59,8 +75,10 @@ def check_project(root):
         require(source_uuid not in source_uuids, f"{path.name}: duplicate managed source UUID")
         source_uuids[source_uuid] = path
 
-    for file in sorted(catalog.glob("*.yml")):
-        record = yaml.safe_load(file.read_text(encoding="utf-8"))
+    # These pilots exercise known flat fixtures. They do not test the full
+    # recursive discovery contract or opaque identifier comparison.
+    for file in sorted(catalog.glob("*.md")):
+        record = read_entry(file)
         require(record["type"] == "canonical", f"{file.name}: expected project canonical entry")
         require("target" not in record, f"{file.name}: canonical entry has a target")
         # The UUID is the immutable suffix of the unit ID. Source UUIDs
@@ -71,14 +89,14 @@ def check_project(root):
         seen_ids.add(unit_uuid)
         entries_by_id[unit_uuid] = record
         relationship = record.get("source")
-        require(isinstance(relationship, dict) and relationship.get("type") in ("managed", "native"),
-                f"{file.name}: expected a managed or native source relationship")
-        # Native sources participate through the unit ID and locator, not a
+        require(isinstance(relationship, dict) and relationship.get("type") in ("managed", "unmanaged"),
+                f"{file.name}: expected a managed or unmanaged source relationship")
+        # Unmanaged sources participate through the unit ID and locator, not a
         # fabricated Formula source ID. Do not fetch external content here.
-        if relationship["type"] == "native":
+        if relationship["type"] == "unmanaged":
             require("id" not in relationship and relationship.get("location"),
-                    f"{file.name}: invalid native fixture relationship")
-            native_count += 1
+                    f"{file.name}: invalid unmanaged fixture relationship")
+            unmanaged_count += 1
             continue
         require("id" in relationship, f"{file.name}: missing managed source ID")
         source_uuid = UUID(relationship["id"].rsplit(".", 1)[1])
@@ -87,6 +105,10 @@ def check_project(root):
         require(source_uuids.get(source_uuid) == source, f"{file.name}: source UUID mismatch")
         metadata = concepts[source]
         seen_sources[source] += 1
+        if source in revision_sources:
+            revision_sources[source].append(record)
+        if source == release_source:
+            release_entries.append(record)
         # Project-local convention: whole-source discovery fields are literal
         # projections. Selected entries intentionally use their own summaries.
         # This is not a general equality rule for catalog titles/descriptions.
@@ -100,6 +122,8 @@ def check_project(root):
     require(set(seen_sources) == set(concepts), "catalog and embedded source sets differ")
     require(not (seen_ids & set(source_uuids)), "pilot unit/source UUIDs must be independent")
     require(any(count > 1 for count in seen_sources.values()), "missing shared-source example")
+
+    check_publication_series(release_entries, revision_sources)
 
     # The populated project fixture intentionally exercises optional fields.
     # Resolve advertised unit IDs through the existing catalog rather than
@@ -116,31 +140,124 @@ def check_project(root):
             and bool(feedback["guidance"].strip()), "missing project feedback advertisement")
     require(bool(manifest["attribution"]["organization"]) and bool(manifest["attributes"]),
             "missing descriptive project attribution/attributes")
-    require(native_count > 0, "missing native project example")
+    require(unmanaged_count > 0, "missing unmanaged project example")
     feedback_example = root / "examples/feasibility/feedback-example.md"
     require(feedback_example.is_file(), "missing unreviewed feedback fixture")
     # Ensure the example is not adopted by this catalog. This does not
     # establish that a real agent will ignore a malicious issue or passage.
     require(all(row["source"]["location"] != str(feedback_example.relative_to(root))
                 for row in entries_by_id.values()), "unreviewed feedback was cataloged")
-    print("PASS populated home, vocabulary, feedback, attribution, attributes and native source")
+    print("PASS populated home, vocabulary, feedback, attribution, attributes and unmanaged source")
+
+    # Inspect the operational registry after proving standalone discovery.
+    # The one-entry assertion protects against accidentally advertising the
+    # synthetic federation base outside its experiment.
+    registry_path = root / "registry.md"
+    registry = read_document(registry_path, "x-fak-registry")
+    require(len(registry["bases"]) == 1, "project registry must list only the project base")
+    advertised = registry["bases"][0]
+    require((registry_path.parent / advertised["location"]).resolve() == manifest_path.resolve(),
+            "project registry: locator does not name the project manifest")
+    require(UUID(advertised["id"].rsplit(".", 1)[1]) == UUID(manifest["id"].rsplit(".", 1)[1]),
+            "project registry: advertised base UUID mismatch")
+    print("PASS project registry locates only the actual project base")
 
     # The native OKF indexes are human-facing directory navigation, not a
     # competing Formula catalog. Check their simple Markdown link convention
     # here rather than inventing a general Markdown index parser.
     for source, metadata in concepts.items():
+        if source == release_source:
+            continue  # This managed document has no enclosing OKF index.
         index = source.parent / "index.md"
         lines = index.read_text(encoding="utf-8").splitlines()
         wanted = f"* [{metadata['title']}]({source.name}) - {metadata['description']}"
         require(lines.count(wanted) == 1, f"{source.relative_to(root)}: missing or duplicate index entry")
-    # Check that the root index links each adopted child directory once.
-    root_index = (root / "docs/index.md").read_text(encoding="utf-8")
-    for directory in {source.parent for source in concepts if source.parent != root / "docs"}:
-        relative = directory.relative_to(root / "docs").as_posix() + "/"
-        require(len(re.findall(r"\]\(" + re.escape(relative) + r"\)", root_index)) == 1,
-                f"root index: missing or duplicate directory {relative}")
+    # Check child directory navigation only from its own bundle root. A
+    # specification-bundle directory is not a child of the docs bundle.
+    for bundle_root in bundle_roots:
+        root_index = (bundle_root / "index.md").read_text(encoding="utf-8")
+        children = {source.parent for source in concepts
+                    if source.is_relative_to(bundle_root) and source.parent != bundle_root}
+        for directory in children:
+            relative = directory.relative_to(bundle_root).as_posix() + "/"
+            require(len(re.findall(r"\]\(" + re.escape(relative) + r"\)", root_index)) == 1,
+                    f"{bundle_root.name} index: missing or duplicate directory {relative}")
     print(f"PASS {len(concepts)} embedded sources, {len(seen_ids)} distinct unit UUIDs, "
-          f"{len(source_uuids)} source UUIDs, {native_count} native entries, shared source and matching native indexes")
+          f"{len(source_uuids)} source UUIDs, {unmanaged_count} unmanaged entries, shared source and matching native indexes")
+
+
+def check_publication_series(release_entries, revision_sources):
+    """Check the project's local version-series metadata against whole units.
+
+    The fixture's identifiers use UUID-shaped identity components, so strip
+    the descriptor before comparing. Only this project's policy is exercised.
+    An ordinary FAK catalog can omit all of the publication attributes.
+    """
+    def identity(identifier):
+        """Extract the opaque suffix while ignoring its descriptive prefix."""
+        return identifier.split(".", 1)[1]
+
+    require(len(release_entries) == 1, "expected one managed release-index unit")
+    release = release_entries[0]
+    require("selection" not in release["source"], "release index must designate its whole source")
+    release_key = identity(release["id"])
+    attrs = release["attributes"]
+    require("specification_version" not in attrs, "the index is not itself a version")
+    current = identity(attrs["current_version"]["id"])
+
+    whole_units = {}
+    for source, records in revision_sources.items():
+        whole = check_specification_units(source, records)
+        key = identity(whole["id"])
+        whole_units[key] = whole
+        for record in records:
+            attrs = record["attributes"]
+            require(attrs["specification_version"] == source.parent.name,
+                    f"{record['id']}: version metadata must match its source directory")
+            require(identity(attrs["version_series"]["id"]) == release_key,
+                    f"{record['id']}: points to the wrong version series")
+            require("current_version" not in attrs, f"{record['id']}: current designation belongs on the index")
+            if record is not whole:
+                require("previous_version" not in attrs, f"{record['id']}: predecessor belongs on a complete revision")
+    require(current in whole_units, "current_version must designate a complete cataloged revision")
+    for key, record in whole_units.items():
+        predecessor = record["attributes"].get("previous_version")
+        if predecessor:
+            other = identity(predecessor["id"])
+            require(other != key and other in whole_units, "predecessor must name a different complete revision")
+    if len(whole_units) == 1:
+        require("previous_version" not in whole_units[current]["attributes"], "first revision has no predecessor")
+    print(f"PASS release index designates a whole revision and {len(whole_units)} revision bundle(s) point to its series")
+
+
+def check_specification_units(source, records):
+    """Verify the adopted whole specification and its heading-based selections.
+
+    The project catalog uses a small, explicit Heading convention for this
+    source. Check headings in the known Markdown file and distinct discovery
+    summaries. FAK itself does not require a heading selector or interpreter.
+    """
+    text = source.read_text(encoding="utf-8")
+    headings = set(re.findall(r"^## (.+)$", text, re.MULTILINE))
+    whole = [record for record in records if "selection" not in record["source"]]
+    selected = [record for record in records if "selection" in record["source"]]
+    require(len(whole) == 1 and len(selected) >= 2,
+            "specification needs one whole unit and several selected units")
+    selections = set()
+    descriptions = {whole[0]["description"]}
+    for record in selected:
+        selection = record["source"]["selection"]
+        # partition keeps the prefix and returns the literal heading after it.
+        prefix, separator, heading = selection.partition(": ")
+        require(prefix == "Heading" and separator and heading in headings,
+                f"{record['id']}: missing specification heading")
+        require(heading not in selections, f"{record['id']}: duplicate selected heading")
+        require(record["description"] not in descriptions,
+                f"{record['id']}: expected distinct collection discovery description")
+        selections.add(heading)
+        descriptions.add(record["description"])
+    print(f"PASS {source.parent.name} source shared by one whole unit and {len(selected)} selected units")
+    return whole[0]
 
 
 if __name__ == "__main__":

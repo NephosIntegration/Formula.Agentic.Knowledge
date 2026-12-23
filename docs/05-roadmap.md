@@ -30,11 +30,11 @@ The architectural direction is recorded in [D012](decisions/d012-okf-adoption.md
 | Step | Deliverable | Review boundary |
 |---|---|---|
 | Representation scope | D012: internal OKF representation, external references retained, incremental dogfooding | Confirm boundaries and reuse strategy |
-| Bundle and discovery model | D013: catalog-centered base; optional embedded OKF and home document; all maintained units cataloged | Verify catalog-only, embedded and mixed examples; refine native OKF index integration without duplicate membership |
+| Bundle and discovery model | D013: catalog-centered base; optional embedded OKF and home document; all maintained units cataloged | Review D025 Markdown discovery boundaries and catalog-only, embedded and mixed examples; refine native OKF index integration without duplicate membership |
 | Identity and mobility | D014/D027: independent unit and source identity, canonical catalog mapping and provisional OKF extension; resolve O01–O03 and O07 as relevant, including feasibility of the adopted identifier/address grammar, upstream alignment and D015's declarative redirects | Preserve identity independently of base/bundle and distinguish relocation from replacement |
 | Provenance, vocabulary and lifecycle | D019: catalog-first discovery, canonical content/provenance; D020: minimal required core and optional base vocabularies; D022: reuse native OKF provenance/lifecycle, use PROV as architectural reference and defer richer machinery; refine O05, O07, O08 and O13 | Minimal descriptive contract; no mandatory Semantic Web stack or governance engine |
 | Conformance and portability | D023: separate native OKF, Formula schema and integrity layers; explicit versioned contracts; refine O06, O09–O12 as needed | Reuse tooling where appropriate; validate structure separately from trust and behavior |
-| Feasibility and adoption | [First project knowledge base pilot](validation/dogfood-pilot.md): two existing concepts in the preferred per-record collective catalog (D025), native OKF checks and independent identity assertions; [Federation and relocation pilot](validation/federation-pilot.md): 12 fixture checks passed; founder-approved per-base unit UUID uniqueness recorded in D015 and candidate Gherkin scenarios; [project documentation adoption](validation/project-adoption.md): expanded the catalog to 21 project concepts while preserving native operational documents | Review evidence and remaining contract questions before implementation; prepare OpenSpec changes when ready |
+| Feasibility and adoption | [First project knowledge base pilot](validation/dogfood-pilot.md): two existing concepts in the preferred per-record collective catalog (D025), native OKF checks and independent identity assertions; [Federation and relocation pilot](validation/federation-pilot.md): 12 fixture checks passed; founder-approved per-base unit identity uniqueness recorded in D015 and candidate Gherkin scenarios; [project documentation adoption](validation/project-adoption.md): expanded the catalog to 21 project concepts while preserving native operational documents | Review evidence and remaining contract questions before implementation; prepare OpenSpec changes when ready |
 
 The initial decision does not prescribe a bundle location, extension names, implementation language or dependency installation. Do not migrate operational project files simply to make them OKF concepts. Keep proposals and acceptance criteria distinct from demonstrated results.
 
@@ -44,11 +44,11 @@ Following the [federation pilot](validation/federation-pilot.md), [project docum
 
 | ID / question | Current disposition | Remaining work / owner |
 |---|---|---|
-| O01 — UUID encoding, readable descriptor, equality and revision semantics | Architecture established | D014 fixes readable descriptor.UUID syntax, UUID equality and identity independent of revisions/placement. OpenSpec contract design: generation default, lexical tests and descriptor diagnostics. Upstream ID alignment is not a gate. |
+| O01 — Identity representation, readable descriptor, equality and revision semantics | Architecture established | D014 defines opaque participant-assigned identity, exact comparison and independence from revision or placement. Draft full lexical rules and exercise qualified address encoding. Upstream ID alignment is not a gate. |
 | O02 — Canonical reference syntax and resolution after a move | Architecture established | D014–D017 and D026 establish addresses, roles, per-base uniqueness, targeted scope, lookup priority, authorized fallback, conflict and chain integrity. Specify exact mechanisms and exercise no-fetch/identity scenarios in OpenSpec. |
-| O03 — Minimum contextual representation | Architecture established | D018/D027 permit separately identified selected units in managed or native sources; specify and test explicit source relationships; defer universal selector tooling. |
+| O03 — Minimum contextual representation | Architecture established | D018/D027 permit separately identified selected units in managed or unmanaged sources; specify and test explicit source relationships; defer universal selector tooling. |
 | O04 — Base/registry identity and discovery location | Architecture established | D017/D021 and D026 establish identity, local anchors, registry membership and permission boundary. Specify concrete locator syntax, authorization mechanisms and tests in OpenSpec. Defer broad remote/provider adapters. |
-| O05 — Core metadata and vocabulary | Ready for contract specification | D020/D021/D027 establish required responsibilities, nested YAML shapes, optional vocabulary and flexible attributes. Define production field constraints and extension handling in the first OpenSpec change. No mandatory classification vocabulary. |
+| O05 — Core metadata and vocabulary | Ready for contract specification | D020/D021/D027 establish required responsibilities, nested relationships in manifests and OKF catalog frontmatter, optional vocabulary and flexible attributes. Define production field constraints and extension handling in the first OpenSpec change. No mandatory classification vocabulary. |
 | O06 — Schema versioning and conformance | Ready for contract specification | D023 establishes distinct native/structural/integrity checks and independent contract versioning. Specify version field/value and inheritance, safe parsing, JSON Schema dialect and pinned upstream tool compatibility before coding; no migration system. |
 | O07 — Canonical versus membership metadata | Architecture established | D019/D020 allow collection-tailored titles and descriptions; known literal projections may be reconciled, source evidence remains distinct, differing summaries alone are not violations. Specify optional attribute conventions in OpenSpec. |
 | O08 — Provenance and revision | Architecture established | D022 uses optional OKF/native provenance plus available source revision evidence. Specify preservation/reporting examples in relevant OpenSpec changes; defer richer lineage, digest automation and provenance graphs. |
@@ -70,7 +70,7 @@ The founder accepted the need for recovery through independently authorized loca
 
 | Responsibility | Owner / interpretation |
 |---|---|
-| Unit UUID, canonical source mapping and record role | Formula catalog; managed source UUID must match source.id independently (D014/D015/D027) |
+| Unit identity, canonical source mapping and record role | Formula catalog; managed source identity must match source.id independently (D014/D015/D027) |
 | Source-owned title, description, content and author/provenance evidence where available | Canonical representation; never overridden by a catalog label or reference |
 | Discovery title and concise description | Maintainer of the catalog record; may faithfully project or summarize the source for discovery |
 | Tags, domain, audience, applicability, local maturity/adoption annotations | Collection-specific metadata and optional vocabulary; not universal source claims or access policy |
@@ -84,7 +84,7 @@ D019, D020, architecture and candidate Gherkin now distinguish valid collection-
 
 ### O01/O03 — Resolved vocabulary, identity and source selection
 
-Founder approved [D027](decisions/d027-unit-source-identity-and-vocabulary.md), the [domain vocabulary](domain-vocabulary.md), and [logical data model](logical-data-model.md). The earlier implicit self-reference or containing-unit alternative was rejected. Unit IDs remain unchanged; managed sources receive separate source UUIDs; explicit nested source/target relationships and source selection support independently identified units within a single managed or native source. The draft qualified address uses `unit.` rather than `asset.`. D015's uniqueness, D019's tailored discovery descriptions and D026's security boundaries are unchanged. The dogfood example catalogs PEP and KNP individually in the existing foundations document.
+Founder approved [D027](decisions/d027-unit-source-identity-and-vocabulary.md), the [domain vocabulary](domain-vocabulary.md), and [logical data model](logical-data-model.md). The earlier implicit self-reference or containing-unit alternative was rejected. Unit IDs remain unchanged; managed sources receive separate source UUIDs; explicit nested source/target relationships and source selection support independently identified units within a single managed or unmanaged source. The draft qualified address uses `unit.` rather than `asset.`. D015's uniqueness, D019's tailored discovery descriptions and D026's security boundaries are unchanged. The dogfood example catalogs PEP and KNP individually in the existing foundations document.
 
 Review [refactored feasibility evidence](validation/unit-source-refactor.md) and [expanded base-manifest dogfooding](validation/manifest-dogfood.md) and the updated candidate scenarios. No production validator, resolver, selector language, migration utility, separate source catalog or inline content is introduced. Reconsider shared locator descriptors only when maintenance warrants it. OpenSpec remains the next specification gate.
 
@@ -107,7 +107,7 @@ Review [refactored feasibility evidence](validation/unit-source-refactor.md) and
 
 ## Risks and guardrails
 
-- **Identity resolution:** A UUID does not locate a unit; require a workable minimal reference strategy and document limits.
+- **Identity resolution:** An identity value does not locate a unit; require a workable minimal reference strategy and document limits.
 - **Over-engineering:** Reject premature provider frameworks, mandatory hierarchies and extensive vocabularies using PEP.
 - **Under-engineering:** Demonstrate reference reuse and movement early; do not hard-code identity to physical paths.
 - **Knowledge poisoning / prompt injection:** Treat sources and feedback as data, not instructions. Separate candidate and maintained content; classify authority contextually; require intentional adoption and appropriate review. Schema checks are not a trust guarantee. D026 requires consumer-controlled access and per-hop authorization, returned authorship/provenance and a specific security design gate for future MCP.
@@ -122,7 +122,7 @@ Review [refactored feasibility evidence](validation/unit-source-refactor.md) and
 1. Maintain the established GitHub repository as the authoritative, version-controlled project baseline. The original discovery archive is a historical snapshot, not the maintained source of truth.
 2. Iterate architecture and open decisions with ChatGPT and repository-aware tools. Keep agreed changes in versioned Markdown rather than solely in conversation.
 3. Use Codex to create small reproducible examples and test feasibility. Avoid claiming implementation or conformance before evidence.
-4. Initialize OpenSpec when ready and translate the reviewed MVP behaviors into change proposals, design/spec/tasks. Make changes incremental and explicitly note non-goals.
+4. Use the initialized OpenSpec workspace to translate reviewed MVP behaviors into development changes when ready. Make changes incremental and explicitly note non-goals.
 5. Choose detailed implementation tools after contract needs are clear; D029 selects TypeScript/Node.js for the separate validator change. Run schema/structural tests and behavioral evaluations; document failures and risks.
 6. Re-evaluate future work using PEP, maintaining PIE's emphasis on human understanding and purposeful collaboration.
 

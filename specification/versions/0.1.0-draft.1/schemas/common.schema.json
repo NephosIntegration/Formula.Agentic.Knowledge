@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/NephosIntegration/Formula.Agentic.Knowledge/schemas/0.1.0-draft.1/common.schema.json",
+  "title": "Common",
+  "description": "Shared lexical and field constraints from SPEC sections 3–5. The strings are already parsed JSON-compatible scalar values. The address grammar checks encoded form only.",
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*\\.[\\s\\S]+(?![\\s\\S])",
+      "description": "ASCII descriptor followed by the first period and a nonempty literal identity. Unicode scalar validity is checked at the data boundary. Descriptors are excluded from equality."
+    },
+    "qualifiedAddress": {
+      "type": "string",
+      "pattern": "^(?:[rR][eE][gG][iI][sS][tT][rR][yY]\\.[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*\\.(?:[A-Za-z0-9._~-]|%[0-9A-Fa-f]{2})+/)?[bB][aA][sS][eE]\\.[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*\\.(?:[A-Za-z0-9._~-]|%[0-9A-Fa-f]{2})+/[uU][nN][iI][tT]\\.[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*\\.(?:[A-Za-z0-9._~-]|%[0-9A-Fa-f]{2})+(?![\\s\\S])",
+      "description": "Typed complete route with optional registry segment. Outside schema, decode the identity text once as strict UTF-8 after validating structure."
+    },
+    "relativeLocator": {
+      "type": "string",
+      "pattern": "^(?![A-Za-z]:)[^/\\\\\\u0000]+(?:/[^/\\\\\\u0000]+)*/?(?![\\s\\S])",
+      "description": "Literal portable relative local path. A trailing slash is for a directory. Filesystem interpretation, authorization and boundary checks occur outside schema."
+    },
+    "contractVersion": {
+      "type": "string",
+      "const": "0.1.0-draft.1",
+      "description": "Version of this schema set. Determine a declaring document’s version and support before selecting its schema."
+    },
+    "attributes": {
+      "type": "object",
+      "description": "Open descriptive metadata with JSON-compatible values. Local vocabulary can explain these values without extending FAK core fields."
+    },
+    "catalogUnit": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier",
+          "description": "Local catalog unit identifier. Resolve against the declaring catalog by the identity component."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "description": "Optional advertised relationship when wrapped in its owning field."
+    }
+  }
+}

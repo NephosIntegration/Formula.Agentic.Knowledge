@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/NephosIntegration/Formula.Agentic.Knowledge/schemas/0.1.0-draft.1/managed-source.schema.json",
+  "title": "Managed Source",
+  "description": "Projection of the top-level x-fak-source-id from a managed OKF source document. Upstream OKF fields and cross-artifact matching have separate checks.",
+  "type": "object",
+  "properties": {
+    "x-fak-source-id": {
+      "$ref": "common.schema.json#/$defs/identifier",
+      "description": "ID owned by the managed source. Match its identity component against a canonical entry source.id."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "x-fak-source-id"
+  ]
+}

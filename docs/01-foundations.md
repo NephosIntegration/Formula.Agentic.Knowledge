@@ -12,6 +12,10 @@ status: draft
 
 ## Vision
 
+**FAK should make the simple things simple and the sophisticated things possible.**
+
+A standalone knowledge base should be straightforward to create, maintain and consume. The same small, dependable interoperability foundation should let independently governed participants build a sophisticated federation as their needs grow. Carry this objective into the public specification introduction. PEP and PND limit required machinery, PIE keeps people in charge of adoption, KNP preserves authoritative relationships, and Representation Independence gives implementations room to differ.
+
 Formula for Agentic Knowledge (FAK), developed in the Formula.Agentic.Knowledge repository, is a domain-neutral framework for organizing, governing, discovering, managing and consuming knowledge in human and agentic environments. Here "governing" means providing conventions and information that support governance; it does not imply a mandatory governance engine or centralized authority.
 
 Engineering is the founder's primary initial application. As Joshua Williams put it during discovery, "I am an engineer and I engineer my way through the world." The project applies engineering discipline to agentic assistance rather than restricting the knowledge itself to engineering.
@@ -72,7 +76,31 @@ The founder's reflection is the origin of this named principle in our project. T
 
 **Founder's reflection — editorial synthesis of Joshua Williams's discussion, not a verbatim quotation or a claim of world-first invention.** Traditional deterministic software often needs rigid contracts because it cannot reliably interpret variation or ambiguity. Humans and probabilistic AI agents can work with context, variation and incomplete information, creating freedom to use fewer constraints. Organization still matters: we need enough shared structure and tooling to cooperate predictably and prevent chaos, while distinguishing incompatibility from harmless diversity. Overly restrictive rules may actively discourage adoption. The opportunity is to constrain what must be interoperable, rather than every detail an intelligent participant could reasonably interpret.
 
+**The objective is interoperability, not uniformity for its own sake.** Before making a rule mandatory, ask what could go wrong if two participants made different choices. Distinguish three cases.
+
+- **Mandatory interoperability requirements** address a specific ambiguity, incompatibility, integrity problem or security risk. Before using `MUST` or `MUST NOT`, explain the failure the rule prevents and why a recommendation would be insufficient.
+- **Recommended authoring practices** help people read, write and maintain knowledge. Use normative `SHOULD` when departing from a recommendation has meaningful consequences that authors need to weigh. Give purely aesthetic preferences as informative guidance.
+- **Permitted representational variation** leaves participants free to express the same information in different ways. Consumers and validators must accept permitted variations, even when their own authoring conventions differ.
+
+For example, lowercase can make descriptors visually consistent. Descriptor spelling has no effect on identity. Producers choose a stable spelling for the opaque identity component, and exact comparisons avoid disagreements between readers. Structural field names serve a different purpose. A mapping can contain both `id` and `ID` with different values. Exact field names prevent readers from disagreeing about which value governs.
+
 PND complements PEP: PEP limits speculative capabilities; PND limits unnecessary constraints. KNP governs authoritative relationships and redundancy; Representation Independence preserves freedom of representation. Neither human nor AI interpretation is infallible; report uncertainty rather than fabricating resolution.
+
+Participants choose which optional capabilities, relationships and mechanisms to adopt. The adopter assumes applicable conformance, maintenance and operational responsibilities within its declared scope. Within that scope, behavior needs to be predictable wherever participants rely on it to cooperate.
+
+Each knowledge base and registry governs its own resources, identities, policies, contract version and maintenance. References, registry membership and advertised relationships transfer no governance and create no transitive adoption or operational obligations. Consumers choose which contract versions, relationships and optional behaviors to support within their claimed roles. Unsupported behavior can limit specific operations or assessments. Unrelated checks retain their own results. Disclose any resulting assessment limits.
+
+#### Justifying mandatory constraints
+
+For a significant `MUST` or `MUST NOT`, record the concrete failure it prevents and the interoperability, integrity, security or ambiguity concern at stake. Explain why guidance would be insufficient and why the proposed constraint is the least restrictive practical choice. Compare realistic alternatives, including whether they preserve the same guarantee, and state available workarounds and the consequences of omitting the requirement. Identify who is obligated and when. A rule may govern every conforming artifact, a particular relationship, an adopted capability or a specific role claim. Scale the rationale to the consequence of the decision.
+
+When an implementation departs from the proposed approach, distinguish three outcomes.
+
+- An alternative allowed by the contract preserves equivalent interoperability.
+- The participant can still cooperate with reduced functionality or assurance and disclose that limit.
+- The participant cannot claim the affected conformance behavior.
+
+The [identity assessment](decisions/d014-document-owned-identity.md#identity-requirement-assessment) illustrates this discipline. Stable local record lookup and continuity across an explicitly claimed move prevent different failures. The justification must show which identities each behavior needs and assess the cost of imposing them on standalone participants.
 
 Apply strict required fields, identity grammar, role relationships and applicable referential checks. Keep domain metadata, selectors, relevance, descriptions and categorization flexible; preserve unknown permitted attributes. Security and permissions remain explicit consumer responsibilities, not fuzzy judgments delegated to untrusted content. See [D030](decisions/d030-conformance-roles-and-extension-boundaries.md) and existing D018/D020/D023/D026. PND is a design principle, not a separate executable capability.
 
@@ -123,13 +151,38 @@ This founder-endorsed supporting principle draws on relational data modeling and
 
 **Implications:**
 
-- Maintain a designated canonical unit and source mapping; reuse the unit UUID across catalogs instead of minting duplicate logical identities simply for membership.
-- Treat a base UUID plus unit UUID as the unique catalog-record identity (D015); separate source identity, location and contextual selection from membership and immutable identity. Reuse resolvable relationships rather than duplicating canonical content or physical locators where doing so is practical.
+- Maintain a designated canonical unit and source mapping; reuse the unit identity across catalogs instead of minting duplicate logical identities simply for membership.
+- Treat a base identity plus unit identity as the unique catalog-record identity (D015); separate source identity, location and contextual selection from membership and immutable identity. Reuse resolvable relationships rather than duplicating canonical content or physical locators where doing so is practical.
 - Preserve referential integrity and expose conflicting claims rather than silently merging them. Authorization and attribution remain independent responsibilities (D026); a matching identifier or valid relationship establishes neither trust nor access.
 - Permit catalog/registry discovery descriptions, local annotations and traceable future caches, indexes and publications to differ appropriately from source content (D019/D020). Do not equate a collection-facing summary with a competing canonical claim; reconcile known stale source projections without automatic rewriting.
 - Use the simplest useful cardinalities and integrity constraints. Do not introduce surrogate record IDs, a normalized physical database schema, mandatory joins, a synchronization service, or an exhaustive metadata ontology merely to emulate relational design.
 
 See the [conceptual cardinality model](03-architecture.md#knowledge-normalization-and-conceptual-cardinalities) for the relational analogy. KNP explains existing D014/D015/D019 and MVP-01/MVP-04/MVP-05/MVP-06/MVP-07 boundaries, and informs D027’s adopted unit/source identity distinction, explicit relationships and independently cataloged source selections.
+
+## Scenario-driven architectural validation
+
+An architectural principle earns its place by helping us make decisions. A realistic scenario can show where a principle protects interoperability, where a constraint goes too far, or where two design choices conflict. Scenario-driven architectural validation is a design and evaluation method.
+
+1. **Identify the principle.** State the behavior it is meant to influence.
+2. **Construct a realistic scenario.** Describe the participants, their objective and the tension they encounter.
+3. **Identify the problem.** Explain what could fail or impose unnecessary work.
+4. **Explore alternatives.** Include simpler choices and challenge the current design.
+5. **Establish invariants.** Identify what must hold under every viable choice.
+6. **Identify permitted variation.** Determine what participants can choose independently while preserving interoperability.
+7. **Evaluate the result.** Walk through the scenario, including failure paths, and examine what each alternative asks of participants.
+8. **Record evidence and consequences.** Capture the rationale, trade-offs, limitations, relevant acceptance scenarios and open questions. Distinguish proposed evidence from observations.
+
+A scenario can reveal an interoperability failure, a contradiction, a missing extension point or a principle that offers little practical guidance. A useful outcome may be to relax a constraint, clarify a boundary, document a limitation or leave the choice with participants.
+
+| Form of evaluation | What to examine |
+|---|---|
+| Deterministic conformance | Check static artifact and relationship conformance, including required structures, identity comparisons, relationship integrity and address syntax. Separately, test deterministic consumer behavior at the execution boundary. Verify authorization before retrieval and verify that an unauthorized reference or redirect hop causes no retrieval. Static JSON Schema validation cannot establish that enforcement. |
+| Invariant-based interoperability | Vary identity generation, metadata vocabularies, optional capabilities or permitted representations. Check that participants preserve the same shared guarantees despite those differences. |
+| Interpretive and qualitative evaluation | Use representative tasks, evidence and human review to assess relevance, context, uncertainty and whether an agent distinguishes recommendations from requirements and respects local conventions. Multiple responses can meet the same criteria. |
+
+Architectural exercises compare designs and identify evidence worth gathering. Formal specification conformance tests check applicable requirements against the versioned contract. Executable software tests observe a particular implementation. Human or agent evaluations examine judgment and behavior against stated criteria. These forms of evidence complement one another. Each supports a claim within its own scope, and none proves the architecture universally correct.
+
+See the [worked architectural scenario exercises](validation/architectural-scenario-exercises.md) and the separate [candidate MVP acceptance scenarios](04-mvp-requirements.md).
 
 ## Explicit non-claims
 

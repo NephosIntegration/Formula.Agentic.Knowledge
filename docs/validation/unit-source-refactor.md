@@ -6,7 +6,7 @@
 
 The 22 previously cataloged units retain their UUIDs. Each adopted source now owns a separate, freshly generated source UUID in OKF frontmatter. Three new documents (domain vocabulary, logical data model and D027) are cataloged. PEP and KNP each have a new independent catalog entry selecting their section within the existing foundations source, alongside the whole-source entry. No knowledge content was copied to create those two selections. The project now contains 25 managed sources and 27 canonical unit entries. The catalog-only base continues to carry one membership reference and one native external entry.
 
-The unreleased manifest and registry contract version is 0.2-draft. The address segment is unit rather than asset. The existing old draft is not a supported compatibility format; Git retains the earlier state. The examples continue to use per-entry YAML without a second source directory.
+The pilot exercised the `unit.` address segment and individual YAML catalog entries without a separate source directory.
 
 ## Reproduce
 

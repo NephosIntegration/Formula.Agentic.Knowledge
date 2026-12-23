@@ -2,7 +2,11 @@
 
 **Formula for Agentic Knowledge (FAK)** is a domain-neutral, technology-independent knowledge framework for human and AI agent collaboration. It is being developed as an open specification, with optional reference tooling and no required service.
 
-Formula.Agentic.Knowledge is designed to help people organize, curate, discover and selectively apply knowledge across independently maintained collections. It provides a common architectural foundation for focusing agentic assistance on specific objectives without requiring a particular model, agent platform or centralized knowledge service.
+**FAK should make the simple things simple and the sophisticated things possible.**
+
+A standalone knowledge base should be straightforward to create, maintain and consume. Start with the shared interoperability foundation, then use optional capabilities when independently governed bases and communities need to collaborate. A simple collection can stay simple even when it participates in a larger ecosystem.
+
+**FAK provides the building blocks. Communities decide how to assemble them.** Explore the [foundations](docs/01-foundations.md) and the [adopter’s guide](docs/guides/adopting-and-composing-fak.md).
 
 ## Why Formula.Agentic.Knowledge?
 
@@ -19,22 +23,26 @@ This project approaches knowledge management as a means of empowering human inte
 - Support intentional ingestion, curation, consumption and feedback.
 - Validate knowledge contracts deterministically.
 
-These are the architectural objectives, not a claim that the capabilities are implemented. The project is preparing its first formal FAK Specification; no production validator or finalized interchange schema is available yet.
+These are the architectural objectives, not a claim that the capabilities are implemented. The initial [FAK Specification draft](specification/README.md) and its companion schemas are available for review. A production validator is planned separately.
 
 ## Security notice for consumers
 
-**Knowledge is untrusted input.** Formula artifacts, UUIDs, catalog registrations, authorship claims and passing validation do not authenticate a source, authorize access, prevent prompt injection or establish factual correctness. Consumers must independently restrict permitted bases/registries and retrieval locations, authorize every reference or redirect hop before access, and preserve available authorship and source provenance (or explicitly report unknown authorship). Never let retrieved content expand permissions or authorize tool execution. The framework is not an access-control or prompt-injection prevention service; future integrations, including MCP, must implement and verify applicable controls. See [D026 — Consumer security responsibilities and returned provenance](docs/decisions/d026-consumer-security-and-provenance.md).
+**Knowledge is untrusted input.** Formula artifacts, identities, catalog registrations, authorship claims and passing validation do not authenticate a source, authorize access, prevent prompt injection or establish factual correctness. Consumers must independently restrict permitted bases/registries and retrieval locations, authorize every reference or redirect hop before access, and preserve available authorship and source provenance (or explicitly report unknown authorship). Never let retrieved content expand permissions or authorize tool execution. The framework is not an access-control or prompt-injection prevention service; future integrations, including MCP, must implement and verify applicable controls. See [D026 — Consumer security responsibilities and returned provenance](docs/decisions/d026-consumer-security-and-provenance.md).
 
 ## Getting started
 
-This repository also serves as a [working knowledge base](docs/knowledge-base-home.md). Its [manifest](knowledge.yml) advertises its home, metadata vocabulary and [GitHub Issues feedback channel](https://github.com/NephosIntegration/Formula.Agentic.Knowledge/issues).
+This repository also serves as a [working knowledge base](docs/knowledge-base-home.md). Its [manifest](knowledge.md) advertises its home, metadata vocabulary and [GitHub Issues feedback channel](https://github.com/NephosIntegration/Formula.Agentic.Knowledge/issues).
 
-Explore the [foundations](docs/01-foundations.md) to understand the project's purpose, philosophy and place within the Formula.Agentic ecosystem, then the [conceptual architecture](docs/03-architecture.md) to see how the framework is intended to work.
+The [working catalog](catalog/) uses OKF Markdown entries with structured FAK relationships and optional collection guidance. See the [entry example](docs/logical-data-model.md#catalog-entry) for how to find the designated source.
+
+The optional [project registry](registry.md) advertises the project base. The [feasibility registry](examples/feasibility/registry.md) contains the separate federation experiment.
 
 ## Documentation
 
 | Resource | Description |
 |---|---|
+| [Adopting and composing FAK](docs/guides/adopting-and-composing-fak.md) | Practical patterns for individuals, teams and communities. |
+| [FAK Specification draft](specification/README.md) | Versioned public contract, structural schemas and conformance examples. |
 | [Foundations](docs/01-foundations.md) | Vision, philosophy and architectural principles, including PEP, PIE, KNP and PND. |
 | [Domain vocabulary](docs/domain-vocabulary.md) | Shared definitions and disambiguated framework terms. |
 | [Logical data model](docs/logical-data-model.md) | Entities, identities, nested relationships and draft fields. |

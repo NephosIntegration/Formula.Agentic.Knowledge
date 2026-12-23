@@ -21,22 +21,22 @@ import uuid
 
 import yaml
 
+from catalog_fixture import DOCUMENT_TYPES, read_document, read_entry
+
 
 class FixtureError(Exception):
     """A deliberate, fixture-specific resolution failure."""
 
 
-def read_mapping(path):
-    """Read one known fixture YAML mapping; fail clearly if it is unavailable."""
+def read_mapping(path, extension="x-fak-knowledge-base"):
+    """Load an explicitly located manifest or registry in the scratch tree.
+
+    The caller supplies the expected registry role when applicable. Preserve
+    the unavailable-file diagnostic used by the resolution failure cases.
+    """
     if not path.is_file():
         raise FixtureError(f"unavailable file: {path.name}")
-    # SafeLoader does not construct arbitrary Python objects. This pilot does
-    # not check duplicate YAML keys; that belongs to the eventual validator.
-    with path.open(encoding="utf-8") as stream:
-        value = yaml.safe_load(stream)
-    if not isinstance(value, dict):
-        raise FixtureError(f"expected a mapping: {path.name}")
-    return value
+    return read_document(path, extension)
 
 
 def identity(identifier):
@@ -69,10 +69,10 @@ def records(manifest_path):
     if not directory.is_dir():
         raise FixtureError("missing catalog directory")
     result = {}
-    for path in sorted(directory.glob("*.yml")):
-        record = read_mapping(path)
+    for path in sorted(directory.glob("*.md")):
+        record = read_entry(path)
         # Do not derive missing unit identity from a filename or target.
-        # The same invariant applies to every entry type, including native.
+        # The same invariant applies to every entry type, including entries for unmanaged sources.
         if not record.get("id"):
             raise FixtureError("missing required unit ID")
         key = identity(record["id"])
@@ -90,7 +90,7 @@ def find_base(current, expected, hint, registry, allowed_root):
     manifest; registry entries anchor at the registry file.
     """
     if registry is not None:
-        matches = [entry for entry in read_mapping(registry)["bases"]
+        matches = [entry for entry in read_mapping(registry, "x-fak-registry")["bases"]
                    if identity(entry["id"]) == expected]
         if len(matches) > 1:
             raise FixtureError("duplicate registry entry")
@@ -139,14 +139,20 @@ def resolve(start, unit_id, allowed_root, registry=None, excluded=()):
                 raise FixtureError("contradictory canonical target")
             if relationship["type"] == "managed" and not relationship.get("id"):
                 raise FixtureError("missing managed source ID")
+            # Identity participation is independent of location. Check it
+            # before returning an unverified external locator.
+            if relationship["type"] not in ("managed", "unmanaged"):
+                raise FixtureError("unknown source type")
+            if relationship["type"] == "unmanaged" and "id" in relationship:
+                raise FixtureError("unexpected unmanaged source ID")
             if urlparse(locator).scheme in ("http", "https"):
-                # Preserve native source and selector, but do not perform
+                # Preserve unmanaged source and selector, but do not perform
                 # network access or claim source verification in the script.
                 return record, None
             path = (manifest_path.parent / locator).resolve()
             if not path.is_relative_to(allowed_root) or not path.is_file():
                 raise FixtureError("unavailable local source")
-            if relationship["type"] == "native":
+            if relationship["type"] == "unmanaged":
                 return record, path.relative_to(allowed_root)
             # The known managed fixtures use YAML frontmatter delimiters.
             text = path.read_text(encoding="utf-8")
@@ -154,7 +160,7 @@ def resolve(start, unit_id, allowed_root, registry=None, excluded=()):
                 raise FixtureError("missing concept frontmatter")
             frontmatter = yaml.safe_load(text.split("---\n", 2)[1])
             # Compare source identity to the explicit relationship, not the
-            # requested unit UUID. Native local files need no frontmatter.
+            # requested unit UUID. Unmanaged local files need no frontmatter.
             if not frontmatter.get("x-fak-source-id") or identity(frontmatter["x-fak-source-id"]) != identity(relationship["id"]):
                 raise FixtureError("managed source UUID mismatch")
             return record, path.relative_to(allowed_root)
@@ -175,9 +181,25 @@ def resolve(start, unit_id, allowed_root, registry=None, excluded=()):
 
 
 def write_mapping(path, value):
-    """Create a synthetic test mapping in the temporary snapshot only."""
+    """Write a scratch manifest or rebuild a Markdown entry from a logical row.
+
+    Use only on disposable fixtures. PyYAML rewrites formatting and this
+    experiment carries only the envelope fields used by these tests.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(yaml.safe_dump(value, sort_keys=False), encoding="utf-8")
+    # The fixture paths distinguish manifests from entries. Preserve any
+    # existing body while rewriting the logical data used by a test.
+    extension = "x-fak-knowledge-base" if path.name == "knowledge.md" else "x-fak-catalog-entry"
+    body = ""
+    if path.exists():
+        body = path.read_text(encoding="utf-8").split("---\n", 2)[2]
+    fields = dict(value)
+    header = {"type": DOCUMENT_TYPES[extension]}
+    for field in ("title", "description"):
+        if field in fields:
+            header[field] = fields.pop(field)
+    header[extension] = fields
+    path.write_text("---\n" + yaml.safe_dump(header, sort_keys=False) + "---\n" + body, encoding="utf-8")
 
 
 def expect_failure(label, expected, action):
@@ -194,9 +216,9 @@ def expect_failure(label, expected, action):
 def exercise(root):
     """Run direct, registry and relocation scenarios against controlled copies."""
     fixture = root / "examples" / "feasibility"
-    second = fixture / "catalog-only" / "knowledge.yml"
-    registry = fixture / "registry.yml"
-    project = root / "knowledge.yml"
+    second = fixture / "catalog-only" / "knowledge.md"
+    registry = fixture / "registry.md"
+    project = root / "knowledge.md"
     _, second_entries = records(second)
     assert not (second.parent / "docs").exists()
     ref, ref_path = next(pair for pair in second_entries.values() if pair[0]["type"] == "reference")
@@ -213,15 +235,23 @@ def exercise(root):
     write_mapping(ref_path, ref)
     actual_external, disposition = resolve(second, external["id"], root)
     assert actual_external["source"]["selection"] == external["source"]["selection"] and disposition is None
-    print("PASS native external record and selector preserved (external content unverified by script)")
+    print("PASS unmanaged external record and selector preserved (external content unverified by script)")
+    # An external identifier can be descriptive metadata, but copying the
+    # unit ID into an unmanaged relationship cannot make it a managed source.
+    external_path = second_entries[identity(external["id"])][1]
+    invalid = dict(external["source"], id=external["id"])
+    write_mapping(external_path, dict(external, source=invalid))
+    expect_failure("unmanaged source ID", "unexpected unmanaged source ID",
+                   lambda: resolve(second, external["id"], root))
+    write_mapping(external_path, external)
     target_base, _ = split_target(ref["target"]["address"])
     expect_failure("excluded dependency", "target base excluded",
                    lambda: resolve(second, unit, root, excluded=(target_base,)))
-    wrong = dict(ref, target=dict(ref["target"], base={"location": "knowledge.yml"}))
+    wrong = dict(ref, target=dict(ref["target"], base={"location": "knowledge.md"}))
     write_mapping(ref_path, wrong)
     expect_failure("wrong base locator", "base UUID mismatch",
                    lambda: resolve(second, unit, root))
-    write_mapping(ref_path, dict(ref, target=dict(ref["target"], base={"location": "absent/knowledge.yml"})))
+    write_mapping(ref_path, dict(ref, target=dict(ref["target"], base={"location": "absent/knowledge.md"})))
     expect_failure("unavailable base", "unavailable file",
                    lambda: resolve(second, unit, root))
     write_mapping(ref_path, ref)
@@ -318,9 +348,9 @@ def exercise(root):
     old_record, old_record_path = project_entries[identity(unit)]
     destination = fixture / "relocated"
     new_base_id = "relocated-feasibility.eced0865-0c96-4879-a9a7-e39654c6b07b"
-    destination_manifest = destination / "knowledge.yml"
+    destination_manifest = destination / "knowledge.md"
     write_mapping(destination_manifest, {
-        "contract_version": "0.2-draft", "id": new_base_id,
+        "contract_version": project_manifest["contract_version"], "id": new_base_id,
         "title": "Temporary relocation", "description": "Scratch-only move.",
         "catalog": "catalog/"})
     new_record_path = destination / "catalog" / old_record_path.name
@@ -332,13 +362,13 @@ def exercise(root):
     write_mapping(new_record_path, old_record)
     redirect = {"id": unit, "type": "redirect",
                 "target": {"address": f"base.{new_base_id}/unit.{unit}",
-                           "base": {"location": "examples/feasibility/relocated/knowledge.yml"}}}
+                           "base": {"location": "examples/feasibility/relocated/knowledge.md"}}}
     # Replacing the old canonical record, rather than copying it, removes the
     # competing canonical claim while preserving the old qualified address.
     write_mapping(old_record_path, redirect)
     new_canonical, new_source = resolve(second, unit, root)
     assert new_canonical["id"] == unit and (root / new_source).read_bytes() == original_bytes
-    assert read_mapping(old_record_path)["type"] == "redirect"
+    assert read_entry(old_record_path)["type"] == "redirect"
     print("PASS relocated canonical record and document: old reference resolves, UUID and bytes preserved")
 
     # If the former base still includes the unit, a reference can preserve
@@ -358,19 +388,19 @@ def exercise(root):
     write_mapping(old_record_path, redirect)
     write_mapping(new_record_path, {"id": unit, "type": "redirect",
                                    "target": {"address": ref["target"]["address"],
-                                              "base": {"location": "../../../knowledge.yml"}}})
+                                              "base": {"location": "../../../knowledge.md"}}})
     expect_failure("redirect cycle", "cycle in qualified addresses",
                    lambda: resolve(second, unit, root))
     write_mapping(new_record_path, old_record)
     # Same UUID, distinct filenames, ambiguous qualified address.
-    write_mapping(destination / "catalog" / "duplicate.yml", old_record)
+    write_mapping(destination / "catalog" / "duplicate.md", old_record)
     expect_failure("duplicate record UUID", "ambiguous duplicate record UUID",
                    lambda: resolve(second, unit, root))
-    (destination / "catalog" / "duplicate.yml").unlink()
+    (destination / "catalog" / "duplicate.md").unlink()
     # A redirect and membership in the same base would also compete for
     # one qualified address. D015 now adopts this uniqueness rule; the
     # fixture demonstrates the failure but is not a production validator.
-    write_mapping(project.parent / "catalog" / "ambiguous-membership.yml", membership)
+    write_mapping(project.parent / "catalog" / "ambiguous-membership.md", membership)
     expect_failure("redirect plus membership", "ambiguous duplicate record UUID",
                    lambda: resolve(second, unit, root))
 
@@ -384,14 +414,14 @@ def main():
         # the small second base/registry. The resolver reads only the selected
         # concept content; copying the full contiguous tree keeps all catalog
         # locators valid as the project adopts additional documents.
-        for relative in ("knowledge.yml",):
+        for relative in ("knowledge.md",):
             target = root / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(repo / relative, target)
-        for relative in ("catalog", "docs", "examples/feasibility/catalog-only"):
+        for relative in ("catalog", "docs", "specification", "examples/feasibility/catalog-only"):
             shutil.copytree(repo / relative, root / relative)
-        target = root / "examples/feasibility/registry.yml"
-        shutil.copy2(repo / "examples/feasibility/registry.yml", target)
+        target = root / "examples/feasibility/registry.md"
+        shutil.copy2(repo / "examples/feasibility/registry.md", target)
         exercise(root)
     print("Completed fixture exercise; temporary mutations removed.")
 
