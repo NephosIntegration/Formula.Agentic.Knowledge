@@ -2,7 +2,7 @@
 
 These are design experiments, not supported framework tooling or published schema examples. The repository's adopted OKF sources and selected units form the project base; this directory introduces a catalog-only base and an optional registry. Its OKF Markdown entries describe knowledge without embedding the designated sources.
 
-- `registry.md`: locates both bases for the experiment. The [root registry](../../registry.md) advertises only the actual project base.
+- `registry.md`: locates both bases for the experiment. The [root registry](../../registry.md) advertises the project and adopter bases.
 - `catalog-only/knowledge.md`: describes the second base, its catalog and purpose.
 - `catalog-only/catalog/`: contains a shared reference to an existing project concept, a canonical entry for the external W3C PROV Primer and an explicitly synthetic relocation redirect to PEP.
 - [feedback-example.md](feedback-example.md): synthetic unreviewed report, not submitted or cataloged.
@@ -11,6 +11,8 @@ These are design experiments, not supported framework tooling or published schem
 The [FAK conformance examples](../conformance/0.1.0-draft.1/README.md) are maintained separately. The feasibility scripts here demonstrate historical and working local cases, including recursive enumeration of our local catalog and UUID-shaped test values. They do not exercise all allowed identifiers or filesystem shapes in the draft specification.
 
 The project inventory checks the source documentation, catalog navigation and each specification version within their independent OKF bundles. It checks the release index as a standalone managed document. The catalog exercise verifies release designation, version-series relationships and distinct whole and selected units that share the managed-source identity on `specification/versions/0.1.0-draft.1/SPEC.md`. The heading checks are local fixture assertions. They do not impose a FAK selector grammar.
+
+For a walkthrough of assembling and checking the adopter kit, see [Rehearse the adopter base offline](../adopter-packaging.md).
 
 ## Reading the examples
 
@@ -33,7 +35,7 @@ The federation script copies its inputs to a temporary directory before changing
 
 These results record the earlier Markdown conversion and its assessment scopes.
 
-The working examples now use OKF Markdown for both manifests and both registries. The project check resolves the one entry in the root registry to the actual project manifest. The federation exercise uses its own two-base registry and still covers both direct and registry-assisted resolution. All 27 federation checks passed.
+The working examples now use OKF Markdown for both manifests and both registries. At the time, the project check resolved the root registry’s single entry to the project manifest. The registry now also lists the adopter base. The federation exercise uses its own two-base registry and still covers both direct and registry-assisted resolution. All 27 federation checks passed.
 
 ### OKF validation scopes
 
