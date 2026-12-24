@@ -18,4 +18,4 @@
 - Checked 110 local links and 27 heading anchors across 11 documents on the README and adoption routes. Rendered the diagram and reviewed 375 px and 1200 px layouts in Chromium with GitHub-style light and dark CSS. There was no horizontal overflow.
 - Strict OpenSpec validation passed for the change and four maintained specs. The conformance script matched 29 schema expectations, 15 OKF projections and seven YAML probes. Both feasibility scripts passed. The OKF v0.3 validator reported zero errors across the six documented scopes and 22 warnings, including expected warnings for the isolated release index. Findings for the edited `docs/` bundle matched the base commit. `git diff --check` passed.
 
-See [the draft’s verification report](../../../specification/versions/0.1.0-draft.1/VERIFICATION.md) for check scopes and their limits.
+See [the draft’s verification report](../../../../specification/versions/0.1.0-draft.1/VERIFICATION.md) for check scopes and their limits.
