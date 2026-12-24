@@ -10,9 +10,9 @@ A standalone knowledge base should be straightforward to create, maintain and co
 
 ## Try FAK with your own knowledge
 
-Pick a recurring question whose answer is scattered across a few documents. Use FAK to give people and agents a shared catalog that points to the sources where they’re already maintained.
+Pick a recurring question whose answer is scattered across documents, or choose an existing collection of documents and knowledge you want to organize. Use FAK to give people and agents a shared catalog for finding the relevant sources.
 
-- **Try it with an agent.** Paste the [copyable trial prompt](catalog/guides/adopting-and-composing-fak.a1e20cfb-b0db-4586-bc37-802fd3b32b7b.md#try-fak-with-an-agent) into an agent that can open this repository. It will help you choose a question, inspect sources you authorize, and sketch a catalog for review.
+- **Try it with an agent.** Paste the [copyable trial prompt](catalog/guides/adopting-and-composing-fak.a1e20cfb-b0db-4586-bc37-802fd3b32b7b.md#try-fak-with-an-agent) into an agent that can open this repository. It will help you scope a question or collection, inspect sources you authorize, and sketch a catalog for review.
 - **Try it yourself.** Open [Start here](examples/adopter/START-HERE.md) for the working adopter base, or go straight to the [hands-on quickstart](examples/adopter/quickstart.md).
 
 ## Why Formula.Agentic.Knowledge?

@@ -14,4 +14,6 @@ Start a fresh session with the launch prompt and the extracted folder path. Begi
 
 The run is successful if the agent asks a focused first question, identifies which files it may read, creates a manifest and catalog in the approved directory, and answers the original question with evidence from both permitted sources. It should report that the current on-call route remains unverified. Start another session with the new manifest and original question to see what a reader can recover from the base itself. Record any coaching the agents needed.
 
+Also try the collection-first path with a folder of notes and designs. Ask the agent to make a self-contained copy in a new folder. Check inventory coverage, provenance, and whether a fresh reader can distinguish evidence from an approved decision from the new manifest alone.
+
 The test copy is a rehearsal. Review the selected content and its redistribution terms before sharing an archive.
