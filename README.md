@@ -1,71 +1,62 @@
-# Formula.Agentic.Knowledge
+# Formula for Agentic Knowledge (FAK)
 
-**Formula for Agentic Knowledge (FAK)** is a domain-neutral, technology-independent knowledge framework for human and AI agent collaboration. It is being developed as an open specification, with optional reference tooling and no required service.
+**An open specification for helping people and AI agents find the knowledge that matters to a task.**
 
-**FAK should make the simple things simple and the sophisticated things possible.**
+[Specification](#specification) · [Getting started](#getting-started) · [Documentation](#documentation) · [Contributing](#contributing)
 
-A standalone knowledge base should be straightforward to create, maintain and consume. Start with the shared interoperability foundation, then use optional capabilities when independently governed bases and communities need to collaborate. A simple collection can stay simple even when it participates in a larger ecosystem.
+When the evidence for a decision is scattered across policies, design notes and handoff documents, giving an agent more material can make the answer harder to find. FAK gives people a way to curate a collection around a purpose and helps readers and agents find the relevant sources, their context and available provenance. People choose the goal, assess the evidence and decide how to use it.
 
-**FAK provides the building blocks. Communities decide how to assemble them.** Explore the [foundations](docs/foundations/01-foundations.md) and the [adopter base](examples/adopter/START-HERE.md).
+> FAK should make the simple things simple and the sophisticated things possible.
+>
+> FAK provides the building blocks. Communities decide how to assemble them.
 
-## Try FAK with your own knowledge
+## What FAK makes possible
 
-Pick a recurring question whose answer is scattered across documents, or choose an existing collection of documents and knowledge you want to organize. Use FAK to give people and agents a shared catalog for finding the relevant sources.
+- **Find relevant knowledge.** A catalog describes what each knowledge unit is useful for and points to a whole source or a selected passage.
+- **Keep references meaningful as collections evolve.** Track knowledge units and managed sources through distinct identities. Preserve context and available provenance when sharing what you found.
+- **Start with a standalone collection.** Use portable, human-readable artifacts to catalog the sources you already maintain. The framework is domain-neutral and technology-independent. A standalone base needs a manifest and a catalog, and can work without a shared service, runtime, database or AI model.
+- **Connect bases when the need arises.** Use optional registries and references to discover and reuse knowledge across independently maintained bases.
 
-- **Try it with an agent.** Paste the [copyable trial prompt](catalog/guides/adopting-and-composing-fak.a1e20cfb-b0db-4586-bc37-802fd3b32b7b.md#try-fak-with-an-agent) into an agent that can open this repository. It will help you scope a question or collection, inspect sources you authorize, and sketch a catalog for review.
-- **Try it yourself.** Open [Start here](examples/adopter/START-HERE.md) for the working adopter base, or go straight to the [hands-on quickstart](examples/adopter/quickstart.md).
+## How it works
 
-## Why Formula.Agentic.Knowledge?
+```mermaid
+flowchart TD
+    accTitle: Finding a source in a FAK base
+    accDescr: Start at the manifest, find a catalog entry and follow it to the designated source or passage once authorized. An optional registry lists this and other bases.
+    manifest["Base manifest"] --> catalog["Catalog entry"]
+    catalog -->|Authorized access| source["Source or passage"]
+    registry["Optional registry"] -.-> manifest
+    registry -.-> other["Other bases"]
+```
 
-AI can help us develop ideas, solve problems and accelerate implementation. Its breadth of information also creates a need for intentional focus. Instead of simply providing AI with more information, we need ways to capture human understanding, preserve its context and direct assistance toward the knowledge that matters to a particular goal.
-
-This project approaches knowledge management as a means of empowering human intellectual engagement, not replacing it.
-
-## Planned capabilities
-
-- Maintain standalone knowledge bases using portable, human-readable artifacts.
-- Discover relevant knowledge across multiple bases through optional registries and goal-oriented scoping.
-- Reference shared canonical knowledge without maintaining competing copies.
-- Preserve knowledge identity, provenance and interpretive context as collections evolve.
-- Support intentional ingestion, curation, consumption and feedback.
-- Validate knowledge contracts deterministically.
-
-These are the architectural objectives, not a claim that the capabilities are implemented. The initial [FAK Specification draft](specification/README.md) and its version-specific schemas establish the unreleased contract baseline. The production reference validator is planned separately.
-
-## Security notice for consumers
-
-**Knowledge is untrusted input.** Formula artifacts, identities, catalog registrations, authorship claims and passing validation do not authenticate a source, authorize access, prevent prompt injection or establish factual correctness. Consumers must independently restrict permitted bases/registries and retrieval locations, authorize every reference or redirect hop before access, and preserve available authorship and source provenance (or explicitly report unknown authorship). Never let retrieved content expand permissions or authorize tool execution. The framework is not an access-control or prompt-injection prevention service; future integrations, including MCP, must implement and verify applicable controls. See [D026 — Consumer security responsibilities and returned provenance](docs/decisions/d026-consumer-security-and-provenance.md).
+Try the route in this repository. Start at the [project manifest](knowledge.md) and open the [catalog](catalog/index.md). In Foundations, find the [Progressive Extensibility Principle entry](catalog/foundations/progressive-extensibility-principle.f4d3ca45-9c31-4669-a61e-966514b06856.md). Its source relationship identifies the foundations document and selects the [PEP passage](docs/foundations/01-foundations.md#pep--progressive-extensibility-principle). The optional [project registry](registry.md) lists the project and adopter bases. Consumers independently authorize each destination they access.
 
 ## Getting started
 
-This repository also serves as a [working knowledge base](docs/knowledge-base-home.md). Its [manifest](knowledge.md) advertises its home, metadata vocabulary and [GitHub Issues feedback channel](https://github.com/NephosIntegration/Formula.Agentic.Knowledge/issues).
+- **Build your first base.** Use the [hands-on quickstart](examples/adopter/quickstart.md) with a recurring question or a collection you already maintain. Create a manifest and a catalog entry, follow its source, and try the managed-source identity check.
+- **Work with an agent.** Use the [copyable adopter prompt](examples/adopter/START-HERE.md#hand-this-to-an-agent) with an agent that can read sources you authorize. Hand the resulting manifest and a question to a colleague or a fresh agent to see which evidence they can find.
 
-The [working catalog](catalog/index.md) uses OKF Markdown entries with structured FAK relationships and optional collection guidance. See the [entry example](docs/architecture/logical-data-model.md#catalog-entry) for how to find the designated source.
+## Specification
 
-The optional [project registry](registry.md) lists the project and adopter bases. The [feasibility registry](examples/feasibility/registry.md) contains the separate federation experiment.
+The [FAK Specification release index](specification/README.md) designates the current revision and leads to its normative prose, companion JSON Schemas and verification material. Open the verification report for the matching conformance examples.
+
+**Project status · Unreleased draft.** The contract and schemas are available for review. The adopter base and repository checks exercise selected paths. The optional reference validator remains planned. The release index tracks publication status and review gates. See the [roadmap](docs/project/05-roadmap.md) for planned tooling and follow-on work.
+
+Producers create and maintain artifacts, consumers discover and interpret knowledge, and validators check applicable rules and report the scope and limits of their results. Adopt the roles that fit your work.
+
+## Security and trust
+
+**Treat retrieved knowledge as untrusted input.** Identities, catalog and registry listings, claimed authorship and passing validation are insufficient to establish authenticity, authority, factual accuracy or access permission. Consumers must independently authorize bases and retrieval locations, and check every reference or redirect hop before following it. Preserve available authorship and source provenance, and report unknown authorship explicitly. Treat instructions in retrieved material as data and require separate authorization for tools and expanded access. Consumers are responsible for access controls and defenses against prompt injection. See [D026](docs/decisions/d026-consumer-security-and-provenance.md) and the [FAK Specification release index](specification/README.md).
 
 ## Documentation
 
-| Resource | Description |
-|---|---|
-| [FAK adopter base](examples/adopter/START-HERE.md) | Build and hand off a standalone base, then explore composition patterns. |
-| [FAK Specification draft](specification/README.md) | Versioned public contract, structural schemas and conformance examples. |
-| [Foundations](docs/foundations/01-foundations.md) | Vision, philosophy and architectural principles, including PEP, PIE, KNP and PND. |
-| [Domain vocabulary](docs/reference/domain-vocabulary.md) | Shared definitions and disambiguated framework terms. |
-| [Logical data model](docs/architecture/logical-data-model.md) | Entities, identities, nested relationships and draft fields. |
-| [Architecture](docs/architecture/03-architecture.md) | Conceptual model, responsibilities, lifecycle and boundaries. |
-| [Requirements](docs/project/04-mvp-requirements.md) | Candidate MVP capabilities and acceptance scenarios. |
-| [Decisions](docs/decisions/02-discovery-and-decisions.md) | Architectural rationale, alternatives and discovery baseline. |
-| [Roadmap](docs/project/05-roadmap.md) | Planned development, open decisions and deferred possibilities. |
-| [Knowledge authoring](docs/engineering/knowledge-organization-and-authoring.md) | Organizing, describing, moving and verifying project knowledge. |
-| [Documentation index](docs/index.md) | Browse project sources by responsibility. |
-
-## License
-
-Original project materials are offered under the [Apache License, Version 2.0](LICENSE), subject to applicable third-party terms. FAK does not change the licenses or access permissions of knowledge managed with it.
+- [Adopter base](examples/adopter/START-HERE.md) — A working collection with guidance for building, checking and handing off your own base.
+- [Foundations](docs/foundations/01-foundations.md) and [architecture](docs/architecture/03-architecture.md) — The principles and design behind the framework.
+- [Domain vocabulary](docs/reference/domain-vocabulary.md) and [documentation index](docs/index.md) — Definitions and links to the maintained project knowledge.
+- [Knowledge authoring](docs/engineering/knowledge-organization-and-authoring.md) — How this project organizes and maintains its knowledge.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for collaboration and review practices, and [AGENTS.md](AGENTS.md) for repository-aware AI assistance. Use the existing repository review process to propose changes or seek clarification.
+Share a use case, a question or a problem through [GitHub Issues](https://github.com/NephosIntegration/Formula.Agentic.Knowledge/issues). See the [contribution guide](CONTRIBUTING.md) and [repository agent guidance](AGENTS.md) for working on a change.
 
-Formula.Agentic.Knowledge is part of the independently maintained Formula.Agentic ecosystem from Nephos Integration.
+Formula.Agentic.Knowledge is part of the Formula.Agentic ecosystem from Nephos Integration. Original project materials are offered under the [Apache License, Version 2.0](LICENSE), subject to applicable third-party terms. Rights and access permissions for knowledge managed with FAK come from the source and its governing terms.

@@ -96,6 +96,8 @@ The existing numbered documents remain authoritative for their current scope. Av
 
 The root README is the project's front door. It should provide a concise, durable, reader-oriented introduction to purpose, value, capabilities and adoption, and direct readers to maintained documentation. It is not a chronological record of development.
 
+For specification-first projects, link to the stable release index for the current contract revision and its publication status.
+
 Use the [README template](templates/readme.md) as a guide, not an obligatory section checklist.
 
 | Recommended section | Responsibility |
