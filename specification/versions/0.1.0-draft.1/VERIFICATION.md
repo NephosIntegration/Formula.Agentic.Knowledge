@@ -60,3 +60,7 @@ The table records the verification run for this specification baseline. The repo
 Filesystem cases involving actual indirection, multiple contract implementations, denied retrieval, layered provenance and semantic judgment are reviewed expected outcomes. They need execution or human evidence to claim runtime conformance. The [traceability map](TRACEABILITY.md) and [worked exercises](../../../docs/validation/architectural-scenario-exercises.md) identify that evidence without requiring a particular runtime or response format.
 
 Publication still requires founder review, third-party rights and notices review, and resolution of any prose–schema discrepancy found during review. This verification does not publish the draft.
+
+## Proposed membership refinement verification
+
+On Windows x64 with Node 24.15.0, Ajv 8.18.0 and YAML 2.8.3, the existing checker passed 29 projected structural cases, 15 frontmatter projections and seven YAML probes. The Python 3.12.10/PyYAML 6.0.3 project check passed with 44 catalog units, 36 managed sources and the new registry descriptor checked offline. The federation pilot passed its 27 existing cases using a short temporary path. Strict OpenSpec validation passed for the five maintained specifications and membership change. The [membership cases](../../../examples/conformance/0.1.0-draft.1/README.md#membership-and-reverse-integrity-cases) are review expectations. No production membership traversal, orphan detection, denied read or reparse handling was executed.

@@ -12,6 +12,12 @@ tags:
 
 # D025 — Prefer a collective per-record file-backed catalog
 
+## Proposed membership amendment
+
+[Issue #13](https://github.com/NephosIntegration/Formula.Agentic.Knowledge/issues/13) exposed the gap between forward source identity and reverse integrity. [FAK §5.5](../../specification/versions/0.1.0-draft.1/SPEC.md#55-file-backed-base-membership-and-reverse-integrity) proposes manifest-root ownership for the ordinary local tree with evidence-backed nested boundaries. Use the existing managed marker and canonical relationship in both directions. A second ownership identifier would duplicate these relationships. Physical nesting cannot verify a separate base. Registry adoption remains optional.
+
+This proposed amendment preserves the original context below and requires maintainer review. The [membership cases](../../examples/conformance/0.1.0-draft.1/README.md#membership-and-reverse-integrity-cases) cover positive, negative and incomplete evidence.
+
 **Status:** Founder-directed refinement for review. OKF Markdown supersedes standalone YAML entry files in the working examples. Other future storage representations remain possible.
 
 **Related:** [D013](d013-catalog-centered-knowledge-base.md), [D019](d019-catalog-discovery-and-provenance-ownership.md), [D020](d020-minimal-core-and-extensible-vocabulary.md), [D021](d021-minimal-manifest-and-registry-contracts.md), [MVP-01 and MVP-07](../project/04-mvp-requirements.md).

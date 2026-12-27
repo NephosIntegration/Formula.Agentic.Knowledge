@@ -113,7 +113,7 @@ Behavioral decisions are traced to the authoritative [candidate MVP requirements
 | D026 | MVP-02, MVP-06 and MVP-07: permitted knowledge scope, authorized hops, untrusted input and returned attribution/provenance |
 | D027 | MVP-01, MVP-04–MVP-07: managed and unmanaged participation, separate unit and source identities, nested typed relationships, shared-source selection, and relocation |
 | D028 | Public FAK specification, extension namespace and versioning; MVP-01/MVP-07. |
-| D029 | Reference implementation technology and repository boundaries; no new behavioral requirement. |
+| D029 | Reference implementation technology and repository boundaries, with a proposed independent-tooling amendment; no new behavioral requirement. |
 | D030 | MVP-01/MVP-06/MVP-07: independent roles, strict core and flexible metadata. |
 | D031 | License and contribution governance; no new behavioral requirement. |
 

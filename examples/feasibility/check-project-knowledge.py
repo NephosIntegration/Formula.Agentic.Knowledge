@@ -172,14 +172,25 @@ def check_project(root):
     registry_path = root / "registry.md"
     registry = read_document(registry_path, "x-fak-registry")
     locations = {"knowledge.md", "examples/adopter/knowledge.md"}
-    require(len(registry["bases"]) == len(locations)
-            and {row["location"] for row in registry["bases"]} == locations,
-            "project registry must list the project and adopter bases")
+    tooling_location = (
+        "https://raw.githubusercontent.com/NephosIntegration/"
+        "Formula.Agentic.Knowledge.CLI.Conformance/refs/heads/main/knowledge.md"
+    )
+    require(len(registry["bases"]) == len(locations) + 1
+            and {row["location"] for row in registry["bases"]} == locations | {tooling_location},
+            "project registry must list the project, adopter and tooling bases")
     for advertised in registry["bases"]:
+        # The offline check verifies the advertised descriptor against the
+        # reviewed identity in docs/tooling/fak-conform.md. Resolving a remote
+        # manifest is a separate, authorized verification step.
+        if advertised["location"] == tooling_location:
+            require(advertised["id"] == "fak-conform.e68de143-10b7-4853-93dc-9a1d87f08baa",
+                    "project registry: unexpected fak-conform base identity")
+            continue
         destination = read_document(root / advertised["location"], "x-fak-knowledge-base")
         require(advertised["id"] == destination["id"],
                 f"project registry: base ID mismatch for {advertised['location']}")
-    print("PASS project registry locates the project and adopter bases")
+    print("PASS local registry destinations and the recorded fak-conform descriptor")
 
     # Check copy and navigation conventions separately for each bundle.
     # The release index is managed but intentionally has no enclosing bundle.
