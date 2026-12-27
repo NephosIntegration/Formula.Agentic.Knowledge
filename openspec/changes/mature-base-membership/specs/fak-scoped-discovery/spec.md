@@ -21,16 +21,16 @@ Catalog discovery SHALL inspect the declared root and ordinary subdirectories wi
 
 ## ADDED Requirements
 
-### Requirement: File-backed base membership
+### Requirement: Independent base membership
 
-The selected manifest directory SHALL anchor ownership. An established distinct child at a supported conforming manifest SHALL delimit parent discovery. Probe the exact portable `knowledge.md` name or an independently supplied alternate manifest path. An unresolved boundary SHALL remain unverified. The actual catalog root SHALL belong to its base. An overlapping layout or a resolved route SHALL NOT enlist another base's artifacts.
+An assessor SHALL distinguish independent base memberships within the requested and authorized assessment. Physical nesting SHALL NOT by itself establish ownership, inheritance, registration or permission. Established independent artifacts SHALL NOT be attributed to another base by physical overlap. An uncertain boundary SHALL remain unverified where it affects the assessment. A supported explicit dependency retains its separate authorization and relationship checks.
 
-#### Scenario: Separate nested base below a flat catalog
+#### Scenario: Independent base inside an overlapping directory hierarchy
 
-- **WHEN** a parent catalog at `.` contains a valid distinct nested manifest and the nested base has marked entries and sources
-- **THEN** the parent excludes the nested subtree without assessing its catalog or sources
+- **WHEN** an established independent base's artifacts fall under directories used by the selected base
+- **THEN** the selected base's assessment does not attribute those artifacts to its catalog or source membership
 
 #### Scenario: Ambiguous nested boundary
 
-- **WHEN** an authorized candidate boundary is unreadable, unsupported or reuses the enclosing identity
-- **THEN** affected ownership remains unverified and the subtree is not attributed to the parent
+- **WHEN** available evidence cannot establish the ownership of artifacts relevant to the selected assessment
+- **THEN** neither parent ownership nor an independent exclusion is deemed established

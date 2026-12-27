@@ -14,7 +14,7 @@ tags:
 
 ## Proposed membership amendment
 
-[Issue #13](https://github.com/NephosIntegration/Formula.Agentic.Knowledge/issues/13) exposed the gap between forward source identity and reverse integrity. [FAK §5.5](../../specification/versions/0.1.0-draft.1/SPEC.md#55-file-backed-base-membership-and-reverse-integrity) proposes manifest-root ownership for the ordinary local tree with evidence-backed nested boundaries. Use the existing managed marker and canonical relationship in both directions. A second ownership identifier would duplicate these relationships. Physical nesting cannot verify a separate base. Registry adoption remains optional.
+[Issue #13](https://github.com/NephosIntegration/Formula.Agentic.Knowledge/issues/13) exposed the gap between forward source identity and reverse integrity. [FAK §5.5](../../specification/versions/0.1.0-draft.1/SPEC.md#55-base-membership-and-reverse-integrity) requires an eligible designation and sufficient evidence for ownership and absence. The founder's follow-up keeps independently governed membership distinct from filesystem recognition. The existing managed marker and canonical relationship suffice for the obligation. A universal directory convention, ownership metadata or staging mechanism would impose additional adoption requirements without resolving authorization or uncertain evidence.
 
 This proposed amendment preserves the original context below and requires maintainer review. The [membership cases](../../examples/conformance/0.1.0-draft.1/README.md#membership-and-reverse-integrity-cases) cover positive, negative and incomplete evidence.
 
