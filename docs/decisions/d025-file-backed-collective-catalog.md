@@ -12,7 +12,7 @@ tags:
 
 # D025 — Prefer a collective per-record file-backed catalog
 
-**Status.** Founder-directed file-backed catalog and membership design, pending maintainer review of the draft specification.
+**Status.** Founder-approved for the unreleased draft in [FAK PR #18](https://github.com/NephosIntegration/Formula.Agentic.Knowledge/pull/18).
 
 **Related:** [D013](d013-catalog-centered-knowledge-base.md), [D019](d019-catalog-discovery-and-provenance-ownership.md), [D020](d020-minimal-core-and-extensible-vocabulary.md), [D021](d021-minimal-manifest-and-registry-contracts.md), [MVP-01 and MVP-07](../project/04-mvp-requirements.md).
 

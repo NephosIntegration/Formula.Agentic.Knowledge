@@ -12,7 +12,7 @@ tags:
 
 # D029 — Technology-independent contracts and reference tooling boundaries
 
-**Status.** Founder-selected direction for incubation. This record is under maintainer review.
+**Status.** Founder-approved direction for incubation in [FAK PR #18](https://github.com/NephosIntegration/Formula.Agentic.Knowledge/pull/18).
 
 ## Context
 

@@ -136,7 +136,7 @@ The foundational documentation is now in the repository; Git history records its
 
 The unreleased specification and companion schemas are established. The remaining work spans contract review, independently authorized tooling development and later workflow verification:
 
-1. **Versioned public specification:** review the draft contract, schemas and evidence as a unit, including the membership refinement. Record the approved immutable snapshot before any compatibility claim.
+1. **Versioned public specification:** use the [approved, unreleased membership baseline](../../specification/versions/0.1.0-draft.1/VERIFICATION.md#post-merge-adoption-checklist) for reviewed compatibility work. Publication remains a separate gate.
 2. **Deterministic validation:** [fak-conform](../tooling/fak-conform.md) owns implementation planning and authorization. Coordinate its supported revision and release with the upstream specification designation.
 3. **Federation and relocation:** specify permitted discovery and dependency resolution, local anchors, same-unit chain integrity, scoped conflicts, fallback and explicit missing/unverified results. Exercise D026 authorization boundaries before enabling actual retrieval.
 4. **Portable knowledge workflows:** specify and evaluate ingestion, curation, adoption, contextual consumption, attributed results and feedback. Keep feedback outside maintained grounding and require deliberate promotion.
@@ -146,5 +146,7 @@ The sequencing is proposed, not a set of completed OpenSpec tasks or a commitmen
 ## Specification and reference tooling
 
 The [archived specification change](../../openspec/changes/archive/2026-12-22-establish-fak-specification/) established the initial unreleased FAK contract, version-specific schemas, and positive and negative examples. The [maintained OpenSpec requirements](../../openspec/specs/) record the development contract. The versioned public specification and schemas own the normative framework semantics under [D028](../decisions/d028-fak-specification-and-versioning.md).
+
+The [membership change](../../openspec/changes/archive/2026-12-27-mature-base-membership/proposal.md) records the approved refinement to independent membership and reverse integrity. See the [adoption record](../../specification/versions/0.1.0-draft.1/VERIFICATION.md#post-merge-adoption-checklist) for issue #13 and the reviewed CLI repin.
 
 [D029](../decisions/d029-reference-tooling-and-repository-boundaries.md) defines which project owns specification and tooling decisions. Rights and notice review under [D031](../decisions/d031-licensing-and-contributions.md) and final contract reconciliation remain upstream publication gates. Federation resolution and lifecycle workflows remain separate increments.

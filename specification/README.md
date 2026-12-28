@@ -14,7 +14,7 @@ The FAK Specification defines how independently maintained knowledge bases organ
 
 | Revision | Status | Contract and supporting material |
 |---|---|---|
-| 0.1.0-draft.1 | Development draft for founder review. No formal release has been published. | [Specification](versions/0.1.0-draft.1/SPEC.md) · [Schemas](versions/0.1.0-draft.1/schemas/README.md) · [Traceability](versions/0.1.0-draft.1/TRACEABILITY.md) · [Verification](versions/0.1.0-draft.1/VERIFICATION.md) |
+| 0.1.0-draft.1 | Unreleased development draft. The membership refinement was approved in PR #18. | [Specification](versions/0.1.0-draft.1/SPEC.md) · [Schemas](versions/0.1.0-draft.1/schemas/README.md) · [Traceability](versions/0.1.0-draft.1/TRACEABILITY.md) · [Verification and adoption](versions/0.1.0-draft.1/VERIFICATION.md) |
 
 See the [changelog](CHANGELOG.md) for cumulative revision history. The [project metadata vocabulary](../docs/reference/metadata-vocabulary.md#versioned-knowledge-publication-pattern) explains how the working catalog identifies each revision and the current designation. This index is a maintained document. Published revision contents are immutable. Git tags and GitHub Releases complement the version directories and the catalog's discovery relationships.
 
