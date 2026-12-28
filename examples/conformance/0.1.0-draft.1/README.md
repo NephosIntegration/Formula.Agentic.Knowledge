@@ -52,7 +52,7 @@ These cases specify expected behavior. Variations described below can be reviewe
 | Document versus bundle | Check documents in a repository containing a separate OKF bundle. Compare an absent OKF declaration with an explicitly different OKF version. | Use the pinned rules for applicable document checks. Disclose any explicit discrepancy and distinguish established pinned results from unverified compatibility. Claim bundle conformance only for a separately assessed bundle. |
 ## Membership and reverse integrity cases
 
-These cases describe expected results under the proposed [§5.5](../../../specification/versions/0.1.0-draft.1/SPEC.md#55-base-membership-and-reverse-integrity). They use an illustrative file-backed layout with an authorized base at `a/knowledge.md` and a catalog at `.`. Existing structural tests do not execute membership or prove filesystem safety.
+These cases describe expected results under [§5.5](../../../specification/versions/0.1.0-draft.1/SPEC.md#55-base-membership-and-reverse-integrity) of the approved, unreleased draft. They use an illustrative file-backed layout with an authorized base at `a/knowledge.md` and a catalog at `.`. Existing structural tests do not execute membership or prove filesystem safety.
 
 | Case | Arrangement | Expected evidence and result |
 |---|---|---|
