@@ -18,3 +18,4 @@ Browse by primary subject below, or search the entries by native OKF tag. The [k
 * [Guides](guides/index.md) - Practical adoption and composition patterns.
 * [Project](project/index.md) - Knowledge-base orientation, requirements, roadmap and local vocabulary.
 * [References](references/index.md) - Framework terminology and the pinned upstream OKF specification.
+* [Independent tooling](tooling/index.md) - Tool ownership, development status and specification compatibility.

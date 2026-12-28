@@ -57,7 +57,7 @@ Following the [federation pilot](../validation/federation-pilot.md), [project do
 | O07 — Canonical versus membership metadata | Architecture established | D019/D020 allow collection-tailored titles and descriptions; known literal projections may be reconciled, source evidence remains distinct, differing summaries alone are not violations. Specify optional attribute conventions in OpenSpec. |
 | O08 — Provenance and revision | Architecture established | D022 uses optional OKF/native provenance plus available source revision evidence. Specify preservation/reporting examples in relevant OpenSpec changes; defer richer lineage, digest automation and provenance graphs. |
 | O09 — Approval and staging boundary | Architecture established; workflow specification later | D007, MVP-03 and D023 require intentional authorized adoption and validation separated from staging and status. Specify candidate/promotion procedure and failure handling before implementing ingestion/curation workflows; no staging service. |
-| O10 — Deterministic validator form and runtime | Ready for implementation design | D023 specifies validation layers and result semantics. D029 selects TypeScript/Node.js; choose libraries, CLI/invocation and exact exit/report behavior during the separate validator change; pilot Python is evidence, not a production runtime. |
+| O10 — Deterministic validator form and runtime | Independent implementation preparation | D023 specifies validation layers and result semantics. D029 assigns tooling choices to the tool project. See [fak-conform](../tooling/fak-conform.md) for the CLI baseline and its release dependencies. |
 | O11 — Portable agent workflow format | Architecture established; workflow specification later | D008 and MVP-03/MVP-06 favor portable guidance; specify and evaluate local reference workflows in a later MVP change. Defer mandatory packaging, provider enforcement and distribution. |
 | O12 — Feedback advertisement and report format | Architecture established; workflow specification later | D010, D021 and MVP-08 define optional feedback advertisement, evidence report and non-authoritative feedback. Specify minimal advert shape with manifest schema and report examples with consumption; defer automated issue writing or feedback service. |
 | O13 — Authority and governance semantics | Architecture established; governance mechanics deferred | D016, D020 and D022 preserve optional authority/maturity descriptions and distinguish scope, permissions and operational authority. Validate structural metadata and contextual interpretation only; no policy engine, scoring or hierarchy. |
@@ -127,17 +127,17 @@ Review [refactored feasibility evidence](../validation/unit-source-refactor.md) 
 2. Iterate architecture and open decisions with ChatGPT and repository-aware tools. Keep agreed changes in versioned Markdown rather than solely in conversation.
 3. Use Codex to create small reproducible examples and test feasibility. Avoid claiming implementation or conformance before evidence.
 4. Use the initialized OpenSpec workspace to translate reviewed MVP behaviors into development changes when ready. Make changes incremental and explicitly note non-goals.
-5. Choose detailed implementation tools after contract needs are clear; D029 selects TypeScript/Node.js for the separate validator change. Run schema/structural tests and behavioral evaluations; document failures and risks.
+5. Review framework behavior against the versioned specification and schemas. Tool projects choose their own implementation details under D029 and verify their compatibility claims.
 6. Re-evaluate future work using PEP, maintaining PIE's emphasis on human understanding and purposeful collaboration.
 
 The foundational documentation is now in the repository; Git history records its initial contribution and subsequent revisions. The later preparation decisions D028–D031 establish the specification, tooling and licensing direction. Review visibility, rights and notices before any public release.
 
 ## Review checkpoint
 
-The prior architecture increment was approved and merged; its audit assessed architectural readiness, not approval of a production implementation. Following approval of the preparation increment, begin Phase 2:
+The unreleased specification and companion schemas are established. The remaining work spans contract review, independently authorized tooling development and later workflow verification:
 
-1. **Versioned public specification:** establish the normative FAK contract and JSON Schemas, including file-backed manifests, registry and entry shapes, independent identities and grammar, safe YAML parsing, native OKF compatibility and applicable conformance rules.
-2. **Deterministic validation:** in a separate change, implement the reference validator against that contract using TypeScript/Node.js (D029); choose exact libraries, CLI and diagnostic details during that change.
+1. **Versioned public specification:** review the draft contract, schemas and evidence as a unit, including the membership refinement. Record the approved immutable snapshot before any compatibility claim.
+2. **Deterministic validation:** [fak-conform](../tooling/fak-conform.md) owns implementation planning and authorization. Coordinate its supported revision and release with the upstream specification designation.
 3. **Federation and relocation:** specify permitted discovery and dependency resolution, local anchors, same-unit chain integrity, scoped conflicts, fallback and explicit missing/unverified results. Exercise D026 authorization boundaries before enabling actual retrieval.
 4. **Portable knowledge workflows:** specify and evaluate ingestion, curation, adoption, contextual consumption, attributed results and feedback. Keep feedback outside maintained grounding and require deliberate promotion.
 
@@ -147,4 +147,4 @@ The sequencing is proposed, not a set of completed OpenSpec tasks or a commitmen
 
 The [archived specification change](../../openspec/changes/archive/2026-12-22-establish-fak-specification/) established the initial unreleased FAK contract, version-specific schemas, and positive and negative examples. The [maintained OpenSpec requirements](../../openspec/specs/) record the development contract. The versioned public specification and schemas own the normative framework semantics under [D028](../decisions/d028-fak-specification-and-versioning.md).
 
-The next proposed implementation increment is the separate reference validator under [D029](../decisions/d029-reference-tooling-and-repository-boundaries.md) and [D030](../decisions/d030-conformance-roles-and-extension-boundaries.md). Rights and notice review under [D031](../decisions/d031-licensing-and-contributions.md) and final contract reconciliation remain publication gates. Federation resolution and lifecycle workflows remain separate increments.
+[D029](../decisions/d029-reference-tooling-and-repository-boundaries.md) defines which project owns specification and tooling decisions. Rights and notice review under [D031](../decisions/d031-licensing-and-contributions.md) and final contract reconciliation remain upstream publication gates. Federation resolution and lifecycle workflows remain separate increments.

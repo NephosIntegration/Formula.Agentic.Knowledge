@@ -21,3 +21,4 @@ description: Project foundations, architecture, decisions, candidate requirement
 * [Engineering](engineering/index.md) - Engineering and knowledge authoring conventions.
 * [Project](project/index.md) - Candidate requirements and the implementation roadmap.
 * [Validation](validation/index.md) - Architectural exercises and feasibility evidence.
+* [Independent tooling](tooling/index.md) - Tool ownership, development status and specification compatibility.

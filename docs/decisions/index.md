@@ -30,5 +30,5 @@
 
 * [D024 — Human-first source documentation and maintainability](d024-human-first-source-documentation.md) - Require human-first code, script and schema documentation and maintainability review.
 * [D028 — FAK naming, public specification and versioning](d028-fak-specification-and-versioning.md) - Establish the public FAK contract, extension namespace and lightweight versioned release practices.
-* [D029 — Technology-independent contracts and reference tooling boundaries](d029-reference-tooling-and-repository-boundaries.md) - Separate the standard from its optional tooling, with TypeScript as the initial reference implementation.
+* [D029 — Technology-independent contracts and reference tooling boundaries](d029-reference-tooling-and-repository-boundaries.md) - Separate the specification from optional tooling and record the governance of independent implementations.
 * [D031 — Permissive licensing and community contributions](d031-licensing-and-contributions.md) - Select Apache 2.0 for original FAK materials while preserving independent knowledge licensing.

@@ -12,7 +12,7 @@ tags:
 
 # D014 — Stable identifiers and qualified addresses
 
-**Status:** Founder-approved identity architecture for specification drafting. The identity guarantees and qualified address model are retained. The earlier UUID-only requirement and UUID-specific comparison rules are superseded.
+**Status.** Founder-approved identity architecture for the draft specification.
 
 **Related:** [D004, D006, D011](02-discovery-and-decisions.md), [D012](d012-okf-adoption.md), [D013](d013-catalog-centered-knowledge-base.md), [O01–O03](../project/05-roadmap.md).
 
@@ -20,7 +20,7 @@ tags:
 
 A record must be identifiable within its base. Membership references and relocation redirects claim continuity of the same unit. A stable identity independent of the current base lets a consumer detect a wrong but otherwise usable target. A local name tied to the current base cannot provide that guarantee on its own. Mandating UUIDs would provide a common representation but would restrict existing identity systems unnecessarily. FAK standardizes the guarantees and the comparison of the published identity text. Participants choose how to assign it.
 
-## Current decision
+## Decision
 
 An identifier has the form `<descriptor>.<identity>`. Split at the first period. Keep the existing descriptor grammar of ASCII letters and digits in groups separated by single hyphens. The descriptor is descriptive, mutable and excluded from equality. The identity is a nonempty string of Unicode scalar values. It may contain periods. A participant may publish a UUID, GUID, URI, URN, organization-specific string or another durable value. UUID is an informative default because implementations can generate it independently with widely available tools. Lowercase UUID text is a useful convention for producers choosing that default.
 

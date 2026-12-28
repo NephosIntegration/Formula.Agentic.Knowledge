@@ -73,7 +73,7 @@ Core FAK mappings MUST use the defined case-sensitive field names. The schemas c
 | `attribution` | Optional mapping with independently optional descriptive `organization` and `maintainer`. These do not establish source authorship or permission. |
 | `attributes` | Optional extensible mapping. |
 
-`knowledge.md` is an informative filename convention. A manifest can describe the base in its Markdown body. Such descriptions do not verify adoption or establish membership. A standalone base can omit every optional field, all embedded sources and all registry participation.
+`knowledge.md` is an informative filename convention. A manifest can describe the base in its Markdown body. Such descriptions do not by themselves establish membership. A standalone base can omit every optional field, all embedded sources and all registry participation.
 
 ### 3.4 Registry
 
@@ -122,6 +122,8 @@ For example, `base.operations.Lab.v2/UNIT.manual.ops%2Fitem%237%252F` addresses 
 
 ### 5.1 Catalog discovery and filesystem boundaries
 
+For collection assessment, keep catalog discovery within established membership and independently authorized scope. See [§5.5](#55-base-membership-and-reverse-integrity).
+
 The declared catalog root and its ordinary subdirectories make up one logical catalog. Enumerate eligible descendants recursively within independently authorized scope. Match the exact lowercase suffix `.md` and exclude exact basenames `index.md` and `log.md` at any depth, independently of host case matching. Exclude files and directory subtrees whose descendant name begins with `.`, as in the pinned OKF rules. Apply this rule to catalog discovery below the declared root. It does not classify an independently authorized external locator. A candidate participates when its frontmatter contains `x-fak-catalog-entry`. An unreadable eligible candidate leaves inspection incomplete. A marked invalid entry is a finding, even if its OKF type is missing or wrong. An unmarked OKF concept, an index link and a directory name confer no participation. Enumeration order has no significance.
 
 If the host cannot distinguish exact path spellings, report the scope limitation. Authors can avoid sibling names that differ only by case. A complete inspection can establish absence. A partial inspection MUST NOT turn unseen records into confirmed absence or a global uniqueness claim.
@@ -151,6 +153,16 @@ Verify expected identities after permitted retrieval. A resolved registry, base,
 ### 5.4 Returned knowledge and provenance
 
 Consumers returning a unit or excerpt MUST retain known, permitted canonical unit identity, originating base, designated source, managed source identity when applicable, actually retrieved location, observed revision when available, and relevant route or selector. Keep source claims, author or contributor attribution, generating actors, reviewers, maintainers and observed verification distinct. Indicate unknown authorship explicitly. Preserve available source evidence through synthesis and distinguish collection guidance and interpretations from source claims. Disclose inaccessible, stale or unverified context as applicable. Do not expose credentials or restricted locations. No particular result format, mandatory source author field or inference of trust follows from these rules.
+
+### 5.5 Base membership and reverse integrity
+
+Independent knowledge bases govern their own membership. Physical nesting alone does not establish ownership, inheritance, a relationship, a governance dependency or an obligation to register either base. An assessment MUST NOT attribute artifacts of an established independent base to the assessed base solely because of physical containment or overlapping discovery paths. Membership confers no permission. An explicit designation of a dependency remains subject to §§3.5 and 5.2–5.3.
+
+Each owned managed source MUST have at least one eligible canonical entry in the owning base's catalog with a valid managed relationship designating the same source and matching its identity under §4.1. Several units MAY designate one managed source. An equal ID at a different destination, a designation by another base, an unmanaged relationship, a reference or a redirect does not satisfy this requirement. Ordinary uncataloged Markdown and unmanaged artifacts have no reverse requirement. A reliably recognized managed-source marker makes a document a candidate for assessment under the applicable representation rules. A marker alone does not identify the owning base.
+
+An assessor MUST establish both source membership and the absence of an eligible designation before reporting an orphan. A confirmed match establishes that source's reverse check without establishing completeness for the catalog. Uncertain membership or insufficient inspection leaves affected checks unverified. Preserve independent findings and disclose the limitation. Apply the existing authorization and locator rules to every requested relationship. A narrower authorized assessment MUST disclose omitted required work when reporting collection results.
+
+**Informative guidance.** Within a file-backed collection, existing manifests, declarations and verified routes can help establish membership. Recognition of an independent base does not require verifying its conformance. This section defines no mandatory boundary probe, recursive child discovery, manifest filename, ownership field or staging convention. Adopters choose their own authoring, staging, ingestion and adoption workflows. Local staging does not remove an owned managed source's reverse obligation.
 
 ## 6. Assessment and evidence
 

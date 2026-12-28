@@ -60,3 +60,26 @@ The table records the verification run for this specification baseline. The repo
 Filesystem cases involving actual indirection, multiple contract implementations, denied retrieval, layered provenance and semantic judgment are reviewed expected outcomes. They need execution or human evidence to claim runtime conformance. The [traceability map](TRACEABILITY.md) and [worked exercises](../../../docs/validation/architectural-scenario-exercises.md) identify that evidence without requiring a particular runtime or response format.
 
 Publication still requires founder review, third-party rights and notices review, and resolution of any prose–schema discrepancy found during review. This verification does not publish the draft.
+
+## Proposed membership refinement verification
+
+On Windows x64 with Node 24.15.0, Ajv 8.18.0 and YAML 2.8.3, the existing checker passed 29 projected structural cases, 15 frontmatter projections and seven YAML probes. The Python 3.12.10/PyYAML 6.0.3 project check passed with 44 catalog units, 36 managed sources and the new registry descriptor checked offline. The federation pilot passed its 27 existing cases using a short temporary path. Strict OpenSpec validation passed for the five maintained specifications and membership change. The [membership cases](../../../examples/conformance/0.1.0-draft.1/README.md#membership-and-reverse-integrity-cases) are review expectations. No production membership traversal, orphan detection, denied read or reparse handling was executed.
+
+### Bounded adoption inventory
+
+This read-only inventory examined tracked Markdown at the initial FAK PR #18 and CLI PR #4 heads (`6e3335a` and `096e2d9`). It compared marked managed sources to declarations in the observed catalogs by path and identity and reviewed examples, fixtures, archives and unmanaged material. It did not exercise authorization, classify every membership, resolve remote routes or run a production conformance assessment.
+
+| Area | Observation and adoption implication |
+|---|---|
+| FAK project and fixtures | 180 tracked Markdown files, 44 managed-source markers and five observed manifest locations. The project catalog designated 36 project sources by local path. Two managed documents in the synthetic conformance base had local designations. Examples and fixture bases have independent scope. Archived OpenSpec material and unmarked Markdown supplied no additional managed markers. |
+| FAK adopter | Six marked sources have matching declarations using remote raw URLs that name their same-repository paths. No URL was fetched. A local-only run without independently verified same-destination evidence has an unresolved relationship, not an established orphan. |
+| CLI project | 102 tracked Markdown files and 20 managed-source markers. All 20 had matching local designations. Experimental sources, captures and other unmarked content did not establish additional ownership. |
+
+Neither inventory found a tracked `_staging` path component. No observed conflict warrants extra exclusion configuration or ownership metadata. These counts describe the inspected snapshots and are not conformance results.
+
+### Post-merge adoption checklist
+
+1. Verify PR #18 was approved and merged. On upstream main, record the immutable commit that contains the approved specification prose, schema set, traceability, changelog and corpus. Compare the approved assets to the reviewed draft. Use that commit as the candidate CLI pin. Preserve the earlier draft commits and their evidence.
+2. In a reviewed upstream change, reconcile the approved `mature-base-membership` deltas into the maintained scoped-discovery and conformance-assessment specs. Keep unaffected requirements and scenarios. Mark the specification tasks complete after verification, validate the active change and maintained specs, then archive the change using the OpenSpec archive workflow. If the deltas were already applied, archive without reapplying them. Validate the maintained specs and verify the archive links before merging that follow-up. CLI runtime verification is tracked separately.
+3. Resolve issue #13 only after the approved specification is available and the OpenSpec reconciliation is verified. Link the approved immutable [§5.5 prose](SPEC.md#55-base-membership-and-reverse-integrity), expected cases and archive. Describe runtime verification as outstanding where applicable. Close the issue through the maintainer workflow.
+4. In the CLI repository, review and repin from the provisional snapshot to the approved immutable FAK commit. Compare prose, schemas, pinned OKF and examples, then reconcile CLI-D007, requirements, matrix, report examples and supporting references. Keep earlier captures and claims attributable to their original commits. Review compatibility and coordinate formal CLI release with the upstream designation.

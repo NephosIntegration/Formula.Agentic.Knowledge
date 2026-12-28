@@ -1,7 +1,7 @@
 ---
 type: Catalog Entry
 title: D029 — Technology-independent contracts and reference tooling boundaries
-description: Separate the standard from its optional tooling, with TypeScript as the initial reference implementation.
+description: Separate the specification from optional tooling and record the governance of independent implementations.
 tags:
   - engineering
   - extensibility

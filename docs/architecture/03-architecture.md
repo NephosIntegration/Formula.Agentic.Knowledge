@@ -94,13 +94,14 @@ IndependentKnowledgeBase/
   catalog/
     some-entry.md
   docs/                 # optional embedded OKF knowledge; sources may be external
-  _staging/             # optional candidate work area, excluded from maintained discovery
 
 WorkingEnvironment/
   registry.md          # optional base discovery document
 ```
 
-Framework repository: specification documentation, versioned schemas, reference skills, examples, validation scripts/tests and maintained OpenSpec specifications. It need not contain production knowledge. A base need not duplicate these framework artifacts.
+The framework repository owns the specification, versioned schemas, examples, verification assets and maintained OpenSpec specifications. Independently maintained tools own their implementation and release artifacts under [D029](../decisions/d029-reference-tooling-and-repository-boundaries.md). A base need not duplicate framework assets.
+
+Adopters decide how to stage or curate knowledge. A staging name has no effect on membership or on the reverse obligation for an owned managed source. See [D025](../decisions/d025-file-backed-collective-catalog.md#independent-membership-and-reverse-integrity).
 
 ### Minimal contract boundaries
 
@@ -112,7 +113,7 @@ Design the following separately, keeping fields minimal:
 - **Attributes:** [D020](../decisions/d020-minimal-core-and-extensible-vocabulary.md) adopts a minimal required universal core and optional extensible metadata. A base may advertise a vocabulary clarifying meanings and recommended value conventions; unfamiliar domain attributes alone do not invalidate core conformance or acquire universal meaning/authority. D020 and D027 establish the approved type-specific nested catalog fields; metadata vocabulary representation and production schema remain open.
 - **Base locator and source/context:** [D017](../decisions/d017-source-locators-and-registry-free-resolution.md) distinguishes locating a base manifest (known context, registry or optional direct location) from locating a canonical representation (portable base-relative path for embedded knowledge; suitable external locator otherwise). Verify requested base and unit identities and accessible managed source identities separately. D017 establishes local relative anchors; exact locator normalization and supported provider forms remain open; sufficient context and revision information are still needed.
 
-Core draft field shapes are established in the logical data model. The companion schemas cover the file-backed logical contract. Additional provider locator syntax remains deferred. OKF Markdown with YAML frontmatter is the demonstrated file-backed format. The [Draft 2020-12 schemas](../../specification/versions/0.1.0-draft.1/schemas/README.md) define structural constraints alongside the public specification. OpenSpec holds development changes and implementation requirements. The reference validator will implement applicable deterministic checks. None defines all possible storage or presentation formats.
+OKF Markdown with YAML frontmatter is the demonstrated file-backed format. The [Draft 2020-12 schemas](../../specification/versions/0.1.0-draft.1/schemas/README.md) define structural constraints alongside the public specification. OpenSpec records development changes and requirements. The independent [fak-conform project](../tooling/fak-conform.md) plans applicable deterministic checks. Additional provider locator syntax remains deferred.
 
 ## Discovery and consumption
 
@@ -176,7 +177,7 @@ Validation does not establish factual accuracy, correct authority, trustworthine
 
 ## Deployment and independence
 
-A single-base repository plus local tools is a valid deployment. Multiple separately maintained bases can be discovered through optional registry metadata. Separate repositories or deployments can provide stronger operational isolation when their actual access settings enforce it. Metadata labels, scoped discovery and gitignored staging are not isolation guarantees. Tool providers use existing credentials and permissions; no required identity service, network service, packaged agent distribution or infrastructure component is introduced.
+A single-base repository plus local tools is a valid deployment. Multiple independently maintained bases may share a checkout or be discovered through optional registry metadata. Their membership remains independent of physical placement. Separate deployments can provide stronger operational isolation when their access controls enforce it. Tool providers use existing credentials and permissions.
 
 ## Future extension seams
 
