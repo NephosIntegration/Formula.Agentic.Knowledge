@@ -12,24 +12,24 @@ tags:
 
 # D029 — Technology-independent contracts and reference tooling boundaries
 
-**Status:** Founder-agreed direction during specification preparation; effective upon maintainer-approved merge.
+**Status.** Founder-selected direction for incubation. This record is under maintainer review.
 
-## Amendment for independently maintained tooling
+## Context
 
-**Status.** Proposed for maintainer approval. This amendment supersedes the one-repository and `tools/validator/` placement provisions below for fak-conform. The original rationale is retained as decision history.
+Adopters need to use the versioned FAK specification and companion schemas without installing a particular runtime. Tool maintainers need to choose implementation technology, evaluate behavior and publish artifacts on their own development cycle.
 
-The FAK repository owns the specification, normative requirements, companion schemas, specification governance and release designation. Independent tooling repositories own their implementation, tooling architecture, diagnostics, implementation-specific requirements, research and distribution. Tools can adopt explicit immutable specification baselines through their own review processes. Coordinate the first formal fak-conform release with the upstream specification designation and declare compatibility in both release records as applicable. Tools and their dependencies remain optional to implement or use FAK.
+## Decision
 
-[fak-conform](../tooling/fak-conform.md) is the initial independently maintained tool under this amendment. The existing project registry lists its independently governed base for discovery. Additional tools can be documented here when they exist. The amendment defines responsibilities and has no new conformance behavior or runtime scenarios.
+Maintain tooling in independent repositories. The FAK repository owns the public specification, companion schemas, normative conformance requirements, specification governance and release designation. Each tooling repository owns its implementation, architecture, diagnostics, implementation requirements, research and distribution. Each selects its supported immutable FAK snapshots in reviewed changes and states its assessment scope.
 
-## Original decision
+[fak-conform](../tooling/fak-conform.md) is the first independent tooling project. The [project registry](../../registry.md) advertises its knowledge base for discovery. Its technology choices are local to that tool. Any implementation can exercise the contract using a suitable runtime.
 
-Keep one repository initially, but distinct architectural and distribution boundaries. Each revision’s specification and companion schemas must be independently usable without Node.js. Place self-contained software projects in `tools/<tool>/`, with their own `src/`, tests, dependencies and documentation. `scripts/` is for repository maintenance where needed. Do not create empty future tool directories or monorepo management infrastructure. Initial tool: `tools/validator/`, TypeScript/Node.js, chosen for static typing, portability, developer ecosystem and ease of CLI adoption. Python and .NET remain valid independent implementations; neither is rejected as a technology. Existing Python fixtures are feasibility evidence, not production implementation or a second supported validator.
+## Alternatives and rationale
 
-Plan separate OpenSpec changes: `establish-fak-specification` first (normative prose, schemas, conforming/nonconforming examples, traceable requirements); `implement-fak-validator` second (deterministic reference validation, tests and CI). Feasibility checks may inform the first without implementing the second. Later changes handle scoped federation resolution and lifecycle workflows. Keep candidate MVP requirements traceable even when deferred. No production dependencies, tools, OpenSpec scaffolding or publication added by this decision.
+A single repository with separated specification and tool boundaries would simplify coordinated edits and make it easier to review one checkout. It would tie the tool's release and dependency decisions to a common repository and increase the chance that adopters treat that implementation as part of the contract. Independent repositories better support separate maintenance, distribution and adoption. The cost is explicit coordination across repository changes and release designations.
 
-## Alternatives and reconsideration
+## Consequences and traceability
 
-Separate repos now would introduce unnecessary synchronization and cross-repository coordination. A root software-centric src tree would conflate the framework with its implementation. Reconsider independent repositories when real maintainer, release, technology, security or governance needs warrant it. Later MCP or publishing tools are possibilities, not commitments. Apply ENG-DOC-01 human-first documentation to scripts, code, tests and schemas.
+Review the compatibility pair before release. Coordinate the first formal fak-conform release with the upstream specification designation and record the applicable revision in the release records. Repository scripts and Python fixtures support feasibility and verification. Tool implementations and their dependencies are optional for FAK adoption. Add further tools only when demonstrated needs warrant them under PEP. Apply Representation Independence and [ENG-DOC-01](../engineering/source-documentation.md).
 
-D023 and MVP-07 establish deterministic behavior; this decision selects implementation and repository boundaries, not new behavioral requirements. PEP and Representation Independence apply.
+[D028](d028-fak-specification-and-versioning.md) establishes normative authority and versioning. [D023](d023-layered-validation-and-versioned-contracts.md) and [MVP-07](../project/04-mvp-requirements.md#mvp-07--deterministic-conformance-d008-d009-d014-d015-d017-d018-d019-d020-d021-d022-d023-d025-d026-d027-d028-d030) trace deterministic assessment. This governance decision requires no behavioral scenario.

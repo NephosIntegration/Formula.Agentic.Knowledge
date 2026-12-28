@@ -7,7 +7,7 @@ FAK issue #13 identified a forward-only contract. Collections need to detect own
 ## What Changes
 
 - **Behavioral change within the unpublished draft.** Require reverse reconciliation for owned managed sources and protect independent membership from misattribution. Keep filesystem recognition and staging outside the normative contract. Preserve earlier wording at its immutable Git revision.
-- Amend D029 for independent tool repositories and list the verified fak-conform base through the existing registry.
+- Record independent tooling ownership under D029 and list the verified fak-conform base through the existing registry.
 
 ## Capabilities
 
