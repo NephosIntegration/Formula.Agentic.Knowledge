@@ -8,7 +8,7 @@
 ## 2. Verify and prepare adoption
 
 - [x] Validate the OpenSpec deltas and changed links and whitespace. Exercise NAME-09 with and without registry selection and check local alias evidence for both artifacts.
-- [ ] Obtain founder review and approval of the upstream refinement.
-- [ ] After approval, sync the approved deltas into the maintained OpenSpec baseline and archive the change through reviewed adoption.
+- [x] Record founder acceptance of the architectural direction and normative filename requirements for [PR #21](https://github.com/NephosIntegration/Formula.Agentic.Knowledge/pull/21).
+- [x] Synchronize the accepted deltas into the maintained OpenSpec specifications and archive the completed change.
 
 The CLI pin and runtime behavior are tracked in the independent tooling project after upstream approval.

@@ -2,7 +2,7 @@
 
 ### Requirement: Recursive catalog participation
 
-Within the declared catalog tree and authorized base membership, a Markdown file with `x-fak-catalog-entry` participates subject to the pinned filename exclusions. Discovery SHALL exclude the base manifest and files whose registry role and location are established, regardless of registry selection or a catalog marker. Discovery SHALL NOT require a separate registry lookup or retrieval. Basenames alone SHALL NOT establish either role. (D021, D025 and MVP-01, MVP-07)
+Discovery SHALL inspect the catalog root and ordinary subdirectories within authorized base membership. Require exact lowercase `.md` and top-level `x-fak-catalog-entry`. Exclude exact `index.md` and `log.md` basenames and dot-prefixed descendants. Exclude the base manifest and files with established registry roles and locations regardless of selection or marker. Basenames, indexes and physical containment alone establish no role or membership. (D021, D025, MVP-01, MVP-07)
 
 #### Scenario: Nested entries and navigation
 
