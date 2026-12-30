@@ -44,7 +44,7 @@ Open this adopter base’s [manifest](knowledge.md). Its `catalog` field points 
 
 ## Build the first route
 
-Use the handoff procedure to learn the file relationships, then add the other sources in your scope. For this practice route, a local Markdown copy lets you try the source-ID exercise without editing the original. When cataloging your real sources, use their existing locations wherever practical. Create this layout in a new folder.
+Use the handoff procedure to learn the file relationships, then add the other sources in your scope. For this practice route, a local Markdown copy lets you try the source-ID exercise without editing the original. When cataloging your real sources, use their existing locations wherever practical. Create this layout in a new folder. Place the manifest at the root and name it exactly `knowledge.md`, including case.
 
 ```text
 knowledge.md
