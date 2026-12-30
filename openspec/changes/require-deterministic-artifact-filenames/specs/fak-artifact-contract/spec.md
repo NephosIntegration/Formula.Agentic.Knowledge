@@ -2,7 +2,7 @@
 
 ### Requirement: Standalone base manifest
 
-A file-backed Markdown base SHALL supply a manifest file named exactly `knowledge.md` at its base root. A base manifest SHALL declare its contract version, stable base identifier, discovery title and description, and catalog location. Registry membership, embedded sources, and optional advertisements SHALL NOT be required. (D013, D021, D023 and MVP-01)
+A file-backed Markdown base SHALL supply its manifest through a directory entry named exactly `knowledge.md` at its base root. A base manifest SHALL declare its contract version, stable base identifier, discovery title and description, and catalog location. Registry membership, embedded sources, and optional advertisements SHALL NOT be required. (D013, D021, D023 and MVP-01)
 
 #### Scenario: Minimal manifest
 
@@ -12,14 +12,14 @@ A file-backed Markdown base SHALL supply a manifest file named exactly `knowledg
 #### Scenario: Selected root lacks its manifest
 
 - **GIVEN** a selected file-backed base root can be inspected completely
-- **WHEN** it has no file named exactly `knowledge.md`, including when only `Knowledge.md` or `manifest.md` contains otherwise valid manifest metadata
+- **WHEN** it has no directory entry named exactly `knowledge.md`, including when only `Knowledge.md` or `manifest.md` contains otherwise valid manifest metadata
 - **THEN** the required manifest check fails and neither alternate name is accepted
 
 ## ADDED Requirements
 
 ### Requirement: Exact file-backed registry name
 
-An adopted file-backed Markdown registry SHALL be supplied as exactly `registry.md` in its declared directory, which MAY be a base root or a separate location. Alternate filenames SHALL NOT satisfy this requirement. (D021 and MVP-02)
+An adopted file-backed Markdown registry SHALL be supplied through a directory entry named exactly `registry.md` in its declared directory, which MAY be a base root or a separate location. Alternate filenames SHALL NOT satisfy this requirement. (D021 and MVP-02)
 
 #### Scenario: Select an optional registry
 
@@ -34,5 +34,5 @@ An adopted file-backed Markdown registry SHALL be supplied as exactly `registry.
 
 #### Scenario: Selected registry is missing at its declared location
 
-- **WHEN** reliable inspection establishes that an adopted registry has no `registry.md` file at its declared location
+- **WHEN** reliable inspection establishes that an adopted registry has no `registry.md` entry at its declared location
 - **THEN** its representation check fails and this does not affect independent base participation

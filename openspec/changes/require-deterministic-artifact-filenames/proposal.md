@@ -2,13 +2,13 @@
 
 ## Why
 
-[FAK Issue #20](https://github.com/NephosIntegration/Formula.Agentic.Knowledge/issues/20) identifies a mismatch found during fak-conform Increment 02A review. The approved draft treats manifest and registry names as conventions. A reader given a base root needs a deterministic manifest path without scanning unrelated documents for matching frontmatter.
+A reader given a base root needs a deterministic manifest path while leaving ordinary catalog filenames flexible. [FAK Issue #20](https://github.com/NephosIntegration/Formula.Agentic.Knowledge/issues/20)
 
 ## What Changes
 
 - Require exactly `knowledge.md` at a file-backed Markdown base root and exactly `registry.md` at the declared location of an adopted file-backed Markdown registry.
-- Define what exact filename evidence establishes at a selected root and at relevant nested boundaries. Keep authorization, independent membership and reverse reconciliation under their existing rules.
-- Refine the unreleased draft in place. Align the architecture, D021, acceptance scenarios, examples and traceability.
+- Check directory-entry names separately from content and keep catalog membership independent of registry selection.
+- Refine the unreleased draft in place. Align D021, OpenSpec, examples and adopter guidance.
 
 ## Capabilities
 
@@ -20,4 +20,4 @@
 
 ## Impact
 
-Any adopter with an alternate manifest or registry spelling must rename the file and repair affected locators and links. Logical identities and the existing schema shapes are preserved. Founder approval gates adoption. The separate fak-conform project owns its pin, implementation and evidence.
+Adopters using alternate names can rename the files or provide authorized links through the exact entries, then update affected locators. Logical identities and the existing schema shapes are preserved. Founder approval gates adoption. The separate fak-conform project owns its pin, implementation and evidence.

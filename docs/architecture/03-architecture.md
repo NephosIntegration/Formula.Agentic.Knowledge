@@ -86,7 +86,7 @@ A canonical record maintains the authoritative mapping, a membership reference i
 
 ## Proposed artifact boundaries
 
-This example shows one layout. The file-backed Markdown contract fixes the manifest and registry basenames as described in [FAK §§3.3–3.4](../../specification/versions/0.1.0-draft.1/SPEC.md#33-base-manifest). Catalog and source directories are layout choices. An optional registry can also share the base root.
+The following is deliberately illustrative. The names and field shapes are not schemas.
 
 ```text
 IndependentKnowledgeBase/

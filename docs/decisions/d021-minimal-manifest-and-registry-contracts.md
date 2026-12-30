@@ -59,9 +59,9 @@ Base identities are unique within an individual registry's entries; the same bas
 
 ### Initial file-backed representation
 
-Use OKF Markdown for the manifest and optional registry. For this representation, [FAK Issue #20](https://github.com/NephosIntegration/Formula.Agentic.Knowledge/issues/20) proposes requiring the exact basenames at their designated locations under [FAK §§3.3–3.4](../../specification/versions/0.1.0-draft.1/SPEC.md#33-base-manifest). The base root supplies `knowledge.md` with `type: Knowledge Base` and `x-fak-knowledge-base`. An adopted registry uses `registry.md` with `type: Knowledge Base Registry` and `x-fak-registry` in its declared directory. These two files can share a directory. Other placements of registries remain a local choice. Deterministic discovery from a selected root avoids scanning arbitrary Markdown and avoids host-dependent case matching. The filename conveys no identity or authority.
+Use OKF Markdown for the manifest and optional registry. Exact entry names let readers start from a known directory without scanning arbitrary Markdown or relying on host case matching. Checking the entry separately from its content permits authorized links and preserves the directory anchors used by locators. Excluding files with established manifest or registry roles preserves catalog membership when registry validation is omitted. See [FAK §§3.3–3.4 and §5](../../specification/versions/0.1.0-draft.1/SPEC.md#33-base-manifest).
 
-The OKF title and description supply the document’s discovery fields. Put version, identity and FAK relationships in the extension. The body may orient a reader without replacing `home.id` or establishing catalog membership. See the [OpenSpec proposal](../../openspec/changes/require-deterministic-artifact-filenames/proposal.md) for acceptance scenarios and adoption status.
+The OKF title and description supply the document’s discovery fields. Put version, identity and FAK relationships in the extension. The body may orient a reader without replacing `home.id` or establishing catalog membership.
 
 | Representation | Trade-off |
 |---|---|

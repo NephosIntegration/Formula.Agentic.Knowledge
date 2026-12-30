@@ -1,15 +1,35 @@
-## ADDED Requirements
+## MODIFIED Requirements
 
-### Requirement: Catalog eligibility for manifests and registries
+### Requirement: Recursive catalog participation
 
-The base manifest and any selected registry in catalog scope SHALL be ineligible as catalog entries. Their basenames SHALL NOT exclude unrelated paths from otherwise applicable discovery. (D021, D025 and MVP-01)
+Within the declared catalog tree and authorized base membership, a Markdown file with `x-fak-catalog-entry` participates subject to the pinned filename exclusions. Discovery SHALL exclude the base manifest and files whose registry role and location are established, regardless of registry selection or a catalog marker. Discovery SHALL NOT require a separate registry lookup or retrieval. Basenames alone SHALL NOT establish either role. (D021, D025 and MVP-01, MVP-07)
+
+#### Scenario: Nested entries and navigation
+
+- **WHEN** the authorized catalog root and ordinary subdirectories contain marked entries, an unmarked concept, a dot-prefixed marked descendant, marked `index.md` and `log.md`, and a marked file with an uppercase extension
+- **THEN** only the eligible marked entries with the exact lowercase `.md` suffix participate
+- **AND** indexes and physical containment alone do not establish membership
+
+#### Scenario: Redirect participates without current membership
+
+- **WHEN** a marked redirect is discovered
+- **THEN** it is available for integrity and former-address resolution without appearing as current membership
+
+#### Scenario: Invalid or unreadable candidate
+
+- **WHEN** a candidate has a reliably recognized but invalid record or cannot be inspected
+- **THEN** report established violations and disclose missing evidence without inferring absence
 
 #### Scenario: Distinguish artifact roles in a shared directory
 
-- **GIVEN** the catalog, base manifest and optional selected registry share a directory
-- **WHEN** discovery assesses the declared catalog
-- **THEN** it excludes those manifest and registry artifacts even if they carry a catalog marker
-- **AND** a marked, otherwise eligible ordinary record at an unrelated path can use either basename
+- **GIVEN** the catalog overlaps the base manifest and a file whose registry role and location are already established within authorized scope
+- **AND** both carry a catalog marker
+- **WHEN** discovery assesses the catalog with registry validation requested and again without it
+- **THEN** both files are excluded in each run using the established roles
+- **AND** otherwise eligible ordinary entries at unrelated paths can use either basename
+- **AND** discovery does not locate or retrieve another registry to apply the exclusion
+
+## ADDED Requirements
 
 ### Requirement: Filename evidence at file-backed boundaries
 
@@ -35,9 +55,25 @@ A filename probe relied on at a relevant permitted boundary SHALL use exact `kno
 
 ### Requirement: Exact file names in local locators
 
-A local file locator for a file-backed manifest or registry SHALL spell the required final component exactly and resolve to the expected file at its applicable location. A successful case-insensitive lookup alone SHALL NOT verify the recorded filename. (D017, D021 and MVP-01, MVP-02)
+A local manifest or registry file locator SHALL spell the required final component exactly. Verify the recorded entry at its required location. A supported same-directory link MAY lead to a differently named file after per-hop authorization. Validate the retrieved content for the expected role. Relative locators SHALL retain the base root or declared registry directory as their anchor. (D017, D021 and MVP-01, MVP-02)
 
 #### Scenario: Local locator uses a case variant
 
 - **WHEN** a local manifest or registry file locator uses the wrong final-component spelling
 - **THEN** it is not accepted as the expected artifact even when the host resolves it case-insensitively
+
+#### Scenario: Resolve an authorized manifest alias
+
+- **GIVEN** exact root-level `knowledge.md` is an independently authorized link to same-directory `manifest.md`
+- **WHEN** an implementation that supports the link retrieves content through the required entry
+- **THEN** it checks the native OKF type, FAK marker and projected manifest schema
+- **AND** relative catalog, source and direct base locators remain anchored at the base root
+- **AND** supplying `manifest.md` directly does not satisfy the required entry name
+
+#### Scenario: Resolve an authorized registry alias
+
+- **GIVEN** exact `registry.md` at the declared registry location is an independently authorized link to same-directory `bases.md`
+- **WHEN** an implementation that supports the link retrieves content through the required entry
+- **THEN** it checks the native OKF type, FAK marker and projected registry schema
+- **AND** relative base descriptors remain anchored at the declared registry directory
+- **AND** supplying `bases.md` directly does not satisfy the required entry name

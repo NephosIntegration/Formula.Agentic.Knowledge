@@ -1,6 +1,6 @@
 # FAK structural schemas
 
-These JSON Schema Draft 2020-12 documents are normative companions to the [FAK Specification](../SPEC.md) for `0.1.0-draft.1`. They validate projected logical records after safe YAML parsing. They can be loaded and evaluated offline by registering the bundled schemas by their `$id` values. The IDs are reference identifiers. No network fetch is required. Assess the actual file-backed manifest and registry names and placement under [FAK §§3.3–3.4 and 6](../SPEC.md#33-base-manifest). The projected inputs below carry no filename or directory evidence.
+These JSON Schema Draft 2020-12 documents are normative companions to the [FAK Specification](../SPEC.md) for `0.1.0-draft.1`. They validate projected logical records after safe YAML parsing. They can be loaded and evaluated offline by registering the bundled schemas by their `$id` values. The IDs are reference identifiers. No network fetch is required.
 
 | Schema | Input |
 |---|---|

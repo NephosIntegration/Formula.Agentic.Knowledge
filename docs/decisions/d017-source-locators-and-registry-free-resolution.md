@@ -40,7 +40,7 @@ target:
     location: ../general-principles/knowledge.md
 ```
 
-The target identifies the desired unit and base. The optional direct location identifies the manifest's placement. A local file locator to a manifest or registry uses the exact final component specified by [FAK §§3.3–3.4 and 5.2](../../specification/versions/0.1.0-draft.1/SPEC.md#52-local-relative-locator-rules). A canonical record for embedded knowledge may carry a path such as `docs/principles/pep.md`; an external source might instead carry a URL or a supported local/Git locator. Source identity, logical unit identity, revision and locator remain separate.
+The target identifies the desired unit and base. The optional direct location identifies the manifest's placement. A canonical record for embedded knowledge may carry a path such as `docs/principles/pep.md`; an external source might instead carry a URL or a supported local/Git locator. Source identity, logical unit identity, revision and locator remain separate.
 
 ## Resolution policy and security boundary
 
