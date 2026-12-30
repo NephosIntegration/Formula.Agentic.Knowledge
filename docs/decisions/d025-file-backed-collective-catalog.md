@@ -49,7 +49,7 @@ Independent bases govern their own membership even within a shared directory hie
 
 The existing managed-source marker and canonical designation support reverse integrity under [FAK §5.5](../../specification/versions/0.1.0-draft.1/SPEC.md#55-base-membership-and-reverse-integrity) and [issue #13](https://github.com/NephosIntegration/Formula.Agentic.Knowledge/issues/13). Require a qualifying designation in the owning catalog that matches both destination and source identity. Several units can designate the same source. An orphan finding requires sufficient evidence of ownership and absence. Disclose uncertainty and preserve any independent findings. Ordinary uncataloged Markdown and unmanaged artifacts have no reverse obligation.
 
-Keep storage and authoring choices flexible. A universal boundary probe, staging path or additional ownership metadata would add adoption work without resolving uncertain evidence or authorization. Adopters choose their own staging and archival workflows. An owned managed source remains subject to reverse integrity in any such workflow.
+Keep storage and authoring choices flexible. The [Issue #20 refinement](https://github.com/NephosIntegration/Formula.Agentic.Knowledge/issues/20) constrains filename evidence when an assessor relies on a local manifest probe under §5.5. A universal boundary probe, staging path or additional ownership metadata would add adoption work without resolving uncertain evidence or authorization. Adopters choose their own staging and archival workflows. An owned managed source remains subject to reverse integrity in any such workflow.
 
 ## Evidence and validation
 

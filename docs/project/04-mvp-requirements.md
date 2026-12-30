@@ -39,7 +39,7 @@ Scenario: Discover knowledge in an independent base
   And no registry, server or mandatory agent distribution is required
 
 Scenario: Read a Markdown base manifest
-  Given a Markdown document supplies OKF title and description
+  Given an exact root-level knowledge.md supplies OKF title and description
   And x-fak-knowledge-base supplies its version, base ID and catalog location
   When a consumer opens the explicitly located manifest
   Then the relative catalog location is resolved from the manifest directory
@@ -61,9 +61,10 @@ Scenario: Discover knowledge from a catalog directory of individual records
 Scenario: Discover marked entries throughout one catalog
   Given the declared catalog directory contains marked entries at its root and in ordinary subdirectories
   And it contains unmarked Markdown with OKF type Catalog Entry and unrelated non-Markdown files
+  And the catalog overlaps the location of the base manifest and an optional selected registry
   And nested index.md and log.md files also contain the marker
   When a consumer inspects the complete catalog
-  Then only the marked entries outside reserved files participate
+  Then only eligible marked entries participate, excluding the manifest, selected registry and pinned reserved files
   And membership is independent of directory depth, ordering and navigation index contents
 
 Scenario: Exclude dot-prefixed descendants and use pinned filename matching
@@ -158,7 +159,7 @@ Scenario: Omit optional manifest advertisements
 
 ```gherkin
 Scenario: Read a selected Markdown registry
-  Given an explicitly selected Markdown registry advertises a base through x-fak-registry
+  Given an explicitly selected registry.md at its declared location advertises a base through x-fak-registry
   When a consumer reads the registry
   Then it interprets the base locator relative to the registry directory
   And it verifies the advertised base identity upon permitted retrieval
